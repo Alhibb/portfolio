@@ -1,0 +1,281 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { profile } from '../lib/data';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  readingProgress?: boolean;
+}
+
+const {
+  title = 'Ibrahim Rabiu (Alhibb) | AI Systems Engineer & Independent Researcher',
+  description = 'Independent AI systems engineer and open-source contributor working on AI reliability, coding agent permission safety, applied machine learning and developer tooling.',
+  canonicalPath,
+  ogImage = '/og/default.svg',
+  ogType = 'website',
+  breadcrumbs = [],
+  structuredData = [],
+  readingProgress = false,
+} = Astro.props;
+
+const siteOrigin = 'https://alhibb.devclans.org.ng';
+const resolvedPath = canonicalPath ?? Astro.url.pathname;
+const cleanCanonical =
+  resolvedPath === '/'
+    ? `${siteOrigin}/`
+    : `${siteOrigin}${resolvedPath.replace(/\/$/, '')}`;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
+
+const sameAsUrls = profile.socialLinks.filter((s) => s.sameAs).map((s) => s.url);
+
+const baseJsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${siteOrigin}/#person`,
+    name: profile.fullName,
+    alternateName: profile.alias,
+    jobTitle: profile.primaryTitle,
+    description: profile.shortIntro,
+    url: `${siteOrigin}/`,
+    email: `mailto:${profile.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'NG',
+    },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Ahmadu Bello University, Zaria',
+    },
+    worksFor: {
+      '@type': 'Organization',
+      name: profile.company.name,
+      url: profile.company.url,
+    },
+    sameAs: sameAsUrls,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteOrigin}/#website`,
+    url: `${siteOrigin}/`,
+    name: `${profile.fullName} (${profile.alias})`,
+    description,
+    publisher: {
+      '@id': `${siteOrigin}/#person`,
+    },
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  baseJsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${siteOrigin}/`,
+      },
+      ...breadcrumbs.map((b, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 2,
+        name: b.label,
+        item: b.href ? `${siteOrigin}${b.href}` : cleanCanonical,
+      })),
+    ],
+  });
+}
+
+const extraLd = Array.isArray(structuredData) ? structuredData : [structuredData];
+const allJsonLd = [...baseJsonLd, ...extraLd.filter((x) => Object.keys(x).length > 0)];
+---
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.fullName} />
+    <link rel="canonical" href={cleanCanonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Ibrahim Rabiu (Alhibb) — Technical Writing & Research Notes" href="/rss.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Ibrahim Rabiu (Alhibb)" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={cleanCanonical} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@I_Bakondare" />
+    <meta name="twitter:creator" content="@I_Bakondare" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <!-- Zero-FOUC System-Aware Theme Initialization -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('alhibb_theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    {allJsonLd.map((ld) => (
+      <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    ))}
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    {readingProgress && (
+      <div class="reading-progress-bar" aria-hidden="true">
+        <div id="reading-progress-fill" class="reading-progress-fill"></div>
+      </div>
+    )}
+
+    <SiteHeader currentPath={Astro.url.pathname} />
+
+    {breadcrumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="breadcrumb-bar no-print">
+        <div class="container">
+          <ol class="breadcrumb-list">
+            <li><a href="/">Home</a></li>
+            {breadcrumbs.map((crumb, idx) => {
+              const isLast = idx === breadcrumbs.length - 1;
+              return (
+                <li>
+                  <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                  {crumb.href && !isLast ? (
+                    <a href={crumb.href}>{crumb.label}</a>
+                  ) : (
+                    <span aria-current="page" class="breadcrumb-current">{crumb.label}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </nav>
+    )}
+
+    <main id="main-content" class="page-enter" tabindex="-1">
+      <slot />
+    </main>
+
+    <SiteFooter />
+    <CommandPalette />
+
+    {readingProgress && (
+      <script is:inline>
+        (function () {
+          var bar = document.getElementById('reading-progress-fill');
+          if (!bar) return;
+          function update() {
+            var doc = document.documentElement;
+            var scrollTop = doc.scrollTop || document.body.scrollTop;
+            var scrollHeight = doc.scrollHeight - doc.clientHeight;
+            var pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+            bar.style.transform = 'scaleX(' + pct / 100 + ')';
+          }
+          window.addEventListener('scroll', update, { passive: true });
+          update();
+        })();
+      </script>
+    )}
+  </body>
+</html>
+
+<style is:global>
+  .breadcrumb-bar {
+    border-bottom: 1px solid var(--border-subtle);
+    background-color: var(--bg-secondary);
+    padding-block: 0.55rem;
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .breadcrumb-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .breadcrumb-list a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .breadcrumb-list a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .breadcrumb-sep {
+    color: var(--text-muted);
+  }
+
+  .breadcrumb-current {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .reading-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 250;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .reading-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--accent-research);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+</style>

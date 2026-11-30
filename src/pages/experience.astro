@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publicExperience, profile } from '../lib/data';
+---
+
+<BaseLayout
+  title="Experience & Technical Capabilities | Ibrahim Rabiu (Alhibb)"
+  description="Chronological engineering, executive leadership and independent research timeline of Ibrahim Rabiu (Founder & CTO at DevClans Solution Ltd, Independent AI Reliability Researcher, former CTO at BT-HUB, and AgentiPY DevRel)."
+  canonicalPath="/experience"
+  ogImage="/og/default.svg"
+  breadcrumbs={[{ label: 'Experience' }]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Career & Leadership</span>
+      <h1>Professional experience</h1>
+      <p class="lead">
+        Chronological record spanning company leadership, independent AI reliability research, upstream open-source engineering and developer education.
+      </p>
+
+      <ol class="timeline-list">
+        {publicExperience.map((role) => (
+          <li class="timeline-entry card">
+            <div class="entry-top">
+              <div>
+                <div class="entry-badges">
+                  <span class:list={['badge', role.isCurrent ? 'badge-pass' : '']}>
+                    {role.isCurrent ? 'Current Role' : 'Previous Position'}
+                  </span>
+                  <span class="mono entry-period">{role.period}</span>
+                </div>
+                <h2 class="entry-role">{role.role}</h2>
+                <div class="entry-org">
+                  {role.organizationUrl ? (
+                    <a href={role.organizationUrl} target="_blank" rel="noopener noreferrer">
+                      {role.organization} ↗
+                    </a>
+                  ) : (
+                    <span>{role.organization}</span>
+                  )}
+                  <span class="mono entry-loc"> · {role.location}</span>
+                </div>
+              </div>
+              <span class="mono entry-type">{role.employmentType}</span>
+            </div>
+
+            <p class="entry-summary">{role.summary}</p>
+
+            <ul class="entry-bullets">
+              {role.responsibilities.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            {role.evidenceLinks.length > 0 && (
+              <div class="entry-links mono">
+                {role.evidenceLinks.map((lnk) => (
+                  <a href={lnk.url} target="_blank" rel="noopener noreferrer">{lnk.label} ↗</a>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Structured Technical Capabilities (No arbitrary percentages) -->
+  <section class="section section-subtle" id="capabilities" aria-labelledby="cap-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Demonstrated Stack & Practices</span>
+          <h2 id="cap-heading">Technical capabilities</h2>
+        </div>
+        <span class="mono cap-note">Linked directly to verified repositories & case studies</span>
+      </div>
+
+      <div class="capabilities-grid">
+        {profile.capabilityGroups.map((group) => (
+          <article class="card cap-card">
+            <h3>{group.title}</h3>
+            <p class="cap-summary">{group.summary}</p>
+
+            <ul class="tag-list" aria-label={`${group.title} capabilities`}>
+              {group.skills.map((skill) => (
+                <li class="tag">{skill}</li>
+              ))}
+            </ul>
+
+            <div class="cap-evidence mono">
+              <span class="cap-ev-label">Demonstrated in:</span>
+              <div class="cap-ev-links">
+                {group.evidenceLinks.map((ev) => (
+                  <a href={ev.href}>{ev.label} →</a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lead {
+    margin-top: var(--space-3);
+    max-width: 68ch;
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-8);
+  }
+
+  .timeline-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .timeline-entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .entry-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .entry-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .entry-period,
+  .entry-type,
+  .entry-loc,
+  .cap-note {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .entry-role {
+    font-size: var(--text-xl);
+  }
+
+  .entry-org {
+    margin-top: 0.2rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .entry-summary {
+    max-width: 82ch;
+  }
+
+  .entry-bullets {
+    padding-left: var(--space-5);
+    font-size: var(--text-sm);
+    max-width: 82ch;
+  }
+
+  .entry-bullets li + li {
+    margin-top: 0.4rem;
+  }
+
+  .entry-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .cap-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .cap-summary {
+    font-size: var(--text-sm);
+  }
+
+  .cap-evidence {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .cap-ev-label {
+    display: block;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .cap-ev-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 820px) {
+    .capabilities-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

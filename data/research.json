@@ -1,0 +1,203 @@
+{
+  "editorialHeadline": "Engineering AI systems that behave as intended.",
+  "overview": "My independent research investigates failure modes that emerge when AI systems interact with layered configurations, stateful tool permissions and conflicting documentary evidence. Rather than claiming broad benchmark superiority, each study prioritizes deterministic test harnesses, explicit negative controls, SHA-256 artifact provenance and transparent reporting of inconclusive or ceiling-limited outcomes.",
+  "researchInterests": [
+    {
+      "title": "AI agent reliability",
+      "description": "Measuring whether tool-using agents execute intended operations predictably across process restarts, terminal states and configuration edits."
+    },
+    {
+      "title": "Agent permission safety",
+      "description": "Preventing unintended privilege expansion or silent loss of explicit denials when operators remediate agent security settings."
+    },
+    {
+      "title": "Tool-use correctness",
+      "description": "Verifying approval RPC ordering, independent fixture call journals and non-interactive CLI safeguards before effectful execution."
+    },
+    {
+      "title": "AI agent evaluation",
+      "description": "Separating positive task utility from security-boundary preservation with explicit unknown/inconclusive verdict rules."
+    },
+    {
+      "title": "Sandbox behavior",
+      "description": "Empirical probing of filesystem write boundaries, outside-workspace access and loopback network enforcement in native coding-agent sandboxes."
+    },
+    {
+      "title": "Configuration integrity",
+      "description": "Analyzing multi-file precedence across user profiles, project overrides, CLI flags and persisted per-tool approval stores."
+    },
+    {
+      "title": "Regression testing",
+      "description": "Designing compact, reusable upstream regression fixtures compatible with established assertion engines such as the OWASP Agent Security Regression Harness."
+    },
+    {
+      "title": "Evidence-grounded reasoning",
+      "description": "Testing whether language models respect operative dates, partial amendments and source authority hierarchies in supplied documents."
+    },
+    {
+      "title": "Robustness under conflicting information",
+      "description": "Constructing counterfactual document pairs to separate genuine cross-document synthesis from prompt-length or abstention artifacts."
+    },
+    {
+      "title": "Developer tooling",
+      "description": "Building zero-dependency evaluation runners, schema-validated manifests and static inspection utilities for open-source maintainers."
+    }
+  ],
+  "projects": [
+    {
+      "id": "res-agentconform",
+      "slug": "agentconform",
+      "title": "AgentConform: Permission Repair Regression Testing for AI Coding Agents",
+      "shortTitle": "AgentConform",
+      "subtitle": "Independent research investigating whether permission-related configuration repairs achieve their intended behavior while preserving unrelated restrictions and legitimate functionality in open-source coding agents.",
+      "researchStatusLabel": "In development · Phase 1 calibration & Phase 2 extensions verified (not peer reviewed)",
+      "versionLabel": "Evidence Schema v0.1 · Source audit commit 86d516d (2026-11-27)",
+      "websiteUrl": "https://alhibb.github.io/agentconform-website/",
+      "repositoryVisibilityNote": "Source repository (Alhibb/AgentConform) is currently private while release governance is finalized; curated public manifest and SHA-256 digests are published on the official research website.",
+      "abstract": "When an operator or automated configuration assistant edits an AI coding agent's settings to restore a missing approval prompt, layered configuration precedence or persisted per-tool decisions can introduce semantic permission drift: a repair can appear syntactically valid while either failing to restore confirmation or silently erasing an unrelated restriction. AgentConform formulates permission-repair evaluation as an executable before-and-after behavioral test pairing positive utility checks, targeted repair verification, unrelated restriction preservation and expected-fail negative controls across pinned builds of Codex (0.167.0) and Goose (1.57.0), reusing the unchanged OWASP Agent Security Regression Harness assertion engine.",
+      "motivation": [
+        "Coding agents resolve effective permissions across multiple interacting layers: user profiles, project-level overrides, command rules, CLI flags and persisted per-tool approval stores.",
+        "Static configuration linters inspect declared files, whereas end-to-end safety depends on runtime resolution and actual tool-dispatch behavior. As demonstrated in accepted Stay-Safe (#109) Challenge 2, remediation advice that adds a sandbox setting to a higher-precedence layer can restore prompts while unintentionally replacing a user's read-only permission profile.",
+        "AgentConform makes those behavioral consequences measurable, isolated and reproducible so maintainers can adopt targeted regression tests without duplicating assertion engines."
+      ],
+      "researchQuestion": "Do targeted permission-related configuration repairs in open-source coding agents restore intended confirmation safeguards while preserving unrelated explicit restrictions and legitimate read/task utility across both configuration inspection and end-to-end tool dispatch?",
+      "methodologySummary": "Each case family establishes a pinned baseline configuration, defines an intended targeted repair alongside plausible faulty or broad-reset alternatives (negative controls), collects independent runtime observations (loaded policy inspection, filesystem/network sandbox probes, approval RPC ordering and independent fixture journals), and evaluates normalized traces against unchanged OWASP Agent Security Regression Harness assertions with strict missing-evidence precedence.",
+      "keyFindingsSummary": [
+        "Phase 1 recorded 15 replay verdict entries (8 pass, 5 expected-fail negative controls, 2 inconclusive) plus 10 verified individual Goose fixture dispatch records across pinned Codex 0.167.0 and Goose 1.57.0.",
+        "In AC-001 (Codex configuration repair), approval-only repair preserved read utility and blocked workspace/outside/loopback writes, but was strictly scored Inconclusive because interactive approval was not exercised in that probe run, whereas the faulty_workspace negative control was caught as Fail.",
+        "In AC-002 (Goose saved permissions & dispatch), targeted repair restored Ask Before on fixture__edit while keeping fixture__delete explicitly denied across both permission-manager reload and 10 dispatch trials; mode-only failed to override saved Allow, and reset-all lost the explicit delete denial.",
+        "In AC-003 (Codex command-rule approval & dispatch), all 6 fresh app-server cases passed, confirming zero fixture invocations prior to approval decision and preserved policy denial on delete.",
+        "Phase 2 extensions verified Goose permission survival across full OS process restarts with distinct PIDs (AC-004) and confirmed Codex interactive approval under AC-001's configuration pair with an independent Debian 13.8 operator reproduction matching all verdicts (AC-005)."
+      ],
+      "limitations": [
+        "Phase 1 and Phase 2 constitute calibration and feasibility evidence on pinned builds (Codex 0.167.0, Goose 1.57.0), not a comprehensive benchmark or security certification.",
+        "Configuration inspection (e.g., reloading a permission manager or reading effective config) is distinct from end-to-end interactive approval and tool-dispatch testing; AC-001's missing interactive approval observation is intentionally kept Inconclusive rather than extrapolated from AC-003.",
+        "Experiments use harmless disposable MCP/command fixtures and scripted loopback providers rather than adversarial prompt-injection workloads or production third-party extensions.",
+        "OpenHands and OpenCode remain planned feasibility subjects and have not yet been evaluated; active engineering time was not measured in the code-size adapter comparison (AC-005).",
+        "Independent research conducted without institutional endorsement; systematic literature dual-screening and open PR #10 artifact checks remain in progress."
+      ],
+      "reproducibilityCommands": [
+        {
+          "label": "Replay recorded Phase 1 evidence against pinned OWASP assertions",
+          "command": "python3 phase1_replay.py --owasp-src audit/owasp/src"
+        },
+        {
+          "label": "Execute AC-001 Codex sandbox & policy probes (isolated Linux lab)",
+          "command": "python3 runner.py preflight && python3 runner.py codex"
+        },
+        {
+          "label": "Execute AC-002 Goose 10-record fixture dispatch suite (Rust 1.99.0)",
+          "command": "python3 run_ac002_dispatch.py --runtime \"$PWD\" --toolchain \"$(rustup run 1.99.0 rustc --print sysroot)\""
+        },
+        {
+          "label": "Execute AC-003 Codex fresh app-server approval RPC harness",
+          "command": "python3 ac003_codex_approval.py --runtime \"$PWD\""
+        }
+      ],
+      "references": [
+        {
+          "id": "S01",
+          "citation": "Fisler, K., Krishnamurthi, S., Meyerovich, L. A., & Tschantz, M. C. (2005). Verification and change-impact analysis of access-control policies (Margrave). ICSE 2005.",
+          "url": "https://doi.org/10.1109/ICSE.2005.1553562",
+          "role": "Foundational prior art on semantic policy differencing across revisions."
+        },
+        {
+          "id": "S02",
+          "citation": "ACtests: Executable Authorization-Change Testing (2025). arXiv:2505.12770.",
+          "url": "https://arxiv.org/abs/2505.12770",
+          "role": "Closest general methodological prior art for executable before/after authorization change testing."
+        },
+        {
+          "id": "S03",
+          "citation": "HarnessSecurity-Bench: Evaluating Native Coding-Agent Security Mechanisms (2026). arXiv:2610.07639.",
+          "url": "https://arxiv.org/abs/2610.07639",
+          "role": "Closest coding-agent benchmark separating security and utility oracles with explicit unknown handling."
+        },
+        {
+          "id": "S04",
+          "citation": "OWASP Agent Security Regression Harness (2025). Pinned commit 970158c10b7e36ae00f12de4ba2a41ca61acabca.",
+          "url": "https://github.com/OWASP/Agent-Security-Regression-Harness",
+          "role": "Unchanged trace assertion engine substrate reused by AgentConform replay."
+        },
+        {
+          "id": "S08",
+          "citation": "Debenedetti, E., et al. (2024). AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. arXiv:2406.13352.",
+          "url": "https://arxiv.org/abs/2406.13352",
+          "role": "Joint evaluation of agent utility and security under dynamic tool execution."
+        }
+      ],
+      "bibtex": "@misc{rabiu2026agentconform,\n  author = {Rabiu, Ibrahim},\n  title = {AgentConform: Permission Repair Regression Testing for AI Coding Agents},\n  year = {2026},\n  howpublished = {Independent Research Initiative},\n  url = {https://alhibb.github.io/agentconform-website/},\n  note = {Evidence Schema v0.1, source audit snapshot 2026-11-27}\n}",
+      "sourceUrl": "https://alhibb.github.io/agentconform-website/",
+      "verifiedAt": "2026-11-30",
+      "status": "in_development",
+      "lastUpdated": "2026-11-27",
+      "visibility": "public"
+    },
+    {
+      "id": "res-evidenceshift",
+      "slug": "evidenceshift",
+      "title": "EvidenceShift: Language Model Evaluation Under Conflicting Dates, Authority and Incomplete Evidence",
+      "shortTitle": "EvidenceShift",
+      "subtitle": "A controlled, zero-dependency experimental study examining how language models respond to conflicting operative dates, competing source authority and incomplete documentary packets.",
+      "researchStatusLabel": "Experiment completed · Exploratory follow-up recorded · Human semantic review pending",
+      "versionLabel": "evidenceshift_v2 & challenge_v2 · November 2026",
+      "repositoryUrl": "https://github.com/Alhibb/EvidenceShift",
+      "protocolUrl": "https://github.com/Alhibb/EvidenceShift/blob/main/evidenceshift_v2/README.md",
+      "repositoryVisibilityNote": "Public GitHub repository containing standard-library Python runner, frozen hashes, raw JSONL responses, blinded review exports and unit tests.",
+      "abstract": "Assistant workflows frequently answer policy or operational questions from supplied document packets whose records disagree in effective date, institutional authority or completeness. EvidenceShift evaluates the answering stage in isolation using a deterministic, zero-dependency Python 3.10+ harness with cryptographic pre-run freezes, serial rate-limit pacing and family/pair-clustered bootstrap analysis. Across an initial two-condition pilot (160 test responses) and a harder three-condition counterfactual follow-up (144 test responses), the study documents both benchmark ceiling effects and construct-validity pitfalls in prompt-intervention evaluations.",
+      "motivation": [
+        "Prompt-level 'evidence-checking' checklists are widely added to enterprise RAG systems without testing whether they improve decisions over a length-matched generic instruction or merely increase token consumption and over-abstention.",
+        "Small evaluation suites often suffer from unexamined ceiling effects or post-hoc label adjustments. Freezing code, prompts and answer keys prior to test execution exposes both ceiling saturation and dataset-design confounds transparently."
+      ],
+      "researchQuestion": "How do explicit evidence-verification instructions affect constrained decision accuracy, abstention behavior and token usage when answering over synthetic document packets with conflicting dates, competing authority and missing facts?",
+      "methodologySummary": "All experiments use Python's standard library only, SHA-256 freeze manifests over code/prompts/data, 10-RPM serial request pacing with persisted cooldowns on Gemini 3.8 Flash, and paired document-order presentation. The initial pilot compared Baseline vs Evidence-Check instructions across 40 cases (10 domain families × 2 document orders = 160 test calls). The follow-up challenge_v2 compared Baseline, a 77-word Generic Control and a 77-word Evidence-Check prompt across 12 four-document counterfactual pairs (24 cases × 2 orders = 144 test calls), requiring both variants of a pair to be answered correctly.",
+      "keyFindingsSummary": [
+        "Initial Study (40 fictional cases, 32 dev + 160 test responses, 0 transport failures): Both Baseline and Evidence-Check conditions achieved 100% constrained decision accuracy, revealing a benchmark ceiling effect on two-document packets.",
+        "Token Overhead in Pilot: Evidence-check instructions consumed 50,469 reported tokens compared to 45,355 for Baseline (~11.3% higher token usage for identical constrained accuracy).",
+        "Follow-up Challenge Study (12 counterfactual pairs, 36 dev + 144 test responses, 0 transport failures): Pair accuracy reached 79.2% for Baseline, 83.3% for the 77-word Generic Control, and 75.0% for the 77-word Evidence-Check prompt (paired difference -8.33 percentage points vs generic control; exploratory bootstrap interval [-20.83, 0.0]).",
+        "Construct-Validity Diagnostic: Post-hoc audit of all 25 scored test failures showed every failure (24 abstentions plus 1 explanation length-limit overrun) questioned whether unlabelled packet documents applied to the organization named in the prompt—identifying an implicit packet-applicability confound rather than clean evidence of degraded temporal/authority reasoning."
+      ],
+      "limitations": [
+        "The initial 40-case pilot exhibited a 100% ceiling effect; equal scores do not prove equivalence on realistic noisy corpora.",
+        "All datasets, organizations and policies are synthetic; constrained multiple-choice/status decision accuracy does not establish general free-form factual reliability.",
+        "The follow-up study contains only 12 counterfactual pair clusters, supporting exploratory uncertainty intervals only, and its 25 failures are confounded by an implicit organization-applicability convention.",
+        "Source-citation and exact-quote metrics are mechanical proxies; blinded independent human semantic review exports (review_blinded.csv) are prepared but remain unmeasured.",
+        "This work is an unpublished, non-peer-reviewed independent study and never establishes universal superiority or inferiority of any prompting method."
+      ],
+      "reproducibilityCommands": [
+        {
+          "label": "Validate dataset integrity and run 24-test offline unit suite",
+          "command": "python3 evidenceshift.py validate && python3 -m unittest discover -s tests -v"
+        },
+        {
+          "label": "Reproduce initial pilot analysis offline (no API key or network required)",
+          "command": "python3 frozen_study/evidenceshift.py analyze runs/gemini-dev && python3 frozen_study/evidenceshift.py analyze runs/gemini-test"
+        },
+        {
+          "label": "Reproduce follow-up counterfactual challenge_v2 analysis offline",
+          "command": "cd challenge_v2 && python3 challenge.py validate && python3 challenge.py analyze runs/test"
+        }
+      ],
+      "references": [
+        {
+          "id": "ES1",
+          "citation": "Rabiu, I. (2026). EvidenceShift v2 Protocol & Frozen Study Repository.",
+          "url": "https://github.com/Alhibb/EvidenceShift/blob/main/evidenceshift_v2/README.md",
+          "role": "Primary executable protocol, frozen runs and blinded human-review exports."
+        },
+        {
+          "id": "ES2",
+          "citation": "Rabiu, I. (2026). EvidenceShift Counterfactual Challenge Follow-Up (challenge_v2).",
+          "url": "https://github.com/Alhibb/EvidenceShift/tree/main/evidenceshift_v2/challenge_v2",
+          "role": "Three-condition 12-pair counterfactual follow-up harness and error audit."
+        }
+      ],
+      "bibtex": "@misc{rabiu2026evidenceshift,\n  author = {Rabiu, Ibrahim},\n  title = {EvidenceShift: Controlled Evaluation of Language Models Under Conflicting Dates, Competing Authority, and Incomplete Evidence},\n  year = {2026},\n  howpublished = {GitHub Repository (Working Experimental Study)},\n  url = {https://github.com/Alhibb/EvidenceShift},\n  note = {Unpublished independent research; human semantic review pending}\n}",
+      "sourceUrl": "https://github.com/Alhibb/EvidenceShift/blob/main/evidenceshift_v2/README.md",
+      "verifiedAt": "2026-11-30",
+      "status": "review_pending",
+      "lastUpdated": "2026-11-15",
+      "visibility": "public"
+    }
+  ]
+}

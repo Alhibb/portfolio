@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { publicProjects } from '../../lib/data';
+
+const categories = [
+  'All',
+  'Developer infrastructure',
+  'Community technology',
+  'Blockchain and Web3',
+  'AI and machine learning',
+  'Research tooling',
+  'Agent systems',
+  'Web applications',
+];
+
+const caseStudies = publicProjects.filter((p) => p.hasCaseStudy);
+const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
+---
+
+<BaseLayout
+  title="Engineering Projects & Case Studies | Ibrahim Rabiu (Alhibb)"
+  description="Selected engineering projects and technical case studies by Ibrahim Rabiu across developer infrastructure, civic legal AI, blockchain escrow workflows, RAG systems and inference-time code search."
+  canonicalPath="/projects"
+  ogImage="/og/projects.svg"
+  breadcrumbs={[{ label: 'Projects' }]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Applied Engineering</span>
+      <h1>Engineering projects & case studies</h1>
+      <p class="lead">
+        Selected systems built with an emphasis on verifiable state transitions, clear architectural boundaries and honest documentation of current capabilities versus roadmap items.
+      </p>
+
+      <!-- Category Filter Tabs -->
+      <div class="category-bar" role="toolbar" aria-label="Filter projects by engineering category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class:list={['cat-chip mono', { 'is-active': idx === 0 }]}
+            data-cat={cat}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <!-- Case Study Projects -->
+      <h2 class="sub-section-title">Deep-dive case studies</h2>
+      <div class="projects-grid" id="case-study-grid">
+        {caseStudies.map((project) => (
+          <article class="card card-interactive proj-card" data-category={project.category}>
+            <div class="proj-meta">
+              <span class="badge">{project.category}</span>
+              {project.recognitionBadge ? (
+                <span class="badge badge-pass">{project.recognitionBadge}</span>
+              ) : (
+                <span class="mono proj-year">{project.year}</span>
+              )}
+            </div>
+
+            <h3><a href={`/projects/${project.slug}`}>{project.title}</a></h3>
+            <p class="proj-tagline">{project.tagline}</p>
+            <p class="proj-desc">{project.overview}</p>
+
+            <div class="proj-status mono">Status: {project.statusLabel}</div>
+
+            <ul class="tag-list" aria-label="Technology stack">
+              {project.techStack.map((tech) => (
+                <li class="tag">{tech}</li>
+              ))}
+            </ul>
+
+            <div class="proj-links mono">
+              <a href={`/projects/${project.slug}`} class="primary-card-link">Read full case study →</a>
+              <div class="ext-links">
+                {project.liveUrl && (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live ↗</a>
+                )}
+                {project.repoUrl && !project.repoNote && (
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Additional Selected Work & Initiatives -->
+      <h2 class="sub-section-title" style="margin-top: 3.5rem;">Additional selected work & initiatives</h2>
+      <div class="projects-grid secondary-grid" id="secondary-grid">
+        {additionalWork.map((project) => (
+          <article class="card proj-card" data-category={project.category}>
+            <div class="proj-meta">
+              <span class="badge">{project.category}</span>
+              <span class:list={['badge', project.status === 'in_development' ? 'badge-warn' : 'badge-info']}>
+                {project.statusLabel}
+              </span>
+            </div>
+            <h3>{project.title}</h3>
+            <p class="proj-tagline">{project.tagline}</p>
+            <p class="proj-desc">{project.overview}</p>
+            <ul class="tag-list">
+              {project.techStack.map((tech) => (
+                <li class="tag">{tech}</li>
+              ))}
+            </ul>
+            {(project.repoUrl || project.liveUrl) && (
+              <div class="proj-links mono">
+                {project.repoUrl && (
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Repository ↗</a>
+                )}
+                {project.liveUrl && (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Reference ↗</a>
+                )}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <p id="projects-empty" class="empty-msg mono" hidden>
+        No projects in this category view. Select "All" to view every project.
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.proj-card'));
+      var emptyMsg = document.getElementById('projects-empty');
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var selected = chip.getAttribute('data-cat') || 'All';
+          chips.forEach(function (c) {
+            var active = c === chip;
+            c.classList.toggle('is-active', active);
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          var visible = 0;
+          cards.forEach(function (card) {
+            var match = selected === 'All' || card.getAttribute('data-category') === selected;
+            card.hidden = !match;
+            if (match) visible += 1;
+          });
+          if (emptyMsg) emptyMsg.hidden = visible > 0;
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .lead {
+    margin-top: var(--space-3);
+    max-width: 68ch;
+    font-size: var(--text-lg);
+  }
+
+  .category-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: var(--space-6) var(--space-8);
+  }
+
+  .cat-chip {
+    min-height: 36px;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition: background-color var(--duration-micro) var(--ease-standard),
+                color var(--duration-micro) var(--ease-standard),
+                border-color var(--duration-micro) var(--ease-standard);
+  }
+
+  .cat-chip:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .cat-chip.is-active {
+    background-color: var(--accent-primary-tint);
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .sub-section-title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-5);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .proj-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .proj-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .proj-year {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .proj-card h3 a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .proj-card h3 a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .proj-tagline {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .proj-desc {
+    font-size: var(--text-sm);
+    flex: 1;
+  }
+
+  .proj-status {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .proj-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .ext-links {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .empty-msg {
+    margin-top: var(--space-6);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 820px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

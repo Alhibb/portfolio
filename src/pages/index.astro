@@ -1,0 +1,848 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  profile,
+  githubSnapshot,
+  researchData,
+  featuredProjects,
+  publicRecognition,
+} from '../lib/data';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@id': 'https://alhibb.devclans.org.ng/#person',
+    },
+    dateModified: profile.lastUpdated,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: profile.company.name,
+    url: profile.company.url,
+    founder: {
+      '@id': 'https://alhibb.devclans.org.ng/#person',
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="Ibrahim Rabiu (Alhibb) | AI Systems Engineer & Independent Researcher"
+  description="Independent AI systems engineer and open-source contributor working on AI reliability, coding agent permission safety, applied machine learning and developer tooling."
+  canonicalPath="/"
+  ogImage="/og/default.svg"
+  ogType="profile"
+  structuredData={structuredData}
+>
+  <!-- A. HERO (Compact editorial hero — keeps Evidence of Impact visible above/near the fold) -->
+  <section class="hero-section" id="about">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="hero-identity-row">
+            <span class="eyebrow">{profile.fullName} ({profile.alias})</span>
+            <span class="identity-sep" aria-hidden="true">·</span>
+            <span class="mono hero-role">{profile.primaryTitle}</span>
+          </div>
+
+          <h1 class="hero-headline">{profile.primaryHeadline}</h1>
+
+          <div class="hero-intro">
+            {profile.extendedIntro.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+
+          <ul class="hero-meta-strip mono" aria-label="Location and affiliation">
+            <li>
+              <span class="meta-dot" aria-hidden="true"></span>
+              Nigeria
+            </li>
+            <li>
+              Founder of <a href={profile.company.url} target="_blank" rel="noopener noreferrer">{profile.company.name}</a>
+            </li>
+            <li>B.Eng. Computer Engineering (ABU Zaria)</li>
+          </ul>
+
+          <div class="hero-cta-row">
+            <a href="/research" class="btn btn-research">Explore my research</a>
+            <a href="/resume" class="btn btn-secondary">View résumé</a>
+          </div>
+
+          <nav aria-label="Secondary profile links" class="hero-secondary-links mono">
+            <a href="https://github.com/Alhibb" target="_blank" rel="noopener noreferrer">GitHub (@Alhibb) ↗</a>
+            <span aria-hidden="true">·</span>
+            <a href="/contact">Contact</a>
+            <span aria-hidden="true">·</span>
+            <a href="/writing">Technical writing</a>
+            <span aria-hidden="true">·</span>
+            <a href="/open-source">Open-source explorer</a>
+          </nav>
+        </div>
+
+        <!-- Secondary Professional Identities & Focus Panel -->
+        <aside class="hero-dossier card" aria-label="Research and engineering focus summary">
+          <div class="dossier-header mono">
+            <span>RESEARCH & ENGINEERING DOSSIER</span>
+            <span class="badge badge-pass">Active · 2026</span>
+          </div>
+          <dl class="dossier-list">
+            <div>
+              <dt class="mono">Primary Focus</dt>
+              <dd>Coding-agent permission safety, behavioral regression testing & evidence-grounded LLM evaluation</dd>
+            </div>
+            <div>
+              <dt class="mono">Active Research</dt>
+              <dd>
+                <a href="/research/agentconform">AgentConform</a> · <a href="/research/evidenceshift">EvidenceShift</a>
+              </dd>
+            </div>
+            <div>
+              <dt class="mono">Roles</dt>
+              <dd>{profile.secondaryIdentities.join(' · ')}</dd>
+            </div>
+            <div>
+              <dt class="mono">Direct Email</dt>
+              <dd><a href={`mailto:${profile.email}`} class="mono">{profile.email}</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- B. EVIDENCE OF IMPACT -->
+  <section class="section section-subtle" aria-labelledby="impact-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Verified Public Activity</span>
+          <h2 id="impact-heading">Evidence of impact</h2>
+        </div>
+        <p class="snapshot-stamp mono">
+          Snapshot dated {githubSnapshot.snapshotDate} · Synced {githubSnapshot.lastSyncedAt.replace('T', ' ').replace(':00Z', ' UTC')}
+        </p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card card">
+          <span class="metric-value mono">{githubSnapshot.metrics.mergedUpstreamPrs}</span>
+          <span class="metric-label">Merged upstream pull requests</span>
+          <span class="metric-note">Accepted into external repositories (excludes personal forks)</span>
+        </div>
+        <div class="metric-card card">
+          <span class="metric-value mono">{githubSnapshot.metrics.rollingYearContributions}</span>
+          <span class="metric-label">Rolling-year public contributions</span>
+          <span class="metric-note">12-month public GitHub contribution calendar</span>
+        </div>
+        <div class="metric-card card">
+          <span class="metric-value mono">{githubSnapshot.metrics.featuredUpstreamProjects}</span>
+          <span class="metric-label">Featured upstream projects</span>
+          <span class="metric-note">Dex · AgentiPY · PyHealth · Goose · RAEN</span>
+        </div>
+        <div class="metric-card card">
+          <span class="metric-value mono">{githubSnapshot.metrics.reportedGooseBugs}</span>
+          <span class="metric-label">Reported Goose CLI/runtime bugs</span>
+          <span class="metric-note">Reproducible trial-backed bug reports on aaif-goose/goose</span>
+        </div>
+        <div class="metric-card card">
+          <span class="metric-value mono">{githubSnapshot.metrics.openPullRequests}</span>
+          <span class="metric-label">Open upstream pull requests</span>
+          <span class="metric-note">Active PRs under maintainer review (separate from merged count)</span>
+        </div>
+      </div>
+
+      <p class="methodology-footnote">
+        <strong>Counting methodology:</strong> {githubSnapshot.methodologyNote}
+      </p>
+    </div>
+  </section>
+
+  <!-- C. FEATURED RESEARCH -->
+  <section class="section" aria-labelledby="research-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow eyebrow-research">Independent Research</span>
+          <h2 id="research-heading">Featured research</h2>
+        </div>
+        <a href="/research" class="btn btn-secondary">All research & protocols →</a>
+      </div>
+
+      <div class="research-preview-stack">
+        {researchData.projects.map((study) => (
+          <article class="card card-research research-preview-card">
+            <div class="research-preview-top">
+              <div class="badge badge-pass">{study.researchStatusLabel}</div>
+              <span class="mono research-version">{study.versionLabel}</span>
+            </div>
+
+            <h3>
+              <a href={`/research/${study.slug}`} class="plain-heading-link">{study.title}</a>
+            </h3>
+            <p class="research-subtitle">{study.subtitle}</p>
+
+            <div class="research-columns">
+              <div class="research-col">
+                <h4 class="mono mini-heading">Research Question</h4>
+                <p>{study.researchQuestion}</p>
+              </div>
+              <div class="research-col">
+                <h4 class="mono mini-heading">Methodology</h4>
+                <p>{study.methodologySummary}</p>
+              </div>
+            </div>
+
+            <div class="research-limitations-box">
+              <h4 class="mono mini-heading">Key Findings & Explicit Scope Limits</h4>
+              <ul>
+                <li>{study.keyFindingsSummary[0]}</li>
+                <li>{study.keyFindingsSummary[1]}</li>
+                <li><strong>Scope boundary:</strong> {study.limitations[0]} {study.limitations[1]}</li>
+              </ul>
+            </div>
+
+            <div class="card-footer-links">
+              <a href={`/research/${study.slug}`} class="btn btn-primary">Read full research report</a>
+              {study.websiteUrl && (
+                <a href={study.websiteUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  Research website ↗
+                </a>
+              )}
+              {study.repositoryUrl && (
+                <a href={study.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  GitHub repository ↗
+                </a>
+              )}
+              {study.protocolUrl && (
+                <a href={study.protocolUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">
+                  Protocol README ↗
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- D. SELECTED OPEN-SOURCE CONTRIBUTIONS -->
+  <section class="section section-subtle" id="skills" aria-labelledby="oss-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Upstream Engineering</span>
+          <h2 id="oss-heading">Selected open-source contributions</h2>
+        </div>
+        <a href="/open-source" class="btn btn-secondary">Open contribution explorer →</a>
+      </div>
+
+      <div class="oss-grid">
+        {githubSnapshot.upstreamRepositories.map((repo) => (
+          <article class="card card-interactive oss-card">
+            <div class="oss-card-header">
+              <div>
+                <h3 class="oss-repo-title">{repo.project}</h3>
+                <span class="mono oss-repo-slug">{repo.repo}</span>
+              </div>
+              <div class="oss-counts">
+                <span class="badge badge-pass">{repo.mergedPrs} merged</span>
+                {repo.openPrs > 0 && <span class="badge badge-info">{repo.openPrs} open</span>}
+                {repo.reportedIssues > 0 && <span class="badge">{repo.reportedIssues} issues</span>}
+              </div>
+            </div>
+            <p class="oss-domain mono">{repo.domain} · {repo.primaryLanguage}</p>
+            <p class="oss-summary">{repo.summary}</p>
+            <div class="oss-card-footer mono">
+              <a href={repo.url} target="_blank" rel="noopener noreferrer">Verify on GitHub ↗</a>
+              <a href={`/open-source?project=${encodeURIComponent(repo.project)}`}>Inspect PRs & issues →</a>
+            </div>
+          </article>
+        ))}
+
+        <article class="card card-interactive oss-card">
+          <div class="oss-card-header">
+            <div>
+              <h3 class="oss-repo-title">Stay-Safe</h3>
+              <span class="mono oss-repo-slug">chalkbadger/stay-safe#109</span>
+            </div>
+            <div class="oss-counts">
+              <span class="badge badge-pass">3 accepted</span>
+            </div>
+          </div>
+          <p class="oss-domain mono">Codex Configuration & Remediation Verification</p>
+          <p class="oss-summary">
+            Demonstrated how proposed sandbox remediation advice could restore approval prompts while unintentionally overriding a user's read-only permission profile; all three submitted challenges were accepted and fixed on main with regression tests.
+          </p>
+          <div class="oss-card-footer mono">
+            <a href="https://github.com/chalkbadger/stay-safe/issues/109" target="_blank" rel="noopener noreferrer">Issue #109 rulings ↗</a>
+            <a href="/open-source#staysafe">Read investigation →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. SELECTED ENGINEERING PROJECTS -->
+  <section class="section" id="projects" aria-labelledby="projects-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Applied Systems</span>
+          <h2 id="projects-heading">Selected engineering projects</h2>
+        </div>
+        <a href="/projects" class="btn btn-secondary">All projects & categories →</a>
+      </div>
+
+      <div class="projects-grid">
+        {featuredProjects.map((project) => (
+          <article class="card card-interactive project-card">
+            <div class="project-card-top">
+              <span class="badge">{project.category}</span>
+              {project.recognitionBadge ? (
+                <span class="badge badge-pass">{project.recognitionBadge}</span>
+              ) : (
+                <span class="mono project-year">{project.year}</span>
+              )}
+            </div>
+
+            <h3>
+              <a href={`/projects/${project.slug}`} class="plain-heading-link">{project.title}</a>
+            </h3>
+            <p class="project-tagline">{project.tagline}</p>
+            <p class="project-overview-snippet">{project.overview}</p>
+
+            <ul class="tag-list project-tags" aria-label="Technologies">
+              {project.techStack.slice(0, 5).map((t) => (
+                <li class="tag">{t}</li>
+              ))}
+            </ul>
+
+            <div class="project-card-links mono">
+              <a href={`/projects/${project.slug}`}>Case study →</a>
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live app ↗</a>
+              )}
+              {project.repoUrl && !project.repoNote && (
+                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Source ↗</a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- F. RECOGNITION -->
+  <section class="section section-subtle" id="experience" aria-labelledby="recognition-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Verified Achievements</span>
+          <h2 id="recognition-heading">Recognition & security research</h2>
+        </div>
+        <div class="header-btn-pair">
+          <a href="/recognition" class="btn btn-secondary">Full recognition log →</a>
+          <a href="/experience" class="btn btn-ghost">Experience timeline →</a>
+        </div>
+      </div>
+
+      <div class="recognition-grid">
+        {publicRecognition.slice(0, 4).map((item) => (
+          <article class="card recognition-card">
+            <div class="rec-meta mono">
+              <span>{item.organization}</span>
+              <span>{item.date}</span>
+            </div>
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+            <div class="rec-footer mono">
+              <span class="badge badge-pass">{item.category}</span>
+              {item.evidenceUrl && (
+                <a href={item.evidenceUrl} target="_blank" rel="noopener noreferrer">
+                  {item.evidenceLabel || 'Verify evidence'} ↗
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- G. CURRENTLY WORKING ON -->
+  <section class="section" aria-labelledby="now-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow eyebrow-research">Active Initiatives</span>
+          <h2 id="now-heading">Currently working on</h2>
+        </div>
+        <span class="mono snapshot-stamp">Factual status as of November 2026</span>
+      </div>
+
+      <div class="now-grid">
+        {profile.currentlyWorkingOn.map((item) => (
+          <article class="card now-card">
+            <div class="now-top mono">
+              <span class="badge badge-info">{item.category}</span>
+              <span>{item.dateLabel}</span>
+            </div>
+            <h3><a href={item.href} class="plain-heading-link">{item.title}</a></h3>
+            <p>{item.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- H. CONTACT & COLLABORATION -->
+  <section class="section section-subtle" id="contact" aria-labelledby="contact-cta-heading">
+    <div class="container">
+      <div class="card collab-banner">
+        <div class="collab-copy">
+          <span class="eyebrow">Collaboration</span>
+          <h2 id="contact-cta-heading">Collaborate on reliable AI systems & developer infrastructure</h2>
+          <p>
+            I welcome research collaborations, engineering roles and technical consulting inquiries involving AI agent reliability, permission and configuration safety, evaluation harnesses, open-source developer tooling and applied AI systems.
+          </p>
+        </div>
+        <div class="collab-actions">
+          <a href={`mailto:${profile.email}`} class="btn btn-primary">{profile.email}</a>
+          <a href="/contact" class="btn btn-secondary">Collaboration details →</a>
+          <a href="/Ibrahim_Rabiu_CV_2026.pdf" download class="btn btn-ghost mono">Download CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding-block: var(--space-12) var(--space-12);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .hero-identity-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .identity-sep {
+    color: var(--text-muted);
+  }
+
+  .hero-role {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .hero-headline {
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 64ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-meta-strip li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-muted);
+  }
+
+  .meta-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-research);
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-secondary-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .hero-secondary-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .hero-secondary-links a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .hero-dossier {
+    background-color: var(--bg-secondary);
+  }
+
+  .dossier-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .dossier-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .dossier-list dt {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+  }
+
+  .dossier-list dd {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .snapshot-stamp {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-5);
+  }
+
+  .metric-value {
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-label {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: var(--space-1);
+  }
+
+  .metric-note {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .methodology-footnote {
+    margin-top: var(--space-5);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    max-width: 95ch;
+  }
+
+  .research-preview-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .research-preview-card {
+    padding: var(--space-8);
+  }
+
+  .research-preview-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .research-version {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .plain-heading-link {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .plain-heading-link:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .research-subtitle {
+    margin-top: var(--space-2);
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    max-width: 78ch;
+  }
+
+  .research-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .mini-heading {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .research-col p {
+    font-size: var(--text-sm);
+  }
+
+  .research-limitations-box {
+    margin-top: var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+  }
+
+  .research-limitations-box ul {
+    padding-left: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .research-limitations-box li + li {
+    margin-top: 0.35rem;
+  }
+
+  .card-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .oss-grid,
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .oss-card,
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .oss-card-header,
+  .project-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .oss-repo-title {
+    font-size: var(--text-lg);
+  }
+
+  .oss-repo-slug,
+  .project-year {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .oss-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .oss-domain {
+    font-size: var(--text-xs);
+    color: var(--accent-primary);
+  }
+
+  .oss-summary,
+  .project-overview-snippet {
+    font-size: var(--text-sm);
+    flex: 1;
+  }
+
+  .project-tagline {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .oss-card-footer,
+  .project-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .recognition-grid,
+  .now-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .recognition-card,
+  .now-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .rec-meta,
+  .now-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .rec-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .header-btn-pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .collab-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+
+  .collab-copy {
+    max-width: 62ch;
+  }
+
+  .collab-copy h2 {
+    margin-block: var(--space-2) var(--space-3);
+  }
+
+  .collab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 1120px) {
+    .metrics-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .oss-grid,
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .research-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .metrics-grid,
+    .oss-grid,
+    .projects-grid,
+    .recognition-grid,
+    .now-grid {
+      grid-template-columns: 1fr;
+    }
+    .research-preview-card,
+    .collab-banner {
+      padding: var(--space-5);
+    }
+  }
+</style>

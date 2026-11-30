@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { estimateReadingTimeMinutes } from '../../lib/data';
+
+const allNotes = await getCollection('writing', ({ data }) => {
+  return data.status === 'published' && data.visibility === 'public';
+});
+
+const sortedNotes = allNotes.sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+
+const proposedTopics = [
+  {
+    title: 'When fixing an AI agent permission introduces another regression',
+    category: 'Agent security',
+    note: 'Proposed essay examining cross-layer configuration overrides and negative-control design.',
+  },
+  {
+    title: 'Evaluating permission repair behavior in coding agents',
+    category: 'AI reliability',
+    note: 'Proposed methodological write-up contrasting static config inspection with end-to-end tool dispatch.',
+  },
+  {
+    title: 'Lessons from debugging Goose CLI behavior',
+    category: 'Open-source engineering',
+    note: 'Proposed engineering retrospective on broken-pipe panics, clap shared structs and non-interactive terminal guards.',
+  },
+  {
+    title: 'Designing reproducible AI agent experiments',
+    category: 'Reproducibility',
+    note: 'Proposed guide on pre-run cryptographic freezes, pinned toolchains and independent fixture journals.',
+  },
+  {
+    title: 'What EvidenceShift reveals about benchmark ceiling effects',
+    category: 'Research notes',
+    note: 'Proposed analysis of synthetic pilot saturation, token overhead and counterfactual pair confounds.',
+  },
+  {
+    title: 'Testing AI systems beyond successful execution',
+    category: 'Developer tooling',
+    note: 'Proposed practitioner essay on verifying preserved denials and abstention boundaries in applied AI.',
+  },
+];
+---
+
+<BaseLayout
+  title="Technical Writing & Research Notes | Ibrahim Rabiu (Alhibb)"
+  description="Verified protocol documentation, agent-security investigation notes and forthcoming research topics by Ibrahim Rabiu (@Alhibb)."
+  canonicalPath="/writing"
+  ogImage="/og/writing.svg"
+  breadcrumbs={[{ label: 'Writing' }]}
+>
+  <section class="section">
+    <div class="container">
+      <div class="writing-header">
+        <div>
+          <span class="eyebrow">Technical Writing & Research Notes</span>
+          <h1>Notes on AI reliability, agent safety & reproducibility</h1>
+          <p class="lead">
+            Source-verified technical notes distilled from public research repositories and upstream investigations, with full support for syntax highlighting, mathematical notation, citations and <a href="/rss.xml">RSS syndication</a>.
+          </p>
+        </div>
+        <a href="/rss.xml" class="btn btn-secondary mono">RSS Feed (/rss.xml)</a>
+      </div>
+
+      <!-- Published Source-Derived Notes -->
+      <h2 class="sub-heading">Published protocol & investigation notes</h2>
+      <div class="notes-stack">
+        {sortedNotes.map((entry) => {
+          const readMin = estimateReadingTimeMinutes(entry.body || '');
+          return (
+            <article class="card card-interactive note-card">
+              <div class="note-meta mono">
+                <span class="badge badge-info">{entry.data.category}</span>
+                <span class="badge">{entry.data.noteKind}</span>
+                <time datetime={entry.data.publishedAt}>{entry.data.publishedAt}</time>
+                <span>· {readMin} min read</span>
+              </div>
+
+              <h3><a href={`/writing/${entry.id}`}>{entry.data.title}</a></h3>
+              <p>{entry.data.description}</p>
+
+              <p class="provenance-line mono">
+                <strong>Source provenance:</strong> {entry.data.provenanceNotice}
+              </p>
+
+              <div class="note-footer mono">
+                <a href={`/writing/${entry.id}`}>Read technical note →</a>
+                <a href={entry.data.sourceUrl} target="_blank" rel="noopener noreferrer">Upstream artifact ↗</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Proposed & Forthcoming Topics (Explicitly Labeled Unpublished per Author Governance) -->
+  <section class="section section-subtle" aria-labelledby="proposed-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow eyebrow-research">Editorial Roadmap</span>
+          <h2 id="proposed-heading">Proposed & forthcoming article topics</h2>
+        </div>
+        <span class="badge badge-warn">Proposed topics · Not yet published</span>
+      </div>
+
+      <p class="queue-explainer">
+        The topics below represent planned author-written essays grounded in ongoing AgentConform, EvidenceShift and open-source work. They are listed as proposed topics rather than published articles until author drafting and review are complete.
+      </p>
+
+      <div class="proposed-grid">
+        {proposedTopics.map((topic) => (
+          <div class="card proposed-card">
+            <div class="proposed-top mono">
+              <span class="badge">{topic.category}</span>
+              <span class="unpublished-label">Forthcoming</span>
+            </div>
+            <h3>{topic.title}</h3>
+            <p>{topic.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .writing-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .lead {
+    margin-top: var(--space-3);
+    max-width: 68ch;
+    font-size: var(--text-lg);
+  }
+
+  .sub-heading {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-5);
+  }
+
+  .notes-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .note-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+  }
+
+  .note-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .note-card h3 a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .note-card h3 a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .provenance-line {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    background-color: var(--bg-secondary);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .note-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .queue-explainer {
+    max-width: 76ch;
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-6);
+  }
+
+  .proposed-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .proposed-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .proposed-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .proposed-card h3 {
+    font-size: var(--text-base);
+  }
+
+  .proposed-card p {
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 780px) {
+    .proposed-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

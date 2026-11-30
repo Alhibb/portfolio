@@ -1,0 +1,40 @@
+# =========================================================================
+# Alhibb Portfolio V2.0 — Apache Production Configuration (.htaccess)
+# =========================================================================
+
+Options -Indexes
+
+# Custom 404 Document
+ErrorDocument 404 /404.html
+
+# Legacy URL Redirects & Backwards Compatibility
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect broken V1 CV path to verified 2026 CV PDF
+  RewriteRule ^Ibrahim_Rabiu_CV_v4\.pdf$ /Ibrahim_Rabiu_CV_2026.pdf [R=301,L]
+
+  # Block direct web access to source/maintenance directories if deployed whole-folder
+  RewriteRule ^(src|data|scripts|tests|docs|node_modules|\.astro|\.github)(/|$) - [F,L]
+  RewriteRule ^(package(-lock)?\.json|tsconfig\.json|astro\.config\.mjs|vitest\.config\.ts|playwright\.config\.ts)$ - [F,L]
+</IfModule>
+
+# Production Security Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:;"
+</IfModule>
+
+# Static Asset Caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/avif "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>

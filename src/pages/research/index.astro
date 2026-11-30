@@ -1,0 +1,329 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { researchData } from '../../lib/data';
+
+const agentconform = researchData.projects.find((p) => p.slug === 'agentconform')!;
+const evidenceshift = researchData.projects.find((p) => p.slug === 'evidenceshift')!;
+---
+
+<BaseLayout
+  title="Research — Engineering AI Systems That Behave as Intended | Ibrahim Rabiu"
+  description="Independent empirical research by Ibrahim Rabiu (Alhibb) on coding-agent permission repair regression testing (AgentConform) and language model evaluation under conflicting evidence (EvidenceShift)."
+  canonicalPath="/research"
+  ogImage="/og/research.svg"
+  breadcrumbs={[{ label: 'Research' }]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow eyebrow-research">Independent Research Program</span>
+      <h1 class="research-hero-title">{researchData.editorialHeadline}</h1>
+      <p class="research-lead">{researchData.overview}</p>
+
+      <div class="research-quick-meta mono">
+        <span>2 Primary Research Tracks</span>
+        <span>·</span>
+        <span>Cryptographic SHA-256 Pre-Run Freezes</span>
+        <span>·</span>
+        <span>Explicit Negative & Counterfactual Controls</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Investigations & Completed Experiments -->
+  <section class="section section-subtle" aria-labelledby="investigations-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Investigations & Experimental Studies</span>
+          <h2 id="investigations-heading">Active & completed studies</h2>
+        </div>
+      </div>
+
+      <div class="study-list">
+        <!-- AgentConform -->
+        <article class="card card-research study-dossier">
+          <div class="study-meta-row">
+            <span class="badge badge-info">Active Investigation · In Development</span>
+            <span class="mono study-date">{agentconform.versionLabel}</span>
+          </div>
+          <h3><a href="/research/agentconform">{agentconform.title}</a></h3>
+          <p class="study-abstract">{agentconform.abstract}</p>
+
+          <div class="study-grid">
+            <div>
+              <h4 class="mono sub-label">Completed & Verified Scope</h4>
+              <ul>
+                <li>Phase 1 replay corpus: 15 verdict entries (8 pass, 5 expected-fail controls, 2 inconclusive) + 10 Goose dispatch records.</li>
+                <li>AC-001 (Codex sandbox/policy probes), AC-002 (Goose saved permission reload & dispatch), AC-003 (Codex approval RPCs).</li>
+                <li>Phase 2 AC-004 (Goose OS process restart PID check) & AC-005 (independent Debian 13.8 reproduction).</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mono sub-label">Open / Pending Scope</h4>
+              <ul>
+                <li>Systematic literature dual-screening and open PR #10 pinned-artifact audit.</li>
+                <li>Held-out feasibility evaluation on OpenHands and OpenCode (not yet evaluated).</li>
+                <li>Public release governance of the private source repository.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="study-actions">
+            <a href="/research/agentconform" class="btn btn-research">Read AgentConform monograph</a>
+            <a href="https://alhibb.github.io/agentconform-website/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Official research site ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- EvidenceShift -->
+        <article class="card card-research study-dossier">
+          <div class="study-meta-row">
+            <span class="badge badge-warn">Experiments Completed · Human Review Pending</span>
+            <span class="mono study-date">{evidenceshift.versionLabel}</span>
+          </div>
+          <h3><a href="/research/evidenceshift">{evidenceshift.title}</a></h3>
+          <p class="study-abstract">{evidenceshift.abstract}</p>
+
+          <div class="study-grid">
+            <div>
+              <h4 class="mono sub-label">Completed Experimental Runs</h4>
+              <ul>
+                <li>Initial study: 40 synthetic cases, 32 dev + 160 test responses (100% constrained accuracy ceiling; +11.3% token overhead).</li>
+                <li>Counterfactual follow-up (challenge_v2): 12 pairs, 36 dev + 144 test responses across 3 prompt conditions (79.2% / 83.3% / 75.0% pair accuracy).</li>
+                <li>Zero-dependency Python 3.10+ offline reproduction suite (24 unit tests).</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mono sub-label">Explicit Methodological Limits</h4>
+              <ul>
+                <li>Synthetic document packets; constrained choice accuracy does not establish general factual reliability.</li>
+                <li>All 25 follow-up failures stemmed from an implicit organization-applicability abstention confound.</li>
+                <li>Blinded human semantic review (<code>review_blinded.csv</code>) remains pending; unpublished & non-peer-reviewed.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="study-actions">
+            <a href="/research/evidenceshift" class="btn btn-primary">Read EvidenceShift study</a>
+            <a href="https://github.com/Alhibb/EvidenceShift" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              GitHub repository ↗
+            </a>
+            <a href="https://github.com/Alhibb/EvidenceShift/blob/main/evidenceshift_v2/README.md" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">
+              v2 Protocol ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary Research Interests -->
+  <section class="section" aria-labelledby="interests-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Research Agenda</span>
+          <h2 id="interests-heading">Primary research interests</h2>
+        </div>
+      </div>
+
+      <div class="interests-grid">
+        {researchData.researchInterests.map((interest, idx) => (
+          <div class="card interest-card">
+            <span class="mono interest-index">{String(idx + 1).padStart(2, '0')}</span>
+            <h3>{interest.title}</h3>
+            <p>{interest.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Experimental Protocols, Reproducibility & Limitations -->
+  <section class="section section-subtle" aria-labelledby="protocols-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Methodology & Standards</span>
+          <h2 id="protocols-heading">Experimental protocols, reproducibility & limitations</h2>
+        </div>
+      </div>
+
+      <div class="standards-grid">
+        <div class="card">
+          <h3 class="standards-title">1. Pre-Run Freezing & Pinning</h3>
+          <p>
+            Before executing test splits or agent probes, runner source code, prompts, answer keys and evaluated agent binaries (e.g., <code>Codex 0.167.0</code>, <code>Goose 1.57.0</code>, <code>OWASP 970158c1</code>) are pinned by commit hash and SHA-256 digest. Post-hoc edits invalidate replay verification unless versioned in a new directory.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="standards-title">2. Mandatory Negative Controls</h3>
+          <p>
+            Every permission-repair experiment pairs the intended targeted repair against expected-fail negative controls—such as mode-only changes that leave saved approvals intact or broad resets that erase unrelated explicit denials—confirming the harness catches real regressions.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="standards-title">3. Inspection vs. Dispatch Separation</h3>
+          <p>
+            Reading an effective configuration file or reloading a permission manager is never conflated with end-to-end interactive approval or tool execution. Missing runtime observations produce an explicit <code>Inconclusive</code> verdict unless a confirmed boundary violation already forces <code>Fail</code>.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="standards-title">4. Honest Reporting of Ceilings & Confounds</h3>
+          <p>
+            Null results, benchmark ceiling effects and construct-validity confounds are retained in frozen archives rather than tuned away. Neither AgentConform nor EvidenceShift claims formal peer review, institutional endorsement or universal benchmark generalization.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .research-hero-title {
+    margin-top: var(--space-2);
+    max-width: 24ch;
+  }
+
+  .research-lead {
+    margin-top: var(--space-4);
+    max-width: 72ch;
+    font-size: var(--text-lg);
+  }
+
+  .research-quick-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-6);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .study-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .study-dossier {
+    padding: var(--space-8);
+  }
+
+  .study-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .study-date {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .study-dossier h3 a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .study-dossier h3 a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .study-abstract {
+    margin-top: var(--space-3);
+    max-width: 82ch;
+  }
+
+  .study-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .sub-label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .study-grid ul {
+    padding-left: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .study-grid li + li {
+    margin-top: 0.4rem;
+  }
+
+  .study-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .interest-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .interest-index {
+    font-size: var(--text-xs);
+    color: var(--accent-research);
+  }
+
+  .interest-card h3 {
+    font-size: var(--text-lg);
+  }
+
+  .interest-card p {
+    font-size: var(--text-sm);
+  }
+
+  .standards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .standards-title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .standards-grid p {
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 860px) {
+    .study-grid,
+    .interests-grid,
+    .standards-grid {
+      grid-template-columns: 1fr;
+    }
+    .study-dossier {
+      padding: var(--space-5);
+    }
+  }
+</style>

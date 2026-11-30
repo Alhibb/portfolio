@@ -1,0 +1,71 @@
+{
+  "account": "Alhibb",
+  "snapshotDate": "2026-11-30",
+  "lastSyncedAt": "2026-11-30T05:14:00Z",
+  "syncSource": "GitHub REST & GraphQL API verified snapshot (Alhibb)",
+  "methodologyNote": "Counts strictly include pull requests merged into explicitly configured external upstream repositories (exmergo/dex, niceberginc/agentipy, sunlabuiuc/PyHealth, aaif-goose/goose, bshelby88/raen-bounties). Self-owned repositories and personal fork pull requests (such as Alhibb/raen-bounties#1) are excluded from upstream merged totals. Open pull requests, reported issues, and rolling 12-month public calendar contributions are reported separately.",
+  "metrics": {
+    "mergedUpstreamPrs": 48,
+    "rollingYearContributions": 207,
+    "featuredUpstreamProjects": 5,
+    "reportedGooseBugs": 5,
+    "openPullRequests": 4
+  },
+  "upstreamRepositories": [
+    {
+      "project": "Dex",
+      "repo": "exmergo/dex",
+      "url": "https://github.com/exmergo/dex/pulls?q=is%3Apr+author%3AAlhibb+is%3Amerged",
+      "mergedPrs": 24,
+      "openPrs": 1,
+      "reportedIssues": 0,
+      "primaryLanguage": "Python / SQL",
+      "domain": "Agent-Native Analytics Engineering",
+      "summary": "Cube token scope enforcement, dbt incremental test scaffolding, compiled manifest ref() disambiguation, semantic join validation and Elementary row-sampling safeguards."
+    },
+    {
+      "project": "AgentiPY",
+      "repo": "niceberginc/agentipy",
+      "url": "https://github.com/niceberginc/agentipy/pulls?q=is%3Apr+author%3AAlhibb+is%3Amerged",
+      "mergedPrs": 15,
+      "openPrs": 2,
+      "reportedIssues": 3,
+      "primaryLanguage": "Python",
+      "domain": "Autonomous Agent SDK & MCP Tooling",
+      "summary": "Windows asyncio/aiodns compatibility fixes, Discord MCP server implementation, LangChain + RugCheck tooling, CoinGecko API updates and SDK v3 integration work."
+    },
+    {
+      "project": "PyHealth",
+      "repo": "sunlabuiuc/PyHealth",
+      "url": "https://github.com/sunlabuiuc/PyHealth/pulls?q=is%3Apr+author%3AAlhibb+is%3Amerged",
+      "mergedPrs": 7,
+      "openPrs": 0,
+      "reportedIssues": 0,
+      "primaryLanguage": "Python / PyTorch",
+      "domain": "Healthcare Deep Learning & Calibration",
+      "summary": "Clinical EHR and disease-graph architectures (BEHRT, BiteNet, UDC, DescEmb, CHET, GAME) and group-conditional fair conformal prediction in pyhealth.calib."
+    },
+    {
+      "project": "Goose",
+      "repo": "aaif-goose/goose",
+      "url": "https://github.com/aaif-goose/goose/pulls?q=is%3Apr+author%3AAlhibb",
+      "mergedPrs": 1,
+      "openPrs": 1,
+      "reportedIssues": 5,
+      "primaryLanguage": "Rust",
+      "domain": "Open-Source Coding Agent Runtime & CLI",
+      "summary": "Session CLI help accuracy fix (#13741), non-interactive deletion safeguards (#13863), and five reproducible bug reports covering broken-pipe panics, terminal guards and path validation."
+    },
+    {
+      "project": "RAEN",
+      "repo": "bshelby88/raen-bounties",
+      "url": "https://github.com/bshelby88/raen-bounties/pull/28",
+      "mergedPrs": 1,
+      "openPrs": 0,
+      "reportedIssues": 1,
+      "primaryLanguage": "Python",
+      "domain": "Agentic x402 Micropayments & Cryptography",
+      "summary": "Standards-compliant EIP-712 / EIP-3009 typed-data signing via eth-account, correcting NIST SHA3-256 vs Keccak-256 digest divergence in x402 payment challenges (#28)."
+    }
+  ]
+}

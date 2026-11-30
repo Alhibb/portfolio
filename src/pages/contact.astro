@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../lib/data';
+
+const collaborationAreas = [
+  'AI reliability engineering',
+  'AI research engineering',
+  'Agent security and evaluation',
+  'Applied AI development',
+  'Open-source collaboration',
+  'Developer infrastructure',
+  'Technical consulting',
+];
+---
+
+<BaseLayout
+  title="Contact & Collaboration | Ibrahim Rabiu (Alhibb)"
+  description="Contact Ibrahim Rabiu (Alhibb) for AI reliability engineering, research collaboration, coding-agent evaluation, developer infrastructure and technical consulting."
+  canonicalPath="/contact"
+  ogImage="/og/default.svg"
+  breadcrumbs={[{ label: 'Contact' }]}
+>
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Contact & Collaboration</span>
+        <h1>Start a technical or research conversation</h1>
+        <p class="lead">
+          I collaborate with research groups, engineering teams and open-source maintainers internationally from Nigeria. Direct email is the fastest and most reliable channel.
+        </p>
+
+        <div class="card direct-email-card">
+          <span class="mono label-sm">Primary Email</span>
+          <a href={`mailto:${profile.email}`} class="email-address mono">{profile.email}</a>
+          <div class="direct-btns">
+            <a href={`mailto:${profile.email}`} class="btn btn-primary">Send email directly</a>
+            <button type="button" id="copy-email-btn" class="btn btn-secondary mono" data-email={profile.email}>
+              Copy address
+            </button>
+          </div>
+        </div>
+
+        <h2 class="areas-heading">Collaboration areas</h2>
+        <ul class="areas-list">
+          {collaborationAreas.map((area) => (
+            <li class="card area-pill">
+              <span class="area-dot" aria-hidden="true"></span>
+              <span>{area}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2 class="areas-heading">Verified public profiles</h2>
+        <ul class="social-grid">
+          {profile.socialLinks.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" class="card card-interactive social-card">
+                <strong>{s.label}</strong>
+                <span class="mono">{s.handle || s.url} ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Honest Mailto Inquiry Composer (Never simulates backend delivery) -->
+      <aside class="card composer-card" aria-labelledby="composer-heading">
+        <h2 id="composer-heading">Compose an email draft</h2>
+        <p class="composer-note">
+          This helper formats your subject and message and opens it in your configured email client via <code>mailto:{profile.email}</code>. No personal data is stored on this static website, and delivery is never simulated.
+        </p>
+
+        <form id="mailto-composer" class="composer-form">
+          <div class="field">
+            <label for="collab-topic">Collaboration Category</label>
+            <select id="collab-topic" name="topic">
+              {collaborationAreas.map((area) => (
+                <option value={area}>{area}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="collab-name">Your Name or Organization</label>
+            <input id="collab-name" name="name" type="text" autocomplete="name" placeholder="Optional" />
+          </div>
+
+          <div class="field">
+            <label for="collab-body">Brief Context <span aria-hidden="true">*</span></label>
+            <textarea
+              id="collab-body"
+              name="body"
+              rows="5"
+              required
+              placeholder="Share the research problem, role, repository or system context..."
+            ></textarea>
+            <p id="composer-error" class="field-error" role="alert" hidden>
+              Please include a brief message before opening your email draft.
+            </p>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Open in Email Client (mailto)
+          </button>
+
+          <p class="fallback-line mono">
+            Fallback: email <a href={`mailto:${profile.email}`}>{profile.email}</a> directly.
+          </p>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var addr = copyBtn.getAttribute('data-email') || '';
+          if (navigator.clipboard && addr) {
+            navigator.clipboard.writeText(addr).then(function () {
+              copyBtn.textContent = 'Copied';
+              setTimeout(function () { copyBtn.textContent = 'Copy address'; }, 1600);
+            });
+          }
+        });
+      }
+
+      var form = document.getElementById('mailto-composer');
+      var topicEl = document.getElementById('collab-topic');
+      var nameEl = document.getElementById('collab-name');
+      var bodyEl = document.getElementById('collab-body');
+      var errEl = document.getElementById('composer-error');
+
+      if (form && topicEl && nameEl && bodyEl) {
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var msg = bodyEl.value.trim();
+          if (!msg) {
+            if (errEl) errEl.hidden = false;
+            bodyEl.focus();
+            return;
+          }
+          if (errEl) errEl.hidden = true;
+          var topic = topicEl.value;
+          var sender = nameEl.value.trim();
+          var subject = '[' + topic + '] Inquiry' + (sender ? ' — ' + sender : '');
+          var href =
+            'mailto:alhibb01@gmail.com?subject=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent(msg);
+          window.location.href = href;
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .lead {
+    margin-top: var(--space-3);
+    max-width: 62ch;
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-6);
+  }
+
+  .direct-email-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    background-color: var(--bg-secondary);
+  }
+
+  .label-sm {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .email-address {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .direct-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .areas-heading {
+    font-size: var(--text-lg);
+    margin-block: var(--space-8) var(--space-4);
+  }
+
+  .areas-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .area-pill {
+    padding: 0.7rem 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .area-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-research);
+    flex-shrink: 0;
+  }
+
+  .social-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .social-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+  }
+
+  .social-card span {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .composer-card {
+    background-color: var(--bg-secondary);
+  }
+
+  .composer-card h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .composer-note {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  .composer-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .field label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+  }
+
+  .field-error {
+    font-size: var(--text-xs);
+    color: var(--status-fail);
+  }
+
+  .fallback-line {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 920px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .areas-list,
+    .social-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

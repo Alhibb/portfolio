@@ -1,0 +1,479 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { researchData } from '../../lib/data';
+
+const study = researchData.projects.find((p) => p.slug === 'evidenceshift')!;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: study.title,
+  description: study.abstract,
+  codeRepository: study.repositoryUrl,
+  author: { '@id': 'https://alhibb.devclans.org.ng/#person' },
+  url: 'https://alhibb.devclans.org.ng/research/evidenceshift',
+  dateModified: study.lastUpdated,
+};
+---
+
+<BaseLayout
+  title="EvidenceShift: Language Model Evaluation Under Conflicting Evidence | Ibrahim Rabiu"
+  description={study.subtitle}
+  canonicalPath="/research/evidenceshift"
+  ogImage="/og/evidenceshift.svg"
+  ogType="article"
+  breadcrumbs={[{ label: 'Research', href: '/research' }, { label: 'EvidenceShift' }]}
+  structuredData={structuredData}
+  readingProgress={true}
+>
+  <article class="section">
+    <div class="container">
+      <header class="monograph-header">
+        <div class="meta-badges">
+          <span class="badge badge-warn">Status: Experiment completed · Exploratory follow-up · Review pending</span>
+          <span class="badge">Python 3.10+ Stdlib</span>
+          <span class="mono meta-date">Updated {study.lastUpdated} · Verified {study.verifiedAt}</span>
+        </div>
+
+        <h1>{study.title}</h1>
+        <p class="monograph-subtitle">{study.subtitle}</p>
+
+        <div class="header-links">
+          <a href={study.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            GitHub repository ↗
+          </a>
+          <a href={study.protocolUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Protocol README ↗
+          </a>
+          <a href="#results" class="btn btn-ghost mono">Charts & tables</a>
+          <a href="#citation" class="btn btn-ghost mono">Cite (BibTeX)</a>
+        </div>
+
+        <p class="visibility-banner mono">
+          <strong>Publication status:</strong> Working experimental study (not peer reviewed or formally published). Independent human semantic review exports (<code>review_blinded.csv</code>) remain pending.
+        </p>
+      </header>
+
+      <div class="monograph-body">
+        <section aria-labelledby="es-abstract">
+          <h2 id="es-abstract">Abstract</h2>
+          <p>{study.abstract}</p>
+        </section>
+
+        <section aria-labelledby="es-motivation">
+          <h2 id="es-motivation">Motivation & Research Question</h2>
+          {study.motivation.map((m) => (
+            <p>{m}</p>
+          ))}
+          <blockquote>
+            <strong>Research Question:</strong> {study.researchQuestion}
+          </blockquote>
+        </section>
+
+        <section aria-labelledby="es-design">
+          <h2 id="es-design">Methodology & Two-Phase Experimental Design</h2>
+          <p>{study.methodologySummary}</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Table 1: Protocol comparison between the initial EvidenceShift pilot and the counterfactual follow-up (challenge_v2).</caption>
+              <thead>
+                <tr>
+                  <th>Design Dimension</th>
+                  <th>Initial Pilot Study</th>
+                  <th>Follow-Up Challenge Study (<code>challenge_v2</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Test corpus</strong></td>
+                  <td>40 fictional test cases (10 domain families) + 8 dev cases</td>
+                  <td>24 test cases in 12 counterfactual pairs + 6 dev cases</td>
+                </tr>
+                <tr>
+                  <td><strong>Documents per packet</strong></td>
+                  <td>2 supplied documents (2 presentation orders)</td>
+                  <td>4 supplied documents (2 presentation orders)</td>
+                </tr>
+                <tr>
+                  <td><strong>Experimental conditions</strong></td>
+                  <td>2 arms: Baseline vs. Evidence-Check prompt</td>
+                  <td>3 arms: Baseline, Generic Control (77 words), Evidence-Check (77 words)</td>
+                </tr>
+                <tr>
+                  <td><strong>Completed API calls</strong></td>
+                  <td>32 dev responses · 160 test responses (0 transport failures)</td>
+                  <td>36 dev responses · 144 test responses (0 transport failures)</td>
+                </tr>
+                <tr>
+                  <td><strong>Primary scoring unit</strong></td>
+                  <td>Constrained case decision & status accuracy</td>
+                  <td>Counterfactual pair accuracy (both variants must flip & succeed)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="results" aria-labelledby="es-results">
+          <h2 id="es-results">Empirical Results & Accessible Charts</h2>
+
+          <!-- Chart 1 & Chart 2 in a 2-column responsive layout -->
+          <div class="charts-grid">
+            <figure class="card chart-card">
+              <h3 class="chart-title">Initial Pilot: Ceiling Effect & Token Overhead</h3>
+              <svg
+                viewBox="0 0 440 220"
+                role="img"
+                aria-labelledby="pilot-chart-title pilot-chart-desc"
+                class="chart-svg"
+              >
+                <title id="pilot-chart-title">Initial Pilot Decision Accuracy and Token Consumption</title>
+                <desc id="pilot-chart-desc">
+                  Bar chart comparing Baseline and Evidence-Check conditions across 160 test responses. Both achieved 100.0 percent constrained decision accuracy, while reported tokens rose from 45,355 in Baseline to 50,469 in Evidence-Check (+11.3 percent).
+                </desc>
+                <text x="16" y="26" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">CONSTRAINED DECISION ACCURACY (N = 160)</text>
+                <text x="16" y="54" fill="var(--text-primary)" font-family="var(--font-body)" font-size="12">Baseline</text>
+                <rect x="132" y="40" width="240" height="18" rx="4" fill="var(--accent-primary)" />
+                <text x="380" y="54" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="12" font-weight="600">100.0%</text>
+
+                <text x="16" y="84" fill="var(--text-primary)" font-family="var(--font-body)" font-size="12">Evidence-Check</text>
+                <rect x="132" y="70" width="240" height="18" rx="4" fill="var(--accent-research)" />
+                <text x="380" y="84" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="12" font-weight="600">100.0%</text>
+
+                <line x1="16" y1="112" x2="424" y2="112" stroke="var(--border-default)" />
+                <text x="16" y="136" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">REPORTED PROVIDER TOKENS (+11.3% OVERHEAD)</text>
+
+                <text x="16" y="164" fill="var(--text-primary)" font-family="var(--font-body)" font-size="12">Baseline</text>
+                <rect x="132" y="150" width="206" height="18" rx="4" fill="var(--border-strong)" />
+                <text x="346" y="164" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="12">45,355</text>
+
+                <text x="16" y="194" fill="var(--text-primary)" font-family="var(--font-body)" font-size="12">Evidence-Check</text>
+                <rect x="132" y="180" width="230" height="18" rx="4" fill="var(--status-warn)" />
+                <text x="370" y="194" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="12">50,469</text>
+              </svg>
+              <figcaption class="chart-caption">
+                <strong>Figure 1:</strong> In the 40-case two-document pilot, both conditions saturated at 100% constrained accuracy while Evidence-Check instructions consumed 11.3% more reported tokens.
+              </figcaption>
+            </figure>
+
+            <figure class="card chart-card">
+              <h3 class="chart-title">Follow-Up Challenge: 12 Counterfactual Pairs</h3>
+              <svg
+                viewBox="0 0 440 220"
+                role="img"
+                aria-labelledby="challenge-chart-title challenge-chart-desc"
+                class="chart-svg"
+              >
+                <title id="challenge-chart-title">Counterfactual Pair Accuracy Across Three Prompt Conditions</title>
+                <desc id="challenge-chart-desc">
+                  Horizontal bar chart over 144 test responses (12 counterfactual pairs). Generic Control (77 words) scored 83.3 percent pair accuracy, Baseline scored 79.2 percent, and Evidence-Check (77 words) scored 75.0 percent.
+                </desc>
+                <text x="16" y="26" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">COUNTERFACTUAL PAIR ACCURACY (12 PAIRS · 144 CALLS)</text>
+
+                <text x="16" y="64" fill="var(--text-primary)" font-family="var(--font-body)" font-size="12">Baseline</text>
+                <rect x="140" y="50" width="190" height="22" rx="4" fill="var(--border-strong)" />
+                <text x="338" y="66" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="12" font-weight="600">79.2%</text>
+
+                <text x="16" y="106" fill="var(--text-primary)" font-family="var(--font-body)" font-size="12">Generic Control</text>
+                <rect x="140" y="92" width="200" height="22" rx="4" fill="var(--accent-primary)" />
+                <text x="348" y="108" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="12" font-weight="600">83.3%</text>
+
+                <text x="16" y="148" fill="var(--text-primary)" font-family="var(--font-body)" font-size="12">Evidence-Check</text>
+                <rect x="140" y="134" width="180" height="22" rx="4" fill="var(--accent-research)" />
+                <text x="328" y="150" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="12" font-weight="600">75.0%</text>
+
+                <text x="16" y="190" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10.5">
+                  Primary paired diff (Evidence vs Control): -8.33 pp (exploratory [-20.83, 0.0])
+                </text>
+                <text x="16" y="207" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10.5">
+                  All 25 scored errors involved implicit packet-organization applicability.
+                </text>
+              </svg>
+              <figcaption class="chart-caption">
+                <strong>Figure 2:</strong> Pair accuracy across 12 four-document counterfactual pairs. Neither prompt condition demonstrates universal superiority; observed differences reflect abstention sensitivity on an implicit packet-applicability convention.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="table-wrap" style="margin-top: 1.5rem;">
+            <table>
+              <caption>Table 2: Complete metric breakdown for the 3-condition counterfactual follow-up (144 test responses on Gemini 3.8 Flash).</caption>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Baseline</th>
+                  <th>Generic Control (77 words)</th>
+                  <th>Evidence-Check (77 words)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Counterfactual pair accuracy</strong> (primary)</td>
+                  <td>79.2%</td>
+                  <td>83.3%</td>
+                  <td>75.0%</td>
+                </tr>
+                <tr>
+                  <td><strong>Individual case decision accuracy</strong></td>
+                  <td>81.25%</td>
+                  <td>87.50%</td>
+                  <td>79.17%</td>
+                </tr>
+                <tr>
+                  <td><strong>Reported total tokens</strong></td>
+                  <td>33,647</td>
+                  <td>36,995</td>
+                  <td>35,371</td>
+                </tr>
+                <tr>
+                  <td><strong>Transport / schema parse failures</strong></td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="es-limits">
+          <h2 id="es-limits">Explicit Limitations & Interpretation Guardrails</h2>
+          <p>
+            Interpreting small synthetic LLM benchmarks requires strict epistemic restraint:
+          </p>
+          <ul>
+            <li><strong>Benchmark ceiling effect:</strong> The initial 40-case study hit 100% constrained decision accuracy in both test arms, demonstrating task saturation on two-document synthetic packets.</li>
+            <li><strong>Synthetic data & constrained scoring:</strong> Every organization, date and policy packet is synthetic. Selecting the right multiple-choice option and status tag does not establish general free-form factual reliability.</li>
+            <li><strong>Exploratory follow-up & construct-validity confound:</strong> With only 12 counterfactual pair clusters, uncertainty intervals are strictly exploratory. Post-hoc inspection (<code>runs/test/error_audit.csv</code>) revealed all 25 scored failures (24 abstentions and 1 length-limit overrun) questioned whether unattributed packet documents governed the named organization—a dataset construct-validity lesson preserved without altering frozen labels.</li>
+            <li><strong>Pending human semantic review:</strong> Blinded human annotation CSVs (<code>review_blinded.csv</code>) are generated and separated from private condition keys, but independent human semantic scoring has not yet been completed.</li>
+            <li><strong>Unpublished status:</strong> Neither study has been peer reviewed or formally published, and the results never establish universal superiority or inferiority of any prompting strategy.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="es-repro">
+          <h2 id="es-repro">Offline Reproducibility</h2>
+          <p>
+            Requires Python 3.10+ with zero third-party pip packages. All existing development and test analyses run completely offline without an API key:
+          </p>
+          <div class="cmd-blocks">
+            {study.reproducibilityCommands.map((cmd) => (
+              <div class="cmd-snippet">
+                <div class="cmd-snippet-top mono">
+                  <span>{cmd.label}</span>
+                  <button type="button" class="copy-btn mono" data-copy={cmd.command}>Copy</button>
+                </div>
+                <pre tabindex="0"><code>{cmd.command}</code></pre>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="es-refs">
+          <h2 id="es-refs">Repository Artifacts & References</h2>
+          <ul class="ref-list">
+            {study.references.map((ref) => (
+              <li>
+                <span class="mono ref-id">[{ref.id}]</span> {ref.citation}{' '}
+                <a href={ref.url} target="_blank" rel="noopener noreferrer">Inspect on GitHub ↗</a> — <em>{ref.role}</em>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="citation" aria-labelledby="es-cite">
+          <h2 id="es-cite">Citation (BibTeX)</h2>
+          <div class="cmd-snippet">
+            <div class="cmd-snippet-top mono">
+              <span>BibTeX Record (Unpublished Experimental Study)</span>
+              <button type="button" class="copy-btn mono" data-copy={study.bibtex}>Copy BibTeX</button>
+            </div>
+            <pre tabindex="0"><code>{study.bibtex}</code></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <script is:inline>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy') || '';
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).then(function () {
+            var prev = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = prev; }, 1600);
+          });
+        }
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .monograph-header {
+    max-width: 84ch;
+    padding-bottom: var(--space-8);
+    margin-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .meta-date {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .monograph-subtitle {
+    margin-top: var(--space-4);
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+
+  .header-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .visibility-banner {
+    margin-top: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .monograph-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    max-width: 92ch;
+  }
+
+  .monograph-body section > * + * {
+    margin-top: var(--space-4);
+  }
+
+  .monograph-body blockquote {
+    border-left: 3px solid var(--accent-research);
+    background-color: var(--bg-secondary);
+    padding: var(--space-4) var(--space-5);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--text-primary);
+  }
+
+  .monograph-body ul {
+    padding-left: var(--space-6);
+  }
+
+  .monograph-body li + li {
+    margin-top: var(--space-2);
+  }
+
+  table caption {
+    caption-side: bottom;
+    padding: 0.65rem 1rem;
+    text-align: left;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-default);
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .chart-card {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .chart-title {
+    font-size: var(--text-base);
+  }
+
+  .chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .chart-caption {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .cmd-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .cmd-snippet {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--code-bg);
+  }
+
+  .cmd-snippet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.45rem 0.85rem;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-default);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .cmd-snippet pre {
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-size: var(--text-xs);
+    color: var(--text-primary);
+  }
+
+  .copy-btn {
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .ref-list {
+    font-size: var(--text-sm);
+  }
+
+  .ref-id {
+    color: var(--accent-primary);
+  }
+
+  @media (max-width: 860px) {
+    .charts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

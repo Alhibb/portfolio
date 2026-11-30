@@ -1,0 +1,47 @@
+name: Sync Public GitHub Snapshot
+
+on:
+  schedule:
+    # Refresh once every 24 hours at 05:15 UTC
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Synchronize GitHub snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-github.mjs
+
+      - name: Validate content schemas and public allowlist
+        run: node scripts/validate-content.mjs
+
+      - name: Commit updated snapshot if changed
+        run: |
+          if git diff --quiet data/github-snapshot.json; then
+            echo "No snapshot changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github-snapshot.json
+          git commit -m "chore(data): refresh validated GitHub activity snapshot"
+          git push

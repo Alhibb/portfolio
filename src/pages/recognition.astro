@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publicRecognition, profile } from '../lib/data';
+---
+
+<BaseLayout
+  title="Recognition, Security Findings & Credentials | Ibrahim Rabiu (Alhibb)"
+  description="Evidence-based awards, accepted security and configuration findings, upstream open-source recognition and technical credentials of Ibrahim Rabiu."
+  canonicalPath="/recognition"
+  ogImage="/og/default.svg"
+  breadcrumbs={[{ label: 'Recognition' }]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Verified Record</span>
+      <h1>Recognition, security research & credentials</h1>
+      <p class="lead">
+        Verified awards, accepted bug-bounty and configuration-safety findings, upstream open-source impact and professional training. Confidential vulnerability payloads and pending submissions are never disclosed.
+      </p>
+
+      <div class="rec-stack">
+        {publicRecognition.map((item) => (
+          <article class="card rec-item">
+            <div class="rec-header">
+              <span class="badge badge-pass">{item.category}</span>
+              <span class="mono rec-date">{item.organization} · {item.date}</span>
+            </div>
+            <h2>{item.name}</h2>
+            <p>{item.description}</p>
+            <div class="rec-meta-footer mono">
+              <span>Verification: {item.verificationStatus}</span>
+              {item.evidenceUrl && (
+                <a href={item.evidenceUrl} target="_blank" rel="noopener noreferrer">
+                  {item.evidenceLabel || 'Inspect public evidence'} ↗
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Professional Coursework -->
+  <section class="section section-subtle" aria-labelledby="credentials-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Academic & Professional Development</span>
+          <h2 id="credentials-heading">Education & technical certifications</h2>
+        </div>
+      </div>
+
+      <div class="cred-grid">
+        {profile.education.map((edu) => (
+          <div class="card cred-card">
+            <span class="mono cred-kicker">Academic Qualification · {edu.period}</span>
+            <h3>{edu.qualification}</h3>
+            <p class="cred-org">{edu.institution}, {edu.location}</p>
+            {edu.notes && <p class="cred-desc">{edu.notes}</p>}
+          </div>
+        ))}
+
+        {profile.certifications.map((cert) => (
+          <div class="card cred-card">
+            <span class="mono cred-kicker">{cert.issuer} · {cert.period}</span>
+            <h3>{cert.title}</h3>
+            <p class="cred-desc">{cert.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lead {
+    margin-top: var(--space-3);
+    max-width: 72ch;
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-8);
+  }
+
+  .rec-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .rec-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+  }
+
+  .rec-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .rec-item h2 {
+    font-size: var(--text-xl);
+  }
+
+  .rec-date {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .rec-meta-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .cred-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .cred-kicker {
+    font-size: var(--text-xs);
+    color: var(--accent-primary);
+  }
+
+  .cred-org {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .cred-desc {
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 760px) {
+    .cred-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

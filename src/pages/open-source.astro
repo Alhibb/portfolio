@@ -1,0 +1,584 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { githubSnapshot, publicContributions } from '../lib/data';
+
+const projects = ['All', 'Goose', 'Stay-Safe', 'Dex', 'AgentiPY', 'PyHealth', 'RAEN'];
+const types = ['All', 'Merged PR', 'Open PR', 'Bug Report', 'Accepted Challenge'];
+const states = ['All', 'merged', 'open', 'closed', 'accepted'];
+
+function badgeClassForState(state: string): string {
+  if (state === 'merged' || state === 'accepted') return 'badge-pass';
+  if (state === 'open') return 'badge-info';
+  return '';
+}
+---
+
+<BaseLayout
+  title="Open-Source Contributions — Goose, Dex, AgentiPY, PyHealth, RAEN & Stay-Safe | Ibrahim Rabiu"
+  description="Evidence-driven open-source contribution explorer documenting 48 merged upstream pull requests, reproducible Goose CLI reliability investigations and accepted Stay-Safe Codex configuration findings by Ibrahim Rabiu (@Alhibb)."
+  canonicalPath="/open-source"
+  ogImage="/og/open-source.svg"
+  breadcrumbs={[{ label: 'Open Source' }]}
+>
+  <section class="section">
+    <div class="container">
+      <div class="oss-hero-top">
+        <div>
+          <span class="eyebrow">Upstream Open-Source Engineering</span>
+          <h1>Open-source contribution explorer</h1>
+          <p class="lead">
+            Verified upstream pull requests, reproducible bug investigations and configuration-safety findings across AI agent frameworks, semantic data engines, healthcare machine learning and cryptographic CLI tooling.
+          </p>
+        </div>
+        <div class="sync-box card mono">
+          <div>Account: <a href="https://github.com/Alhibb" target="_blank" rel="noopener noreferrer">@Alhibb ↗</a></div>
+          <div>Snapshot date: <strong>{githubSnapshot.snapshotDate}</strong></div>
+          <div>Last synced: {githubSnapshot.lastSyncedAt.replace('T', ' ').replace(':00Z', ' UTC')}</div>
+        </div>
+      </div>
+
+      <!-- Upstream Summary Table -->
+      <div class="table-wrap" style="margin-top: 2rem;">
+        <table>
+          <caption>
+            Upstream contribution summary as of {githubSnapshot.snapshotDate}. Excludes self-owned fork pull requests; open PRs and bug reports are tracked in dedicated columns.
+          </caption>
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Upstream Repository</th>
+              <th>Primary Focus</th>
+              <th>Merged PRs</th>
+              <th>Open PRs</th>
+              <th>Reported Issues</th>
+              <th>Verify</th>
+            </tr>
+          </thead>
+          <tbody>
+            {githubSnapshot.upstreamRepositories.map((r) => (
+              <tr>
+                <td><strong>{r.project}</strong></td>
+                <td class="mono">{r.repo}</td>
+                <td>{r.domain} ({r.primaryLanguage})</td>
+                <td class="mono"><strong>{r.mergedPrs}</strong></td>
+                <td class="mono">{r.openPrs}</td>
+                <td class="mono">{r.reportedIssues}</td>
+                <td class="mono">
+                  <a href={r.url} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </td>
+              </tr>
+            ))}
+            <tr class="summary-total-row">
+              <td colspan="3"><strong>Total Featured Upstream Merged Pull Requests</strong></td>
+              <td class="mono"><strong>{githubSnapshot.metrics.mergedUpstreamPrs}</strong></td>
+              <td class="mono"><strong>{githubSnapshot.metrics.openPullRequests}</strong></td>
+              <td class="mono"><strong>9</strong></td>
+              <td class="mono"><a href="https://github.com/Alhibb" target="_blank" rel="noopener noreferrer">@Alhibb ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stay-Safe Spotlight -->
+  <section class="section section-subtle" id="staysafe" aria-labelledby="staysafe-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow eyebrow-research">Accepted Security & Configuration Investigation</span>
+          <h2 id="staysafe-heading">Stay-Safe (#109): Permission repair advice & configuration precedence</h2>
+        </div>
+        <a href="https://github.com/chalkbadger/stay-safe/issues/109" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Inspect issue #109 thread ↗
+        </a>
+      </div>
+
+      <div class="card card-research staysafe-card">
+        <p>
+          In November 2026, I served as the first beta tester on <code>chalkbadger/stay-safe#109</code> (pinned commit <code>27b77dd</code> against Codex <code>0.167.0</code> / <code>086ccc8</code>). All three submitted challenges were reproduced by the maintainer, accepted, fixed on <code>main</code> and backed by regression tests:
+        </p>
+        <div class="staysafe-grid">
+          <div class="staysafe-item">
+            <div class="mono item-kicker">Challenge 1 · Accepted · Shared $100 Bounty</div>
+            <h3>Dormant App Risk False Positives</h3>
+            <p>
+              Turning ChatGPT Apps off via <code>features.apps = false</code> left <code>calendar</code> listed as active and emitted two active tool-risk findings instead of suppressing dormant app warnings. Fixed in <a href="https://github.com/chalkbadger/stay-safe/pull/120" target="_blank" rel="noopener noreferrer">PR #120 ↗</a>.
+            </p>
+          </div>
+          <div class="staysafe-item">
+            <div class="mono item-kicker">Challenge 2 · Accepted · Regression-Test Credit</div>
+            <h3>Remediation Advice Replacing a Permission Profile</h3>
+            <p>
+              When a user paired a strict <code>default_permissions = ":read-only"</code> profile with a project layer setting <code>approval_policy = "never"</code>, following the report's advice to add <code>sandbox_mode = "workspace-write"</code> restored prompts while unintentionally overriding the user's read-only profile.
+            </p>
+          </div>
+          <div class="staysafe-item">
+            <div class="mono item-kicker">Challenge 3 · Accepted · Regression-Test Credit</div>
+            <h3>Empty Saved-Approvals Misreported as Unreadable</h3>
+            <p>
+              After following advice to delete the last rule in <code>default.rules</code>, an empty or comment-only readable file exited <code>0</code> with <code>0 things not checked</code> while stating stay-safe could not read any configuration files.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Contribution Explorer -->
+  <section class="section" aria-labelledby="explorer-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Search & Filter Evidence</span>
+          <h2 id="explorer-heading">Documented PRs, bug reports & reliability investigations</h2>
+        </div>
+        <span id="explorer-count" class="mono count-pill" aria-live="polite">
+          Showing {publicContributions.length} of {publicContributions.length} highlighted records
+        </span>
+      </div>
+
+      <!-- Accessible Filter Controls -->
+      <form id="contribution-filters" class="filters-bar card" onsubmit="return false;">
+        <div class="filter-field filter-search">
+          <label for="filter-q" class="mono">Search</label>
+          <input
+            id="filter-q"
+            type="search"
+            placeholder="Search title, PR/issue #, Rust, MCP, EIP-3009, BEHRT..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-project" class="mono">Project</label>
+          <select id="filter-project">
+            {projects.map((p) => (
+              <option value={p}>{p}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-type" class="mono">Contribution Type</label>
+          <select id="filter-type">
+            {types.map((t) => (
+              <option value={t}>{t}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-state" class="mono">Status</label>
+          <select id="filter-state">
+            {states.map((s) => (
+              <option value={s}>{s === 'All' ? 'All statuses' : s}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-sort" class="mono">Sort</label>
+          <select id="filter-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+
+        <div class="filter-reset-wrap">
+          <button type="button" id="filter-reset" class="btn btn-ghost mono">Reset</button>
+        </div>
+      </form>
+
+      <!-- Contribution Cards List -->
+      <div id="contributions-list" class="contrib-stack">
+        {publicContributions.map((item) => (
+          <article
+            class="card contrib-card"
+            data-project={item.project}
+            data-type={item.contributionType}
+            data-state={item.state}
+            data-date={item.date}
+            data-search={`${item.project} ${item.repository} #${item.number} ${item.title} ${item.summary} ${item.technicalScope.join(' ')}`.toLowerCase()}
+          >
+            <div class="contrib-top">
+              <div class="contrib-badges">
+                <span class:list={['badge', badgeClassForState(item.state)]}>
+                  {item.contributionType} · {item.state}
+                </span>
+                <span class="mono contrib-repo">{item.repository}#{item.number}</span>
+              </div>
+              <time datetime={item.date} class="mono contrib-date">{item.date}</time>
+            </div>
+
+            <h3 class="contrib-title">
+              <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a>
+            </h3>
+
+            <p class="contrib-summary">{item.summary}</p>
+
+            {item.technicalScope.length > 0 && (
+              <ul class="tag-list" aria-label="Technical scope">
+                {item.technicalScope.map((tag) => (
+                  <li class="tag">{tag}</li>
+                ))}
+              </ul>
+            )}
+
+            {item.investigation && (
+              <details class="investigation-details">
+                <summary class="mono">Inspect structured investigation & reproduction breakdown</summary>
+                <dl class="investigation-grid">
+                  <div>
+                    <dt class="mono">Problem</dt>
+                    <dd>{item.investigation.problem}</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">Reproduction Environment</dt>
+                    <dd>{item.investigation.environment}</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">Expected Behavior</dt>
+                    <dd>{item.investigation.expectedBehavior}</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">Observed Behavior</dt>
+                    <dd>{item.investigation.observedBehavior}</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">Methodology & Control Tests</dt>
+                    <dd>{item.investigation.methodology} Controls: {item.investigation.controls}</dd>
+                  </div>
+                  <div>
+                    <dt class="mono">Root Cause & Maintainer Status</dt>
+                    <dd>{item.investigation.rootCause} <strong>Status:</strong> {item.investigation.fixStatus}</dd>
+                  </div>
+                </dl>
+              </details>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <!-- Empty State -->
+      <div id="contributions-empty" class="card empty-state" hidden>
+        <h3>No contributions match the active filters</h3>
+        <p>Try clearing the search query or resetting the project and status filters.</p>
+        <button type="button" id="empty-reset-btn" class="btn btn-secondary">Show all contributions</button>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var qInput = document.getElementById('filter-q');
+      var projSel = document.getElementById('filter-project');
+      var typeSel = document.getElementById('filter-type');
+      var stateSel = document.getElementById('filter-state');
+      var sortSel = document.getElementById('filter-sort');
+      var resetBtn = document.getElementById('filter-reset');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+      var listEl = document.getElementById('contributions-list');
+      var emptyEl = document.getElementById('contributions-empty');
+      var countEl = document.getElementById('explorer-count');
+
+      if (!listEl || !qInput || !projSel || !typeSel || !stateSel || !sortSel) return;
+
+      var cards = Array.prototype.slice.call(listEl.querySelectorAll('.contrib-card'));
+      var total = cards.length;
+
+      // Apply URL query param ?project=Goose if present
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var pParam = params.get('project');
+        if (pParam) {
+          for (var i = 0; i < projSel.options.length; i++) {
+            if (projSel.options[i].value.toLowerCase() === pParam.toLowerCase()) {
+              projSel.value = projSel.options[i].value;
+              break;
+            }
+          }
+        }
+      } catch (e) {}
+
+      function applyFilters() {
+        var q = qInput.value.trim().toLowerCase();
+        var proj = projSel.value;
+        var ctype = typeSel.value;
+        var st = stateSel.value;
+        var sortDir = sortSel.value;
+
+        var sorted = cards.slice().sort(function (a, b) {
+          var da = a.getAttribute('data-date') || '';
+          var db = b.getAttribute('data-date') || '';
+          return sortDir === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
+        });
+
+        var visible = 0;
+        sorted.forEach(function (card) {
+          listEl.appendChild(card);
+          var matchProj = proj === 'All' || card.getAttribute('data-project') === proj;
+          var matchType = ctype === 'All' || card.getAttribute('data-type') === ctype;
+          var matchState = st === 'All' || card.getAttribute('data-state') === st;
+          var matchQ = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+          var show = matchProj && matchType && matchState && matchQ;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (emptyEl) emptyEl.hidden = visible > 0;
+        if (countEl) {
+          countEl.textContent = 'Showing ' + visible + ' of ' + total + ' highlighted records';
+        }
+      }
+
+      function resetAll() {
+        qInput.value = '';
+        projSel.value = 'All';
+        typeSel.value = 'All';
+        stateSel.value = 'All';
+        sortSel.value = 'newest';
+        applyFilters();
+      }
+
+      qInput.addEventListener('input', applyFilters);
+      projSel.addEventListener('change', applyFilters);
+      typeSel.addEventListener('change', applyFilters);
+      stateSel.addEventListener('change', applyFilters);
+      sortSel.addEventListener('change', applyFilters);
+      if (resetBtn) resetBtn.addEventListener('click', resetAll);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+
+      applyFilters();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .oss-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .lead {
+    margin-top: var(--space-3);
+    max-width: 68ch;
+    font-size: var(--text-lg);
+  }
+
+  .sync-box {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--bg-secondary);
+  }
+
+  table caption {
+    caption-side: bottom;
+    padding: 0.65rem 1rem;
+    text-align: left;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-default);
+  }
+
+  .summary-total-row td {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  .staysafe-card {
+    padding: var(--space-6);
+  }
+
+  .staysafe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .item-kicker {
+    font-size: var(--text-xs);
+    color: var(--accent-research);
+    margin-bottom: var(--space-2);
+  }
+
+  .staysafe-item h3 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2);
+  }
+
+  .staysafe-item p {
+    font-size: var(--text-sm);
+  }
+
+  .count-pill {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .filters-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.1fr 1fr 1fr auto;
+    gap: var(--space-3);
+    align-items: end;
+    padding: var(--space-4);
+    margin-bottom: var(--space-6);
+    background-color: var(--bg-secondary);
+  }
+
+  .filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .filter-field label {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .filter-field input,
+  .filter-field select {
+    min-height: 40px;
+    padding: 0.45rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+  }
+
+  .contrib-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .contrib-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .contrib-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .contrib-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .contrib-repo,
+  .contrib-date {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .contrib-title {
+    font-size: var(--text-lg);
+  }
+
+  .contrib-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .contrib-title a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .contrib-summary {
+    font-size: var(--text-sm);
+    max-width: 85ch;
+  }
+
+  .investigation-details {
+    margin-top: var(--space-2);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--space-3);
+  }
+
+  .investigation-details summary {
+    cursor: pointer;
+    font-size: var(--text-xs);
+    color: var(--accent-primary);
+    font-weight: 500;
+  }
+
+  .investigation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+  }
+
+  .investigation-grid dt {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .investigation-grid dd {
+    font-size: var(--text-xs);
+    color: var(--text-primary);
+    line-height: 1.55;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: var(--space-10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 1040px) {
+    .filters-bar {
+      grid-template-columns: 1fr 1fr;
+    }
+    .filter-search {
+      grid-column: span 2;
+    }
+    .staysafe-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .filters-bar {
+      grid-template-columns: 1fr;
+    }
+    .filter-search {
+      grid-column: span 1;
+    }
+    .investigation-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Page Not Found | Ibrahim Rabiu (Alhibb)"
+  description="The requested page could not be found on alhibb.devclans.org.ng."
+  canonicalPath="/404"
+>
+  <section class="section">
+    <div class="container" style="max-width: 640px; text-align: center; padding-block: 3rem;">
+      <span class="eyebrow mono">HTTP 404</span>
+      <h1 style="margin-top: 0.75rem;">Page not found</h1>
+      <p style="margin-block: 1rem 2rem;">
+        The URL you requested does not exist or may have moved during the V2.0 redesign. Explore research, open-source contributions or engineering projects below.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
+        <a href="/" class="btn btn-primary">Return home</a>
+        <a href="/research" class="btn btn-secondary">Research</a>
+        <a href="/open-source" class="btn btn-secondary">Open Source</a>
+        <a href="/resume" class="btn btn-ghost mono">Résumé & CV</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

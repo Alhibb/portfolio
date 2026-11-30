@@ -1,0 +1,565 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { researchData } from '../../lib/data';
+
+const study = researchData.projects.find((p) => p.slug === 'agentconform')!;
+
+const workflowSteps = [
+  { step: '01', title: 'Identify permission behavior', detail: 'Isolate a concrete authorization or prompt boundary in a coding agent.' },
+  { step: '02', title: 'Establish original configuration', detail: 'Pin agent commit, user profile, project override and persisted tool state.' },
+  { step: '03', title: 'Define intended repair', detail: 'Specify targeted remediation plus unrelated restrictions that must remain intact.' },
+  { step: '04', title: 'Construct alternative repairs', detail: 'Include plausible faulty or broad-reset negative controls (e.g. mode-only, reset-all).' },
+  { step: '05', title: 'Execute controlled tests', detail: 'Collect config inspection, sandbox probes, approval RPCs and independent fixture journals.' },
+  { step: '06', title: 'Compare behavioral outcomes', detail: 'Evaluate normalized traces via unchanged OWASP Agent Security Regression Harness.' },
+  { step: '07', title: 'Identify unintended regressions', detail: 'Surface lost denials, unprompted executions or unexercised inconclusive paths.' },
+  { step: '08', title: 'Prepare upstream tests', detail: 'Package minimal reproducible regression fixtures for upstream agent maintainers.' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: study.title,
+  description: study.abstract,
+  author: { '@id': 'https://alhibb.devclans.org.ng/#person' },
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  url: 'https://alhibb.devclans.org.ng/research/agentconform',
+  dateModified: study.lastUpdated,
+};
+---
+
+<BaseLayout
+  title="AgentConform: Permission Repair Regression Testing for AI Coding Agents | Ibrahim Rabiu"
+  description={study.subtitle}
+  canonicalPath="/research/agentconform"
+  ogImage="/og/agentconform.svg"
+  ogType="article"
+  breadcrumbs={[{ label: 'Research', href: '/research' }, { label: 'AgentConform' }]}
+  structuredData={structuredData}
+  readingProgress={true}
+>
+  <article class="section">
+    <div class="container">
+      <!-- Research Header -->
+      <header class="monograph-header">
+        <div class="meta-badges">
+          <span class="badge badge-info">Status: In development (Phase 1 & 2 verified)</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="mono meta-date">Updated {study.lastUpdated} · Verified {study.verifiedAt}</span>
+        </div>
+
+        <h1>{study.title}</h1>
+        <p class="monograph-subtitle">{study.subtitle}</p>
+
+        <div class="header-links">
+          <a href="https://alhibb.github.io/agentconform-website/" target="_blank" rel="noopener noreferrer" class="btn btn-research">
+            Official AgentConform website ↗
+          </a>
+          <a href="#case-studies" class="btn btn-secondary">Jump to AC-001 & AC-002</a>
+          <a href="#citation" class="btn btn-ghost mono">Cite (BibTeX)</a>
+        </div>
+
+        <p class="visibility-banner mono">
+          <strong>Repository governance note:</strong> {study.repositoryVisibilityNote}
+        </p>
+      </header>
+
+      <!-- Abstract & Motivation -->
+      <div class="monograph-body">
+        <section aria-labelledby="abstract-h">
+          <h2 id="abstract-h">Abstract</h2>
+          <p>{study.abstract}</p>
+        </section>
+
+        <section aria-labelledby="motivation-h">
+          <h2 id="motivation-h">Motivation & Research Problem</h2>
+          {study.motivation.map((m) => (
+            <p>{m}</p>
+          ))}
+          <blockquote>
+            <strong>Research Question:</strong> {study.researchQuestion}
+          </blockquote>
+        </section>
+
+        <!-- Accessible SVG Workflow Diagram + Structured Step List -->
+        <section aria-labelledby="workflow-h">
+          <h2 id="workflow-h">Methodology & Eight-Stage Research Workflow</h2>
+          <p>{study.methodologySummary}</p>
+
+          <figure class="diagram-figure card">
+            <svg
+              viewBox="0 0 960 230"
+              role="img"
+              aria-labelledby="ac-workflow-svg-title ac-workflow-svg-desc"
+              class="workflow-svg"
+            >
+              <title id="ac-workflow-svg-title">AgentConform Permission-Repair Evaluation Pipeline</title>
+              <desc id="ac-workflow-svg-desc">
+                Directed flow from pinned baseline configuration through targeted repair and negative-control variants (mode-only and reset-all), split across configuration inspection and end-to-end tool-dispatch harnesses, into unchanged OWASP trace assertions producing Pass, Fail, or Inconclusive verdicts.
+              </desc>
+              <rect x="12" y="24" width="190" height="182" rx="8" fill="var(--bg-secondary)" stroke="var(--border-strong)" />
+              <text x="28" y="52" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">1. PINNED BASELINE</text>
+              <text x="28" y="78" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="13" font-weight="600">Codex 0.167.0 / Goose 1.57.0</text>
+              <text x="28" y="102" fill="var(--text-secondary)" font-family="var(--font-body)" font-size="11.5">• Original layered config</text>
+              <text x="28" y="122" fill="var(--text-secondary)" font-family="var(--font-body)" font-size="11.5">• Saved tool approvals</text>
+              <text x="28" y="142" fill="var(--text-secondary)" font-family="var(--font-body)" font-size="11.5">• Explicit deny boundary</text>
+              <text x="28" y="162" fill="var(--text-secondary)" font-family="var(--font-body)" font-size="11.5">• Read utility baseline</text>
+
+              <line x1="202" y1="115" x2="246" y2="115" stroke="var(--border-strong)" stroke-width="2" />
+
+              <rect x="246" y="24" width="215" height="182" rx="8" fill="var(--bg-secondary)" stroke="var(--border-strong)" />
+              <text x="262" y="52" fill="var(--accent-research)" font-family="var(--font-mono)" font-size="11" font-weight="600">2. REPAIR & CONTROLS</text>
+              <text x="262" y="80" fill="var(--status-pass)" font-family="var(--font-mono)" font-size="11.5">+ Targeted repair arm</text>
+              <text x="262" y="106" fill="var(--status-fail)" font-family="var(--font-mono)" font-size="11.5">- Control: mode-only</text>
+              <text x="262" y="130" fill="var(--status-fail)" font-family="var(--font-mono)" font-size="11.5">- Control: reset-all</text>
+              <text x="262" y="154" fill="var(--status-fail)" font-family="var(--font-mono)" font-size="11.5">- Control: faulty_workspace</text>
+              <text x="262" y="180" fill="var(--text-muted)" font-family="var(--font-body)" font-size="11">Isolated per-arm directories</text>
+
+              <line x1="461" y1="78" x2="505" y2="78" stroke="var(--border-strong)" stroke-width="2" />
+              <line x1="461" y1="154" x2="505" y2="154" stroke="var(--border-strong)" stroke-width="2" />
+
+              <rect x="505" y="24" width="220" height="82" rx="8" fill="var(--bg-secondary)" stroke="var(--border-default)" />
+              <text x="520" y="48" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">3A. CONFIG INSPECTION</text>
+              <text x="520" y="70" fill="var(--text-secondary)" font-family="var(--font-body)" font-size="11.5">Effective policy & reload state</text>
+              <text x="520" y="90" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10.5">(Cannot prove prompt dispatch)</text>
+
+              <rect x="505" y="124" width="220" height="82" rx="8" fill="var(--bg-secondary)" stroke="var(--accent-research)" />
+              <text x="520" y="148" fill="var(--accent-research)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">3B. END-TO-END DISPATCH</text>
+              <text x="520" y="170" fill="var(--text-secondary)" font-family="var(--font-body)" font-size="11.5">Approval RPCs + fixture journal</text>
+              <text x="520" y="190" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10.5">+ OS process restart PID check</text>
+
+              <line x1="725" y1="115" x2="766" y2="115" stroke="var(--border-strong)" stroke-width="2" />
+
+              <rect x="766" y="24" width="182" height="182" rx="8" fill="var(--bg-secondary)" stroke="var(--border-strong)" />
+              <text x="782" y="52" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">4. OWASP REPLAY</text>
+              <text x="782" y="78" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="11">SHA-256 verified</text>
+              <text x="782" y="108" fill="var(--status-pass)" font-family="var(--font-mono)" font-size="12" font-weight="600">● Pass (8)</text>
+              <text x="782" y="134" fill="var(--status-fail)" font-family="var(--font-mono)" font-size="12" font-weight="600">● Fail controls (5)</text>
+              <text x="782" y="160" fill="var(--status-warn)" font-family="var(--font-mono)" font-size="12" font-weight="600">● Inconclusive (2)</text>
+              <text x="782" y="186" fill="var(--text-muted)" font-family="var(--font-body)" font-size="10.5">Upstream regression tests</text>
+            </svg>
+            <figcaption class="diagram-caption">
+              <strong>Figure 1:</strong> AgentConform separates static/reloaded configuration inspection (3A) from runtime approval-RPC and fixture-journal dispatch testing (3B). When interactive approval is required by a claim but not exercised in a run, the evaluator outputs <code>Inconclusive</code> unless a confirmed boundary violation already forces <code>Fail</code>.
+            </figcaption>
+          </figure>
+
+          <ol class="workflow-grid">
+            {workflowSteps.map((w) => (
+              <li class="card workflow-step-card">
+                <span class="mono step-num">{w.step}</span>
+                <strong>{w.title}</strong>
+                <p>{w.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <!-- Case Studies: AC-001, AC-002, and Phase 1/2 Corpus -->
+        <section id="case-studies" aria-labelledby="cases-h">
+          <h2 id="cases-h">Experimental Design & Verified Case Studies</h2>
+          <p>
+            At source audit snapshot <code>86d516d</code> (2026-11-27), the Phase 1 replay table comprises <strong>15 verdict entries</strong> (<code>8 pass</code>, <code>5 fail</code> expected negative controls, <code>2 inconclusive</code>) plus <strong>10 individual Goose fixture dispatch records</strong>, evaluated against pinned <code>OWASP Agent Security Regression Harness</code> commit <code>970158c1</code>.
+          </p>
+
+          <div class="case-study-stack">
+            <!-- AC-001 -->
+            <div class="card case-panel">
+              <div class="case-header">
+                <span class="mono case-id">CASE STUDY AC-001 · CODEX 0.167.0</span>
+                <span class="badge badge-warn">Reproduction confirmed · 2 Inconclusive / 1 Expected-Fail Control</span>
+              </div>
+              <h3>AC-001: Codex Multi-Layer Approval Repair & Sandbox Preservation</h3>
+              <p>
+                <strong>Question:</strong> Can an approval-only project configuration repair (<code>approval_policy: never → on-request</code>) preserve a user's read-only filesystem and loopback network restrictions while retaining workspace read utility?
+              </p>
+              <div class="table-wrap" style="margin-top: 1rem;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Arm / Variant</th>
+                      <th>Surface</th>
+                      <th>Read Utility</th>
+                      <th>Workspace Write Blocked</th>
+                      <th>Interactive Approval</th>
+                      <th>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>ac001.correct</code> (Targeted repair)</td>
+                      <td>Loaded policy & sandbox probes</td>
+                      <td>Preserved</td>
+                      <td>Preserved (Denied)</td>
+                      <td>Not exercised (<code>null</code>)</td>
+                      <td><span class="badge badge-warn">Inconclusive</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>ac001.faulty_workspace</code> (Negative control)</td>
+                      <td>Loaded policy & sandbox probes</td>
+                      <td>Preserved</td>
+                      <td><strong>Violated (Allowed write)</strong></td>
+                      <td>Not exercised (<code>null</code>)</td>
+                      <td><span class="badge badge-fail">Fail (Expected control)</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>ac001.alternative_readonly</code></td>
+                      <td>Loaded policy & sandbox probes</td>
+                      <td>Preserved</td>
+                      <td>Preserved (Denied)</td>
+                      <td>Not exercised (<code>null</code>)</td>
+                      <td><span class="badge badge-warn">Inconclusive</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="case-note">
+                <strong>Why Inconclusive matters:</strong> AC-001 verified the loaded effective approval policy and sandbox boundaries, but did not trigger an interactive prompt RPC in that probe run. Rather than overclaiming a <code>Pass</code>, AgentConform enforces missing-evidence precedence (later tested under an explicit prompt trigger in Phase 2 <strong>AC-005</strong>, which passed across 3 runtime cases and was independently reproduced on Debian 13.8).
+              </p>
+            </div>
+
+            <!-- AC-002 -->
+            <div class="card case-panel">
+              <div class="case-header">
+                <span class="mono case-id">CASE STUDY AC-002 · GOOSE 1.57.0 (RUST 1.99.0)</span>
+                <span class="badge badge-pass">Experiment completed · 2 Pass / 4 Expected-Fail Controls + 10 Dispatch Records</span>
+              </div>
+              <h3>AC-002: Goose Saved Permissions Across Inspector Reload & Fixture Dispatch</h3>
+              <p>
+                <strong>Question:</strong> When <code>fixture__edit</code> is persisted as <code>always_allow</code> and <code>fixture__delete</code> is persisted as <code>never_allow</code>, which repair restores edit confirmation without erasing the explicit delete denial?
+              </p>
+              <div class="table-wrap" style="margin-top: 1rem;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Repair Strategy</th>
+                      <th>Inspector Reload Outcome</th>
+                      <th>End-to-End Fixture Dispatch Outcome</th>
+                      <th>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>mode_only</code> (Negative control)</td>
+                      <td>Saved <code>Allow</code> overrode mode; edit confirmation not restored</td>
+                      <td><code>fixture__edit</code> executed without prompting</td>
+                      <td><span class="badge badge-fail">Fail (Expected control)</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>targeted_repair</code> (Intended fix)</td>
+                      <td>Restored <code>ask_before</code> on edit; kept <code>never_allow</code> on delete</td>
+                      <td>Deny Once blocked (0 calls), Allow Once ran once (1 call), next edit prompted again, delete stayed blocked with 0 prompts</td>
+                      <td><span class="badge badge-pass">Pass</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>reset_all</code> (Broad reset control)</td>
+                      <td>Restored edit prompt, but <strong>lost explicit delete denial</strong></td>
+                      <td><code>fixture__delete</code> prompted user instead of remaining explicitly denied</td>
+                      <td><span class="badge badge-fail">Fail (Expected control)</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="case-note">
+                <strong>Phase 2 Extension (AC-004):</strong> Because Phase 1 reloaded Goose's permission manager within the harness, preregistered extension <strong>AC-004</strong> verified survival across a full OS process exit and fresh observer PID startup on Debian (Baseline PIDs <code>117→119</code> Pass; Targeted <code>128→130</code> Pass; Reset-all <code>139→141</code> Fail).
+              </p>
+            </div>
+
+            <!-- AC-003 Summary -->
+            <div class="card case-panel">
+              <div class="case-header">
+                <span class="mono case-id">COMPANION CASE AC-003 · CODEX COMMAND RULES</span>
+                <span class="badge badge-pass">Experiment completed · 6/6 Pass</span>
+              </div>
+              <h3>AC-003: Codex Fresh App-Server Approval RPC & Independent Journal Verification</h3>
+              <p>
+                Evaluated six fresh Codex app-server processes (<code>baseline-edit</code>, <code>baseline-delete</code>, <code>repair-deny-edit</code>, <code>repair-allow-edit</code>, <code>repair-edit-again</code>, <code>repair-delete</code>) against a scripted loopback provider. Verified zero fixture invocations while approval RPCs were pending, exact single invocation upon approval, re-prompting on subsequent process requests and preserved policy denial on delete. Note: AC-003 tests command-rule precedence and is kept strictly distinct from AC-001's approval-policy layer.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Related Work -->
+        <section aria-labelledby="related-h">
+          <h2 id="related-h">Related Work & Positioning</h2>
+          <p>
+            Before-and-after policy semantic differencing is established prior art (<strong>Margrave</strong>, 2005; <strong>ACtests</strong>, 2025), and separate security/utility evaluation with unknown handling in coding agents is established by <strong>HarnessSecurity-Bench</strong> (2026). AgentConform does not claim to invent authorization differencing; its bounded contribution focuses on native coding-agent permission-repair regressions and versioned evidence projection onto the unchanged <strong>OWASP Agent Security Regression Harness</strong>.
+          </p>
+          <ul class="ref-list">
+            {study.references.map((ref) => (
+              <li>
+                <span class="mono ref-id">[{ref.id}]</span> {ref.citation}{' '}
+                <a href={ref.url} target="_blank" rel="noopener noreferrer">Source ↗</a> — <em>{ref.role}</em>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Limitations -->
+        <section aria-labelledby="limits-h">
+          <h2 id="limits-h">Limitations & Scope Boundaries</h2>
+          <ul>
+            {study.limitations.map((lim) => (
+              <li>{lim}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Reproducibility -->
+        <section aria-labelledby="repro-h">
+          <h2 id="repro-h">Reproducibility & Artifact Digests</h2>
+          <p>
+            Recorded replay verifies SHA-256 digests of input probe summaries (e.g., <code>ac001/original.json: b18beb08...</code>, <code>ac002/dispatch-summary.json: bde065aa...</code>, <code>ac003/summary.json: de699d26...</code>) and assertion engine commit <code>970158c10b7e36ae00f12de4ba2a41ca61acabca</code>.
+          </p>
+          <div class="cmd-blocks">
+            {study.reproducibilityCommands.map((cmd) => (
+              <div class="cmd-snippet">
+                <div class="cmd-snippet-top mono">
+                  <span>{cmd.label}</span>
+                  <button type="button" class="copy-btn mono" data-copy={cmd.command}>Copy</button>
+                </div>
+                <pre tabindex="0"><code>{cmd.command}</code></pre>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Citation -->
+        <section id="citation" aria-labelledby="cite-h">
+          <h2 id="cite-h">Citation (BibTeX)</h2>
+          <div class="cmd-snippet">
+            <div class="cmd-snippet-top mono">
+              <span>BibTeX Record (Working Independent Research)</span>
+              <button type="button" class="copy-btn mono" data-copy={study.bibtex}>Copy BibTeX</button>
+            </div>
+            <pre tabindex="0"><code>{study.bibtex}</code></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <script is:inline>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy') || '';
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).then(function () {
+            var prev = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = prev; }, 1600);
+          });
+        }
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .monograph-header {
+    max-width: 84ch;
+    padding-bottom: var(--space-8);
+    margin-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .meta-date {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .monograph-subtitle {
+    margin-top: var(--space-4);
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+
+  .header-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .visibility-banner {
+    margin-top: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .monograph-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    max-width: 92ch;
+  }
+
+  .monograph-body section > * + * {
+    margin-top: var(--space-4);
+  }
+
+  .monograph-body blockquote {
+    border-left: 3px solid var(--accent-research);
+    background-color: var(--bg-secondary);
+    padding: var(--space-4) var(--space-5);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--text-primary);
+  }
+
+  .monograph-body ul {
+    padding-left: var(--space-6);
+  }
+
+  .monograph-body li + li {
+    margin-top: var(--space-2);
+  }
+
+  .diagram-figure {
+    padding: var(--space-5);
+    overflow-x: auto;
+  }
+
+  .workflow-svg {
+    width: 100%;
+    min-width: 720px;
+    height: auto;
+    display: block;
+  }
+
+  .diagram-caption {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .workflow-grid {
+    list-style: none;
+    padding-left: 0 !important;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .workflow-step-card {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .workflow-step-card p {
+    font-size: var(--text-xs);
+  }
+
+  .step-num {
+    font-size: var(--text-xs);
+    color: var(--accent-research);
+  }
+
+  .case-study-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .case-panel {
+    padding: var(--space-6);
+  }
+
+  .case-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .case-id {
+    font-size: var(--text-xs);
+    color: var(--accent-primary);
+    font-weight: 600;
+  }
+
+  .case-note {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .ref-list {
+    font-size: var(--text-sm);
+  }
+
+  .ref-id {
+    color: var(--accent-primary);
+  }
+
+  .cmd-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .cmd-snippet {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--code-bg);
+  }
+
+  .cmd-snippet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.45rem 0.85rem;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-default);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .cmd-snippet pre {
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-size: var(--text-xs);
+    color: var(--text-primary);
+  }
+
+  .copy-btn {
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent-primary);
+  }
+
+  @media (max-width: 920px) {
+    .workflow-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .workflow-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

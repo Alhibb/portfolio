@@ -1,0 +1,397 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { caseStudyProjects } from '../../lib/data';
+import type { Project } from '../../schemas/portfolio';
+
+export function getStaticPaths() {
+  return caseStudyProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: project.title,
+  description: project.overview,
+  author: { '@id': 'https://alhibb.devclans.org.ng/#person' },
+  url: `https://alhibb.devclans.org.ng/projects/${project.slug}`,
+  ...(project.repoUrl && !project.repoNote ? { codeRepository: project.repoUrl } : {}),
+  programmingLanguage: project.techStack,
+  dateModified: project.lastUpdated,
+};
+---
+
+<BaseLayout
+  title={`${project.title} — Engineering Case Study | Ibrahim Rabiu`}
+  description={project.tagline}
+  canonicalPath={`/projects/${project.slug}`}
+  ogImage={`/og/${project.slug}.svg`}
+  ogType="article"
+  breadcrumbs={[{ label: 'Projects', href: '/projects' }, { label: project.title }]}
+  structuredData={structuredData}
+  readingProgress={true}
+>
+  <article class="section">
+    <div class="container">
+      <header class="cs-header">
+        <div class="cs-badges">
+          <span class="badge">{project.category}</span>
+          {project.recognitionBadge && <span class="badge badge-pass">{project.recognitionBadge}</span>}
+          <span class="mono cs-year">{project.year} · Updated {project.lastUpdated}</span>
+        </div>
+
+        <h1>{project.title}</h1>
+        <p class="cs-tagline">{project.tagline}</p>
+
+        <dl class="cs-meta-strip card">
+          <div>
+            <dt class="mono">My Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div>
+            <dt class="mono">Current Status</dt>
+            <dd>{project.statusLabel}</dd>
+          </div>
+          <div>
+            <dt class="mono">Intended Users</dt>
+            <dd>{project.intendedUsers}</dd>
+          </div>
+        </dl>
+
+        <div class="cs-actions">
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Open live application ↗
+            </a>
+          )}
+          {project.repoUrl && !project.repoNote && (
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Inspect source repository ↗
+            </a>
+          )}
+          <a href="/projects" class="btn btn-ghost mono">← All projects</a>
+        </div>
+
+        {project.repoNote && (
+          <p class="repo-note mono">
+            <strong>Repository visibility note:</strong> {project.repoNote}
+          </p>
+        )}
+      </header>
+
+      <div class="cs-body">
+        <section aria-labelledby="cs-overview">
+          <h2 id="cs-overview">Overview</h2>
+          <p>{project.overview}</p>
+        </section>
+
+        <section aria-labelledby="cs-problem">
+          <h2 id="cs-problem">Problem Statement</h2>
+          <p>{project.problemStatement}</p>
+        </section>
+
+        <section aria-labelledby="cs-arch">
+          <h2 id="cs-arch">Technical Architecture</h2>
+          <p>{project.architectureSummary}</p>
+
+          {project.architectureLayers.length > 0 && (
+            <div class="arch-layers">
+              {project.architectureLayers.map((layer, idx) => (
+                <div class="card arch-layer-card">
+                  <span class="mono layer-idx">LAYER 0{idx + 1}</span>
+                  <h3>{layer.layer}</h3>
+                  <p>{layer.detail}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div style="margin-top: 1.25rem;">
+            <h3 class="mono stack-heading">Technology Stack</h3>
+            <ul class="tag-list">
+              {project.techStack.map((tech) => (
+                <li class="tag">{tech}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {project.implementedFeatures && project.plannedCapabilities && (
+          <section aria-labelledby="cs-scope">
+            <h2 id="cs-scope">Implemented Features vs. Planned Capabilities</h2>
+            <div class="two-col-cards">
+              <div class="card">
+                <span class="badge badge-pass" style="margin-bottom: 0.75rem;">Implemented in Current Beta</span>
+                <ul>
+                  {project.implementedFeatures.map((f) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="card">
+                <span class="badge badge-warn" style="margin-bottom: 0.75rem;">Planned / Expanding Roadmap</span>
+                <ul>
+                  {project.plannedCapabilities.map((f) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {project.screenshots.length > 0 && (
+          <section aria-labelledby="cs-screenshots">
+            <h2 id="cs-screenshots">Application & Architecture Captures</h2>
+            <div class="screenshots-grid">
+              {project.screenshots.map((shot) => {
+                const avifSrc = shot.src.replace(/\.webp$/, '.avif');
+                return (
+                  <figure class="card shot-figure">
+                    <picture>
+                      <source srcset={avifSrc} type="image/avif" />
+                      <source srcset={shot.src} type="image/webp" />
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        loading="lazy"
+                        decoding="async"
+                        class="shot-img"
+                      />
+                    </picture>
+                    <figcaption class="shot-caption">{shot.caption}</figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        <section aria-labelledby="cs-decisions">
+          <h2 id="cs-decisions">Key Engineering Decisions & Challenges</h2>
+          <div class="two-col-cards">
+            <div class="card">
+              <h3 class="card-sub-title">Engineering Decisions</h3>
+              <ul>
+                {project.engineeringDecisions.map((d) => (
+                  <li>{d}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="card-sub-title">Implementation Challenges</h3>
+              <ul>
+                {project.implementationChallenges.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="cs-testing">
+          <h2 id="cs-testing">Testing Strategy & Demonstrated Outcomes</h2>
+          <div class="two-col-cards">
+            <div class="card">
+              <h3 class="card-sub-title">Testing & Verification</h3>
+              <ul>
+                {project.testingStrategy.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="card-sub-title">Demonstrated Outcomes</h3>
+              <ul>
+                {project.demonstratedOutcomes.map((o) => (
+                  <li>{o}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="cs-lessons">
+          <h2 id="cs-lessons">Lessons Learned</h2>
+          <ul>
+            {project.lessonsLearned.map((l) => (
+              <li>{l}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .cs-header {
+    max-width: 88ch;
+    padding-bottom: var(--space-8);
+    margin-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .cs-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .cs-year {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .cs-tagline {
+    margin-top: var(--space-3);
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+
+  .cs-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+    background-color: var(--bg-secondary);
+  }
+
+  .cs-meta-strip dt {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .cs-meta-strip dd {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .repo-note {
+    margin-top: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .cs-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    max-width: 92ch;
+  }
+
+  .cs-body section > * + * {
+    margin-top: var(--space-4);
+  }
+
+  .cs-body ul {
+    padding-left: var(--space-5);
+  }
+
+  .cs-body li + li {
+    margin-top: 0.45rem;
+  }
+
+  .arch-layers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .arch-layer-card {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .arch-layer-card h3 {
+    font-size: var(--text-base);
+  }
+
+  .arch-layer-card p {
+    font-size: var(--text-sm);
+  }
+
+  .layer-idx {
+    font-size: var(--text-xs);
+    color: var(--accent-research);
+  }
+
+  .stack-heading {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .two-col-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .card-sub-title {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-3);
+  }
+
+  .screenshots-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .shot-figure {
+    padding: var(--space-4);
+  }
+
+  .shot-img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    display: block;
+  }
+
+  .shot-caption {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 860px) {
+    .cs-meta-strip,
+    .arch-layers,
+    .two-col-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

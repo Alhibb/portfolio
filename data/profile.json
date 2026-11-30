@@ -1,0 +1,362 @@
+{
+  "fullName": "Ibrahim Rabiu",
+  "alias": "Alhibb",
+  "primaryTitle": "AI Systems Engineer & Independent Researcher",
+  "secondaryIdentities": [
+    "AI Reliability Engineer",
+    "Open-Source Contributor",
+    "Applied AI Engineer",
+    "Research Engineer",
+    "Founder, DevClans Solution Ltd"
+  ],
+  "primaryHeadline": "Building reliable AI systems.",
+  "researchHeadline": "Engineering AI systems that behave as intended.",
+  "shortIntro": "I am an AI systems engineer, independent researcher and open-source contributor from Nigeria. My work focuses on AI agents, agent reliability, permission safety, applied machine learning and developer tooling.",
+  "extendedIntro": [
+    "I am an AI systems engineer, independent researcher and open-source contributor from Nigeria. My work focuses on AI agents, agent reliability, permission safety, applied machine learning and developer tooling.",
+    "I investigate how AI systems behave under changing configurations, conflicting evidence and real-world constraints, with an emphasis on reproducible experiments, regression testing and upstream open-source contributions.",
+    "I am the founder of DevClans Solution Ltd, where I build practical software and AI solutions for businesses and communities."
+  ],
+  "location": "Nigeria (Zaria & Abuja)",
+  "email": "alhibb01@gmail.com",
+  "website": "https://alhibb.devclans.org.ng/",
+  "company": {
+    "name": "DevClans Solution Ltd",
+    "role": "Founder, CEO & CTO",
+    "url": "https://devclans.org.ng/",
+    "locations": "Abuja & Zaria, Nigeria"
+  },
+  "education": [
+    {
+      "qualification": "B.Eng., Computer Engineering",
+      "institution": "Ahmadu Bello University",
+      "location": "Zaria, Nigeria",
+      "period": "Graduated 2025",
+      "notes": "Focus on AI engineering, retrieval-augmented learning systems and low-resource natural language processing.",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "qualification": "Diploma in Computer Engineering",
+      "institution": "Ahmadu Bello University",
+      "location": "Zaria, Nigeria",
+      "period": "Completed",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "miee-2023",
+      "title": "Microsoft Innovative Educator Expert (MIEE)",
+      "issuer": "Microsoft",
+      "period": "2023–2024",
+      "kind": "certification",
+      "description": "Recognized for integrating practical computing, software engineering instruction and digital pedagogy in technical training.",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "cisco-ccna",
+      "title": "Cisco CCNA 1–3 Coursework",
+      "issuer": "Cisco Networking Academy",
+      "period": "Completed",
+      "kind": "coursework",
+      "description": "Enterprise networking fundamentals, routing, switching and network diagnostics coursework.",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "google-digital",
+      "title": "Fundamentals of Digital Marketing",
+      "issuer": "Google",
+      "period": "Completed",
+      "kind": "certification",
+      "description": "Foundational training in web presence, search discoverability and analytics.",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "ibm-emerging-tech",
+      "title": "Emerging Technology Training",
+      "issuer": "IBM",
+      "period": "Completed",
+      "kind": "program",
+      "description": "Applied coursework across modern cloud, data and artificial intelligence workflows.",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    }
+  ],
+  "currentlyWorkingOn": [
+    {
+      "id": "work-agentconform",
+      "title": "AgentConform Phase 2 Validation",
+      "category": "Independent Research",
+      "summary": "Extending permission-repair regression testing across process restarts (AC-004) and explicit-trigger approval checks (AC-005), while preparing upstream-compatible evidence schemas.",
+      "dateLabel": "Updated Nov 2026",
+      "href": "/research/agentconform",
+      "sourceUrl": "https://alhibb.github.io/agentconform-website/",
+      "verifiedAt": "2026-11-30",
+      "status": "active",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "work-goose-dex",
+      "title": "Upstream Agent & Data Tooling (Goose & Dex)",
+      "category": "Open-Source Engineering",
+      "summary": "Contributing CLI non-interactive safeguards and reproducible session diagnostics to aaif-goose/goose (#13863) and dbt/Cube semantic validation improvements to exmergo/dex.",
+      "dateLabel": "Nov 2026",
+      "href": "/open-source",
+      "sourceUrl": "https://github.com/aaif-goose/goose/pull/13863",
+      "verifiedAt": "2026-11-30",
+      "status": "active",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "work-hakkina",
+      "title": "Hakkina Statutory Corpus Expansion",
+      "category": "Civic & Legal AI",
+      "summary": "Expanding verified Nigerian federal and state statutory coverage in public beta with transparent citation tracking and jurisdiction-aware guided steps.",
+      "dateLabel": "Public Beta · 2026",
+      "href": "/projects/hakkina",
+      "sourceUrl": "https://www.hakkina.ng/",
+      "verifiedAt": "2026-11-30",
+      "status": "in_development",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "work-devclans",
+      "title": "Applied AI & Automation at DevClans Solution Ltd",
+      "category": "Engineering Leadership",
+      "summary": "Designing reliable AI workflows, WhatsApp commerce integrations and custom web software for Nigerian and international organizations.",
+      "dateLabel": "2026–Present",
+      "href": "/experience",
+      "sourceUrl": "https://devclans.org.ng/",
+      "verifiedAt": "2026-11-30",
+      "status": "active",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    }
+  ],
+  "capabilityGroups": [
+    {
+      "id": "cap-ai-reliability",
+      "title": "AI systems and reliability",
+      "summary": "Evaluating, constraining and regression-testing LLM and coding-agent behavior under configuration changes and conflicting inputs.",
+      "skills": [
+        "Agent evaluation",
+        "Behavioral regression testing",
+        "Permission and configuration safety",
+        "Research experimentation",
+        "Retrieval-augmented generation",
+        "LLM integrations",
+        "AI agents",
+        "Tool-use workflows",
+        "Model Context Protocol",
+        "Applied machine learning"
+      ],
+      "evidenceLinks": [
+        { "label": "AgentConform", "href": "/research/agentconform" },
+        { "label": "EvidenceShift", "href": "/research/evidenceshift" },
+        { "label": "Stay-Safe #109", "href": "/open-source#staysafe" },
+        { "label": "AgentiPY MCP (#137)", "href": "/open-source" }
+      ]
+    },
+    {
+      "id": "cap-backend",
+      "title": "Backend and infrastructure",
+      "summary": "Building typed APIs, CLI tools, worker runtimes and reproducible execution environments across Linux and Windows.",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "Flask",
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "Docker",
+        "Linux",
+        "GitHub Actions",
+        "Cloudflare Workers",
+        "PostgreSQL",
+        "SQLite",
+        "Supabase"
+      ],
+      "evidenceLinks": [
+        { "label": "Exmergo Dex (24 PRs)", "href": "/open-source" },
+        { "label": "TradeGuard Worker/D1/R2", "href": "/projects/tradeguard" },
+        { "label": "Goose Rust CLI (#13741)", "href": "/open-source" }
+      ]
+    },
+    {
+      "id": "cap-frontend",
+      "title": "Frontend engineering",
+      "summary": "Designing accessible, responsive web interfaces, interactive architecture canvases and static research publications.",
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "React Native",
+        "Responsive web development"
+      ],
+      "evidenceLinks": [
+        { "label": "CloudCompass AI", "href": "/projects/cloudcompass-ai" },
+        { "label": "Hakkina", "href": "/projects/hakkina" },
+        { "label": "AgentConform Web", "href": "/research/agentconform" }
+      ]
+    },
+    {
+      "id": "cap-data-ml",
+      "title": "Data and machine learning",
+      "summary": "Implementing clinical deep learning models, conformal calibration, low-resource NLP classifiers and vector retrieval pipelines.",
+      "skills": [
+        "Pandas",
+        "NumPy",
+        "scikit-learn",
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "SQL",
+        "ChromaDB",
+        "Power BI",
+        "Data analysis"
+      ],
+      "evidenceLinks": [
+        { "label": "PyHealth (7 EHR/Calib PRs)", "href": "/open-source" },
+        { "label": "AI Tutoring RAG", "href": "/projects/ai-tutoring-rag" },
+        { "label": "Hausa NLP Classifier", "href": "/projects/hausa-topic-classifier" }
+      ]
+    },
+    {
+      "id": "cap-web3",
+      "title": "Blockchain and Web3",
+      "summary": "Developing deterministic smart-contract escrows, EIP-712/EIP-3009 cryptographic signing and x402 payment workflows.",
+      "skills": [
+        "Solidity",
+        "EVM integrations",
+        "Smart contract development",
+        "viem",
+        "EIP-712 / EIP-3009 signing",
+        "Blockchain application architecture"
+      ],
+      "evidenceLinks": [
+        { "label": "TradeGuard Escrow", "href": "/projects/tradeguard" },
+        { "label": "RAEN EIP-3009 (#28)", "href": "/open-source" },
+        { "label": "AgentiPY Solana SDK", "href": "/open-source" }
+      ]
+    },
+    {
+      "id": "cap-practices",
+      "title": "Engineering practices",
+      "summary": "Prioritizing deterministic fixtures, negative controls, SHA-256 provenance manifests and upstream maintainability.",
+      "skills": [
+        "Automated testing",
+        "Debugging",
+        "Reproducible experiments",
+        "Technical documentation",
+        "Open-source collaboration",
+        "API design",
+        "Version control",
+        "CI/CD"
+      ],
+      "evidenceLinks": [
+        { "label": "Research Protocols", "href": "/research" },
+        { "label": "Open-Source Explorer", "href": "/open-source" }
+      ]
+    }
+  ],
+  "socialLinks": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "@Alhibb",
+      "url": "https://github.com/Alhibb",
+      "sameAs": true,
+      "sourceUrl": "https://github.com/Alhibb",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/alhibb",
+      "url": "https://www.linkedin.com/in/alhibb/",
+      "sameAs": true,
+      "sourceUrl": "https://github.com/Alhibb/Alhibb",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "handle": "@I_Bakondare",
+      "url": "https://x.com/I_Bakondare",
+      "sameAs": true,
+      "sourceUrl": "https://github.com/Alhibb/Alhibb",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "huggingface",
+      "label": "Hugging Face",
+      "handle": "Alhibb",
+      "url": "https://huggingface.co/Alhibb",
+      "sameAs": true,
+      "sourceUrl": "https://github.com/Alhibb/Alhibb",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "devto",
+      "label": "Dev.to",
+      "handle": "alhibb",
+      "url": "https://dev.to/alhibb",
+      "sameAs": true,
+      "sourceUrl": "https://github.com/Alhibb/Alhibb",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    },
+    {
+      "id": "devclans",
+      "label": "DevClans Solution Ltd",
+      "handle": "devclans.org.ng",
+      "url": "https://devclans.org.ng/",
+      "sameAs": false,
+      "sourceUrl": "https://devclans.org.ng/",
+      "verifiedAt": "2026-11-30",
+      "status": "verified",
+      "lastUpdated": "2026-11-30",
+      "visibility": "public"
+    }
+  ],
+  "sourceUrl": "https://github.com/Alhibb/Alhibb",
+  "verifiedAt": "2026-11-30",
+  "status": "published",
+  "lastUpdated": "2026-11-30",
+  "visibility": "public"
+}

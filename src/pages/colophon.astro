@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { githubSnapshot } from '../lib/data';
+---
+
+<BaseLayout
+  title="Colophon — Design System, Accessibility & Verification | Ibrahim Rabiu"
+  description="Technical colophon detailing the typography, color tokens, WCAG 2.2 AA accessibility validation and data-provenance scripts powering alhibb.devclans.org.ng."
+  canonicalPath="/colophon"
+  ogImage="/og/default.svg"
+  breadcrumbs={[{ label: 'Colophon' }]}
+>
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <span class="eyebrow">Site Engineering</span>
+        <h1 style="margin-top: 0.5rem;">Colophon</h1>
+        <p>
+          Version 2.0 of <code>alhibb.devclans.org.ng</code> is engineered as a static-first research and software publication prioritizing fast rendering, strict data provenance, accessible contrast and long-term maintainability.
+        </p>
+
+        <h2>Architecture & Dependencies</h2>
+        <ul>
+          <li><strong>Static Compiler:</strong> Built with Astro 5 (<code>output: 'static'</code>), outputting semantic HTML, scoped CSS and progressive inline controls without shipping a client-side UI framework runtime.</li>
+          <li><strong>Self-Hosted Typography:</strong> Variable WOFF2 files for <code>Geist</code> (headings), <code>Inter</code> (long-form prose) and <code>IBM Plex Mono</code> (code, hashes, dates and tabular metrics) with zero third-party Google Fonts network requests.</li>
+          <li><strong>Math & Code Rendering:</strong> Build-time KaTeX (HTML + MathML, zero client JS) and dual-theme Shiki syntax highlighting.</li>
+          <li><strong>Media Optimization:</strong> Authentic repository screenshots converted via <code>sharp</code> into responsive <code>AVIF</code> and <code>WebP</code> assets with explicit dimensions to prevent layout shift.</li>
+        </ul>
+
+        <h2>Accessibility & Design Tokens</h2>
+        <p>
+          Both Dark (<code>#0B1018</code> / <code>#151E2B</code>) and Light (<code>#FAFAF8</code> / <code>#FFFFFF</code>) color tokens are validated programmatically in <code>scripts/validate-content.mjs</code> and tested via <code>@axe-core/playwright</code> against WCAG 2.2 AA contrast thresholds, keyboard navigation, skip links, reduced-motion media queries and print layouts.
+        </p>
+
+        <h2>Data Provenance & Synchronization</h2>
+        <p>
+          Structured content lives in Zod-validated JSON schemas (<code>data/*.json</code>) and Markdown collections (<code>src/content/writing/</code>). GitHub upstream statistics (last synced <code>{githubSnapshot.lastSyncedAt}</code>) count only pull requests merged into explicitly configured external repositories, excluding self-owned forks, and preserve the last valid snapshot if API synchronization is unavailable.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

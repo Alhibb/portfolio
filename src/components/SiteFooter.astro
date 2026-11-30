@@ -1,0 +1,174 @@
+---
+import { profile, githubSnapshot } from '../lib/data';
+---
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-title">{profile.fullName} <span class="mono footer-alias">({profile.alias})</span></div>
+        <p class="footer-bio">
+          {profile.primaryTitle} · Founder of <a href={profile.company.url} target="_blank" rel="noopener noreferrer">{profile.company.name}</a>.
+          Focused on AI reliability, coding-agent permission safety, reproducible evaluation and open-source engineering.
+        </p>
+        <p class="footer-meta mono">
+          Snapshot verified {githubSnapshot.snapshotDate} · {profile.location}
+        </p>
+      </div>
+
+      <div class="footer-nav-col">
+        <h2 class="footer-heading mono">Navigation</h2>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/open-source">Open Source</a></li>
+          <li><a href="/projects">Engineering Projects</a></li>
+          <li><a href="/experience">Experience & Capabilities</a></li>
+          <li><a href="/recognition">Recognition</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h2 class="footer-heading mono">Publications & Info</h2>
+        <ul>
+          <li><a href="/research/agentconform">AgentConform</a></li>
+          <li><a href="/research/evidenceshift">EvidenceShift</a></li>
+          <li><a href="/writing">Technical Writing</a></li>
+          <li><a href="/resume">Résumé & CV (PDF)</a></li>
+          <li><a href="/colophon">Colophon & Verification</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h2 class="footer-heading mono">Connect</h2>
+        <ul>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          {profile.socialLinks.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.label} {s.handle ? `(${s.handle})` : ''} ↗
+              </a>
+            </li>
+          ))}
+          <li><a href="/rss.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {profile.fullName}. All factual records link to public evidence.</span>
+      <div class="footer-bottom-links mono">
+        <a href="/about">About</a>
+        <span>·</span>
+        <a href="/contact">Collaborate</a>
+        <span>·</span>
+        <a href="/colophon">Colophon</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-default);
+    padding-block: var(--space-12) var(--space-8);
+    margin-top: auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .footer-title {
+    font-family: var(--font-heading);
+    font-weight: 650;
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-alias {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .footer-bio {
+    font-size: var(--text-sm);
+    max-width: 44ch;
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-meta {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .footer-heading {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-nav-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-nav-col a {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .footer-nav-col a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .footer-bottom-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .footer-bottom-links a:hover {
+    color: var(--accent-primary);
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

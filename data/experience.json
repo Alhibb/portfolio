@@ -1,0 +1,124 @@
+[
+  {
+    "id": "exp-devclans",
+    "organization": "DevClans Solution Ltd",
+    "organizationUrl": "https://devclans.org.ng/",
+    "role": "Founder, CEO and CTO",
+    "period": "January 2026 – Present",
+    "isCurrent": true,
+    "location": "Abuja & Zaria, Nigeria",
+    "employmentType": "Founder & Executive Engineering Leadership",
+    "summary": "Founded and lead a Nigerian software and applied AI company building custom web software, business automation workflows, conversational commerce integrations and AI-enabled systems.",
+    "responsibilities": [
+      "Lead technical architecture, engineering standards and end-to-end product delivery across Python and TypeScript stacks.",
+      "Design and ship AI agents, retrieval-grounded knowledge assistants and operational automation workflows for business clients.",
+      "Implemented conversational WhatsApp commerce workflows (including product discovery, payment links and payment verification for 2104 Global).",
+      "Direct internal research and development prototypes including TradeGuard (human-reviewed Qwen contract extraction and Monad testnet escrow).",
+      "Oversee client discovery, system integration, security practices and engineering mentorship."
+    ],
+    "evidenceLinks": [
+      { "label": "DevClans Website", "url": "https://devclans.org.ng/" },
+      { "label": "TradeGuard Prototype", "url": "https://github.com/Alhibb/metropolis_tradeguard" }
+    ],
+    "sourceUrl": "https://devclans.org.ng/",
+    "verifiedAt": "2026-11-30",
+    "status": "active",
+    "lastUpdated": "2026-11-30",
+    "visibility": "public"
+  },
+  {
+    "id": "exp-research",
+    "organization": "Independent Research (AgentConform & EvidenceShift)",
+    "organizationUrl": "https://alhibb.github.io/agentconform-website/",
+    "role": "Independent AI Systems & Reliability Researcher",
+    "period": "2026 – Present",
+    "isCurrent": true,
+    "location": "Nigeria",
+    "employmentType": "Independent Research",
+    "summary": "Conduct independent, reproducible empirical investigations into coding-agent permission repair safety, configuration precedence and language model evaluation under conflicting evidence.",
+    "responsibilities": [
+      "Author and maintain AgentConform, evaluating whether permission configuration repairs in Codex and Goose restore intended safeguards while preserving unrelated restrictions.",
+      "Designed and executed EvidenceShift and its counterfactual follow-up harness studying constrained LLM decision behavior under conflicting dates, authority and incomplete evidence.",
+      "Contributed three reproducible Codex configuration-report findings to Stay-Safe (#109), all accepted by maintainers and backed by regression tests on main.",
+      "Report reproducible runtime and CLI reliability issues upstream in open-source agent tooling including aaif-goose/goose."
+    ],
+    "evidenceLinks": [
+      { "label": "AgentConform Site", "url": "https://alhibb.github.io/agentconform-website/" },
+      { "label": "EvidenceShift Repo", "url": "https://github.com/Alhibb/EvidenceShift" },
+      { "label": "Stay-Safe #109", "url": "https://github.com/chalkbadger/stay-safe/issues/109" }
+    ],
+    "sourceUrl": "https://alhibb.github.io/agentconform-website/",
+    "verifiedAt": "2026-11-30",
+    "status": "active",
+    "lastUpdated": "2026-11-30",
+    "visibility": "public"
+  },
+  {
+    "id": "exp-agentipy",
+    "organization": "AgentiPY",
+    "organizationUrl": "https://github.com/niceberginc/agentipy",
+    "role": "Developer Relations Engineer & Open-Source Contributor",
+    "period": "2025 – 2026",
+    "isCurrent": false,
+    "location": "Remote",
+    "employmentType": "Open-Source Engineering & Developer Relations",
+    "summary": "Contributed SDK engineering fixes, protocol integrations, MCP server tooling and developer documentation to the open-source Python framework for on-chain AI agents.",
+    "responsibilities": [
+      "Shipped 15 merged upstream pull requests spanning Windows asyncio/aiodns SelectorEventLoop compatibility (#69), CoinGecko real-time pricing (#79, #131) and SDK v3 updates (#138).",
+      "Implemented the Discord Model Context Protocol (MCP) server (#137) and LangChain + RugCheck safety integrations (#112, #114).",
+      "Authored working integration examples, contributor guidelines and developer onboarding documentation."
+    ],
+    "evidenceLinks": [
+      { "label": "15 Merged PRs on GitHub", "url": "https://github.com/niceberginc/agentipy/pulls?q=is%3Apr+author%3AAlhibb+is%3Amerged" }
+    ],
+    "sourceUrl": "https://github.com/niceberginc/agentipy/pulls?q=is%3Apr+author%3AAlhibb+is%3Amerged",
+    "verifiedAt": "2026-11-30",
+    "status": "previous",
+    "lastUpdated": "2026-11-30",
+    "visibility": "public"
+  },
+  {
+    "id": "exp-bthub",
+    "organization": "BT-HUB Innovation & Technology Center",
+    "role": "Chief Technology Officer (Previously Head of Training)",
+    "period": "2022 – September 2026",
+    "isCurrent": false,
+    "location": "Zaria, Nigeria",
+    "employmentType": "Previous Employment",
+    "summary": "Led technical product delivery, curriculum engineering and hands-on developer training programs across software development, data analytics and emerging technologies.",
+    "responsibilities": [
+      "Directed technical architecture and delivery for internal web platforms, educational tools and regional client software engagements.",
+      "Designed and led structured engineering curricula covering Python, JavaScript, web development, data analysis and applied AI.",
+      "Mentored student engineers and developer cohorts on version control, debugging, deployment workflows and project execution."
+    ],
+    "evidenceLinks": [],
+    "verifiedAt": "2026-11-30",
+    "status": "previous",
+    "lastUpdated": "2026-11-30",
+    "visibility": "public"
+  },
+  {
+    "id": "exp-independent-dev",
+    "organization": "Independent Software & Applied AI Engineering",
+    "role": "Full-Stack & AI Developer",
+    "period": "2021 – 2025",
+    "isCurrent": false,
+    "location": "Nigeria (Remote)",
+    "employmentType": "Independent Engineering",
+    "summary": "Built full-stack web applications, retrieval-augmented learning prototypes, smart-contract prototypes and data workflows while completing Computer Engineering studies at Ahmadu Bello University.",
+    "responsibilities": [
+      "Built CloudCompass AI (Next.js, React Flow, AWS Bedrock), earning 1st Place in the Tempo × Contra AWS Design-Engineering Challenge (2025).",
+      "Developed curriculum-grounded RAG tutoring systems, low-resource Hausa NLP topic classifiers and EVM smart-contract prototypes.",
+      "Delivered custom web applications, dashboards and REST APIs for educational and small-business use cases."
+    ],
+    "evidenceLinks": [
+      { "label": "CloudCompass AI", "url": "https://cloudcompassai.vercel.app/" },
+      { "label": "GitHub Profile", "url": "https://github.com/Alhibb" }
+    ],
+    "sourceUrl": "https://github.com/Alhibb",
+    "verifiedAt": "2026-11-30",
+    "status": "previous",
+    "lastUpdated": "2026-11-30",
+    "visibility": "public"
+  }
+]

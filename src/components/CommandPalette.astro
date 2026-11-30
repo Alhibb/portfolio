@@ -1,0 +1,207 @@
+---
+import { caseStudyProjects } from '../lib/data';
+
+const items = [
+  { group: 'Pages', label: 'Home', sub: 'Overview, impact & featured work', href: '/' },
+  { group: 'Research', label: 'Research Overview', sub: 'Protocols, active studies & limitations', href: '/research' },
+  { group: 'Research', label: 'AgentConform Monograph', sub: 'Permission repair regression testing in coding agents', href: '/research/agentconform' },
+  { group: 'Research', label: 'EvidenceShift Study', sub: 'LLM evaluation under conflicting dates & authority', href: '/research/evidenceshift' },
+  { group: 'Open Source', label: 'Open-Source Contribution Explorer', sub: '48 merged PRs across Dex, AgentiPY, PyHealth, Goose & RAEN', href: '/open-source' },
+  { group: 'Pages', label: 'Engineering Projects', sub: 'Categorized software & applied AI builds', href: '/projects' },
+  ...caseStudyProjects.map((p) => ({
+    group: 'Case Studies',
+    label: p.title,
+    sub: p.tagline,
+    href: `/projects/${p.slug}`,
+  })),
+  { group: 'Pages', label: 'Experience & Capabilities', sub: 'DevClans, Independent Research, AgentiPY & BT-HUB', href: '/experience' },
+  { group: 'Pages', label: 'Recognition & Achievements', sub: 'Tempo × Contra 1st Place, Stay-Safe #109, Lendvest', href: '/recognition' },
+  { group: 'Pages', label: 'Technical Writing & Notes', sub: 'Protocol notes, reproducibility & RSS', href: '/writing' },
+  { group: 'Pages', label: 'About Ibrahim Rabiu', sub: 'Biography, engineering approach & values', href: '/about' },
+  { group: 'Pages', label: 'Résumé & Downloadable CV', sub: 'ATS-friendly HTML résumé & verified PDF', href: '/resume' },
+  { group: 'Pages', label: 'Contact & Collaboration', sub: 'alhibb01@gmail.com · Research & engineering inquiries', href: '/contact' },
+  { group: 'Pages', label: 'Colophon', sub: 'Design system, accessibility & verification', href: '/colophon' },
+];
+---
+
+<dialog id="command-palette" class="cmd-dialog no-print" aria-labelledby="cmd-dialog-title">
+  <div class="cmd-container">
+    <div class="cmd-header">
+      <label for="cmd-search-input" id="cmd-dialog-title" class="sr-only">Jump to page, research study or case study</label>
+      <input
+        id="cmd-search-input"
+        type="search"
+        class="cmd-input"
+        placeholder="Jump to research, open source, projects or pages..."
+        autocomplete="off"
+      />
+      <button type="button" id="close-command-palette" class="cmd-close mono" aria-label="Close command palette">
+        Esc
+      </button>
+    </div>
+    <ul id="cmd-results-list" class="cmd-list" role="listbox" aria-label="Navigation destinations">
+      {items.map((it) => (
+        <li class="cmd-row" data-search={`${it.label} ${it.sub} ${it.group}`.toLowerCase()}>
+          <a href={it.href} class="cmd-link">
+            <div>
+              <span class="cmd-item-label">{it.label}</span>
+              <span class="cmd-item-sub">{it.sub}</span>
+            </div>
+            <span class="badge">{it.group}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p id="cmd-empty" class="cmd-empty" hidden>No matching destinations found.</p>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('command-palette');
+    var openBtn = document.getElementById('open-command-palette');
+    var closeBtn = document.getElementById('close-command-palette');
+    var input = document.getElementById('cmd-search-input');
+    var rows = dialog ? Array.prototype.slice.call(dialog.querySelectorAll('.cmd-row')) : [];
+    var empty = document.getElementById('cmd-empty');
+
+    if (!dialog || !input) return;
+
+    function openPalette() {
+      if (typeof dialog.showModal === 'function' && !dialog.open) {
+        dialog.showModal();
+        input.value = '';
+        filterRows('');
+        input.focus();
+      }
+    }
+
+    function closePalette() {
+      if (dialog.open) dialog.close();
+    }
+
+    function filterRows(q) {
+      var term = q.trim().toLowerCase();
+      var visibleCount = 0;
+      rows.forEach(function (r) {
+        var hay = r.getAttribute('data-search') || '';
+        var show = !term || hay.indexOf(term) !== -1;
+        r.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+      if (empty) empty.hidden = visibleCount > 0;
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openPalette);
+    if (closeBtn) closeBtn.addEventListener('click', closePalette);
+    input.addEventListener('input', function () {
+      filterRows(input.value);
+    });
+
+    dialog.addEventListener('click', function (ev) {
+      if (ev.target === dialog) closePalette();
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+        ev.preventDefault();
+        if (dialog.open) closePalette();
+        else openPalette();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .cmd-dialog {
+    margin: min(12vh, 96px) auto auto;
+    width: min(620px, calc(100vw - 2rem));
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl);
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-overlay);
+    padding: 0;
+  }
+
+  .cmd-dialog::backdrop {
+    background: rgba(2, 6, 12, 0.6);
+    backdrop-filter: blur(3px);
+  }
+
+  .cmd-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .cmd-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    padding: 0.35rem 0;
+  }
+
+  .cmd-input:focus {
+    outline: none;
+  }
+
+  .cmd-close {
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-secondary);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .cmd-list {
+    list-style: none;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: var(--space-2);
+  }
+
+  .cmd-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+
+  .cmd-link:hover,
+  .cmd-link:focus-visible {
+    background-color: var(--bg-subtle-hover);
+  }
+
+  .cmd-item-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .cmd-item-sub {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .cmd-empty {
+    padding: var(--space-6);
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+</style>

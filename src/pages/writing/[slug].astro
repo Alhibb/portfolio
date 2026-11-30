@@ -1,0 +1,322 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { estimateReadingTimeMinutes } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const published = await getCollection('writing', ({ data }) => {
+    return data.status === 'published' && data.visibility === 'public';
+  });
+  return published.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allPublished: published },
+  }));
+}
+
+const { entry, allPublished } = Astro.props;
+const { Content, headings } = await render(entry);
+const readMinutes = estimateReadingTimeMinutes(entry.body || '');
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const relatedEntries = allPublished.filter(
+  (other) => other.id !== entry.id && (entry.data.relatedSlugs.includes(other.id) || other.data.category === entry.data.category)
+);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.publishedAt,
+  dateModified: entry.data.lastUpdated,
+  author: { '@id': 'https://alhibb.devclans.org.ng/#person' },
+  publisher: { '@id': 'https://alhibb.devclans.org.ng/#person' },
+  mainEntityOfPage: `https://alhibb.devclans.org.ng/writing/${entry.id}`,
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} | Ibrahim Rabiu`}
+  description={entry.data.description}
+  canonicalPath={`/writing/${entry.id}`}
+  ogImage="/og/writing.svg"
+  ogType="article"
+  breadcrumbs={[{ label: 'Writing', href: '/writing' }, { label: entry.data.noteKind }]}
+  structuredData={structuredData}
+  readingProgress={true}
+>
+  <article class="section">
+    <div class="container article-shell">
+      <div class="article-main">
+        <header class="article-header">
+          <div class="article-meta mono">
+            <span class="badge badge-info">{entry.data.category}</span>
+            <span class="badge">{entry.data.noteKind}</span>
+            <time datetime={entry.data.publishedAt}>Published {entry.data.publishedAt}</time>
+            <span>· Updated {entry.data.lastUpdated}</span>
+            <span>· {readMinutes} min read</span>
+          </div>
+
+          <h1>{entry.data.title}</h1>
+          <p class="article-desc">{entry.data.description}</p>
+
+          <div class="provenance-box mono">
+            <strong>Provenance & attribution:</strong> {entry.data.provenanceNotice}{' '}
+            <a href={entry.data.sourceUrl} target="_blank" rel="noopener noreferrer">Inspect upstream source ↗</a>
+          </div>
+        </header>
+
+        <div class="prose article-prose" id="article-prose">
+          <Content />
+        </div>
+
+        {entry.data.citations.length > 0 && (
+          <section class="article-citations card" aria-labelledby="citations-heading">
+            <h2 id="citations-heading" class="mono">Referenced Artifacts & Sources</h2>
+            <ol>
+              {entry.data.citations.map((cit) => (
+                <li>
+                  {cit.text}{' '}
+                  {cit.url && (
+                    <a href={cit.url} target="_blank" rel="noopener noreferrer" class="mono">
+                      [{cit.url}] ↗
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {relatedEntries.length > 0 && (
+          <section class="related-notes" aria-labelledby="related-notes-heading">
+            <h2 id="related-notes-heading">Related technical notes</h2>
+            <div class="related-grid">
+              {relatedEntries.map((rel) => (
+                <a href={`/writing/${rel.id}`} class="card card-interactive related-card">
+                  <span class="mono related-cat">{rel.data.category} · {rel.data.publishedAt}</span>
+                  <strong>{rel.data.title}</strong>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      {tocHeadings.length > 0 && (
+        <aside class="article-toc no-print" aria-label="Table of contents">
+          <div class="toc-sticky card">
+            <h2 class="mono toc-title">On this page</h2>
+            <ul>
+              {tocHeadings.map((h) => (
+                <li class:list={[`toc-depth-${h.depth}`]}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+            <div class="toc-footer mono">
+              <a href="/writing">← All writing</a>
+              <a href="/rss.xml">RSS</a>
+            </div>
+          </div>
+        </aside>
+      )}
+    </div>
+  </article>
+
+  <!-- Progressive Code-Block Copy Button Enhancement -->
+  <script is:inline>
+    (function () {
+      var blocks = document.querySelectorAll('#article-prose pre');
+      blocks.forEach(function (pre) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn mono';
+        btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy code snippet to clipboard');
+        btn.addEventListener('click', function () {
+          var codeEl = pre.querySelector('code');
+          var raw = codeEl ? codeEl.innerText : pre.innerText;
+          if (navigator.clipboard && raw) {
+            navigator.clipboard.writeText(raw).then(function () {
+              btn.textContent = 'Copied';
+              setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+            });
+          }
+        });
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .article-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .article-main {
+    max-width: var(--reading-max);
+  }
+
+  .article-header {
+    padding-bottom: var(--space-6);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .article-desc {
+    margin-top: var(--space-3);
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+
+  .provenance-box {
+    margin-top: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  :global(.code-copy-btn) {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    cursor: pointer;
+  }
+
+  :global(.code-copy-btn:hover) {
+    color: var(--text-primary);
+    border-color: var(--accent-primary);
+  }
+
+  .article-citations {
+    margin-top: var(--space-10);
+    background-color: var(--bg-secondary);
+  }
+
+  .article-citations h2 {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .article-citations ol {
+    padding-left: var(--space-5);
+    font-size: var(--text-xs);
+  }
+
+  .article-citations li + li {
+    margin-top: 0.4rem;
+  }
+
+  .related-notes {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-default);
+  }
+
+  .related-notes h2 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-4);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .related-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .related-cat {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .toc-sticky {
+    position: sticky;
+    top: 84px;
+    padding: var(--space-4);
+    background-color: var(--bg-secondary);
+  }
+
+  .toc-title {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .toc-sticky ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .toc-sticky a {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .toc-sticky a:hover {
+    color: var(--accent-primary);
+  }
+
+  .toc-depth-3 {
+    padding-left: var(--space-3);
+  }
+
+  .toc-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 980px) {
+    .article-shell {
+      grid-template-columns: 1fr;
+    }
+    .article-toc {
+      order: -1;
+    }
+    .toc-sticky {
+      position: static;
+    }
+  }
+</style>

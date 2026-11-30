@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Alhibb Portfolio V2.0 — Token-Based Design System
+   Validated for WCAG 2.2 AA contrast in both Dark and Light themes.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --bg-primary: #0B1018;
+  --bg-secondary: #111827;
+  --bg-elevated: #151E2B;
+  --bg-subtle-hover: #1B2638;
+
+  /* Foreground / Ink */
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #8793A5;
+  --text-on-accent: #0B1018;
+
+  /* Borders & Dividers */
+  --border-default: #263244;
+  --border-strong: #364760;
+  --border-subtle: #1C2636;
+
+  /* Accents */
+  --accent-primary: #8BAAF5;
+  --accent-primary-hover: #A6BFFA;
+  --accent-primary-tint: rgba(139, 170, 245, 0.11);
+  --accent-research: #69D6AB;
+  --accent-research-hover: #86E2BE;
+  --accent-research-tint: rgba(105, 214, 171, 0.11);
+
+  /* Semantic Status (Accessible contrast on #0B1018 / #151E2B) */
+  --status-pass: #69D6AB;
+  --status-pass-bg: rgba(105, 214, 171, 0.12);
+  --status-pass-border: rgba(105, 214, 171, 0.35);
+
+  --status-warn: #FBBF24;
+  --status-warn-bg: rgba(251, 191, 36, 0.12);
+  --status-warn-border: rgba(251, 191, 36, 0.35);
+
+  --status-fail: #FCA5A5;
+  --status-fail-bg: rgba(252, 165, 165, 0.12);
+  --status-fail-border: rgba(252, 165, 165, 0.35);
+
+  --status-info: #8BAAF5;
+  --status-info-bg: rgba(139, 170, 245, 0.12);
+  --status-info-border: rgba(139, 170, 245, 0.35);
+
+  /* Restrained Shadows */
+  --shadow-sm: 0 1px 2px rgba(2, 6, 12, 0.35);
+  --shadow-md: 0 6px 20px rgba(2, 6, 12, 0.45);
+  --shadow-overlay: 0 16px 44px rgba(2, 6, 12, 0.65);
+
+  /* Header Backdrop */
+  --header-bg: rgba(11, 16, 24, 0.88);
+  --code-bg: #0E1520;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --bg-primary: #FAFAF8;
+  --bg-secondary: #F1F3F5;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle-hover: #E9ECEF;
+
+  /* Foreground / Ink */
+  --text-primary: #111827;
+  --text-secondary: #475569;
+  --text-muted: #526075;
+  --text-on-accent: #FFFFFF;
+
+  /* Borders & Dividers */
+  --border-default: #DDE2E8;
+  --border-strong: #C3CCD6;
+  --border-subtle: #E7EBF0;
+
+  /* Accents */
+  --accent-primary: #2447B2;
+  --accent-primary-hover: #1B378E;
+  --accent-primary-tint: rgba(36, 71, 178, 0.08);
+  --accent-research: #176B50;
+  --accent-research-hover: #11523D;
+  --accent-research-tint: rgba(23, 107, 80, 0.08);
+
+  /* Semantic Status (Accessible contrast on #FAFAF8 / #FFFFFF) */
+  --status-pass: #176B50;
+  --status-pass-bg: rgba(23, 107, 80, 0.09);
+  --status-pass-border: rgba(23, 107, 80, 0.3);
+
+  --status-warn: #92400E;
+  --status-warn-bg: rgba(180, 83, 9, 0.09);
+  --status-warn-border: rgba(180, 83, 9, 0.3);
+
+  --status-fail: #991B1B;
+  --status-fail-bg: rgba(185, 28, 28, 0.08);
+  --status-fail-border: rgba(185, 28, 28, 0.28);
+
+  --status-info: #2447B2;
+  --status-info-bg: rgba(36, 71, 178, 0.08);
+  --status-info-border: rgba(36, 71, 178, 0.28);
+
+  /* Restrained Shadows */
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+  --shadow-md: 0 6px 18px rgba(17, 24, 39, 0.07);
+  --shadow-overlay: 0 16px 40px rgba(17, 24, 39, 0.14);
+
+  /* Header Backdrop */
+  --header-bg: rgba(250, 250, 248, 0.9);
+  --code-bg: #F3F5F7;
+}
+
+:root {
+  /* Typography Families */
+  --font-heading: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid Typography Scale */
+  --text-xs: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);
+  --text-sm: clamp(0.8438rem, 0.82rem + 0.1vw, 0.9063rem);
+  --text-base: clamp(0.9688rem, 0.94rem + 0.14vw, 1.045rem);
+  --text-lg: clamp(1.0938rem, 1.04rem + 0.24vw, 1.225rem);
+  --text-xl: clamp(1.25rem, 1.16rem + 0.4vw, 1.45rem);
+  --text-2xl: clamp(1.5rem, 1.35rem + 0.68vw, 1.875rem);
+  --text-3xl: clamp(1.65rem, 1.45rem + 1.1vw, 2.45rem);
+  --text-display: clamp(1.85rem, 1.55rem + 1.8vw, 3.15rem);
+
+  /* 4px / 8px Spacing System */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
+
+  /* Layout Constraints */
+  --container-max: 80rem;     /* 1280px */
+  --reading-max: 46.5rem;     /* 744px (680-800px target) */
+
+  /* Corner Radii (6-12px) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  /* Motion Timing (100-180ms micro, 180-300ms component, 250-400ms page) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-micro: 140ms;
+  --duration-component: 220ms;
+  --duration-page: 300ms;
+}

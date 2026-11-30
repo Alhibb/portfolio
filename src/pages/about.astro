@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../lib/data';
+---
+
+<BaseLayout
+  title="About Ibrahim Rabiu (Alhibb) | AI Systems Engineer & Independent Researcher"
+  description="Background, engineering principles and research focus of Ibrahim Rabiu (Alhibb), AI systems engineer, independent researcher and founder of DevClans Solution Ltd in Nigeria."
+  canonicalPath="/about"
+  ogImage="/og/default.svg"
+  breadcrumbs={[{ label: 'About' }]}
+>
+  <section class="section">
+    <div class="container about-layout">
+      <div class="prose">
+        <span class="eyebrow">Biography & Principles</span>
+        <h1 style="margin-top: 0.5rem;">About Ibrahim Rabiu (Alhibb)</h1>
+
+        {profile.extendedIntro.map((p) => (
+          <p>{p}</p>
+        ))}
+
+        <h2>Why AI Reliability & Permission Safety</h2>
+        <p>
+          As coding agents and tool-using language models move from conversational sandboxes into local shells, repositories and business workflows, reliability stops being an abstract benchmark metric. A configuration change intended to restore an approval prompt can inadvertently weaken a filesystem boundary; an unhandled broken pipe or non-interactive confirmation prompt can break automated pipelines; and a synthetic evaluation suite can reach 100% accuracy while masking construct-validity flaws.
+        </p>
+        <p>
+          Through <a href="/research/agentconform">AgentConform</a>, <a href="/research/evidenceshift">EvidenceShift</a> and upstream work across <a href="/open-source">Goose, Stay-Safe, Dex, AgentiPY, PyHealth and RAEN</a>, I focus on making those edge cases concrete, testable and reproducible.
+        </p>
+
+        <h2>Engineering & Leadership in Nigeria</h2>
+        <p>
+          I graduated with a Bachelor of Engineering (B.Eng.) and Diploma in Computer Engineering from Ahmadu Bello University, Zaria. From 2022 through September 2026, I served at BT-HUB Innovation & Technology Center in Zaria as Head of Training and Chief Technology Officer, leading software delivery and mentoring developer cohorts across Python, web engineering and applied AI.
+        </p>
+        <p>
+          In January 2026, I founded <a href={profile.company.url} target="_blank" rel="noopener noreferrer">{profile.company.name}</a> (operating in Abuja and Zaria), where I lead engineering architecture for AI automation, conversational commerce integrations and civic/commercial software—alongside public-interest initiatives such as <a href="/projects/hakkina">Hakkina</a>.
+        </p>
+
+        <h2>How I Work</h2>
+        <ul>
+          <li><strong>Evidence before claims:</strong> Link public claims to commits, SHA-256 digests, test logs or upstream pull requests, and state scope boundaries plainly.</li>
+          <li><strong>Negative controls by default:</strong> Pair intended fixes with plausible faulty repairs so evaluation harnesses prove sensitivity to regressions.</li>
+          <li><strong>Upstream collaboration:</strong> Contribute clean fixes, tests and documentation back into existing open-source ecosystems rather than duplicating engines unnecessarily.</li>
+        </ul>
+      </div>
+
+      <aside class="about-sidebar">
+        <div class="card sidebar-box">
+          <h2 class="mono box-heading">Quick Facts</h2>
+          <dl class="facts-list">
+            <div>
+              <dt class="mono">Full Name</dt>
+              <dd>{profile.fullName}</dd>
+            </div>
+            <div>
+              <dt class="mono">Handle</dt>
+              <dd class="mono">@{profile.alias}</dd>
+            </div>
+            <div>
+              <dt class="mono">Location</dt>
+              <dd>{profile.location}</dd>
+            </div>
+            <div>
+              <dt class="mono">Company</dt>
+              <dd><a href={profile.company.url} target="_blank" rel="noopener noreferrer">{profile.company.name} ↗</a></dd>
+            </div>
+            <div>
+              <dt class="mono">Education</dt>
+              <dd>B.Eng. Computer Engineering, Ahmadu Bello University, Zaria (2025)</dd>
+            </div>
+          </dl>
+          <div class="sidebar-ctas">
+            <a href="/resume" class="btn btn-primary" style="width: 100%;">View full résumé</a>
+            <a href="/contact" class="btn btn-secondary" style="width: 100%;">Get in touch</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .sidebar-box {
+    background-color: var(--bg-secondary);
+    position: sticky;
+    top: 84px;
+  }
+
+  .box-heading {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .facts-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .facts-list dt {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .facts-list dd {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .sidebar-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-default);
+  }
+
+  @media (max-width: 920px) {
+    .about-layout {
+      grid-template-columns: 1fr;
+    }
+    .sidebar-box {
+      position: static;
+    }
+  }
+</style>

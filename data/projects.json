@@ -1,0 +1,477 @@
+[
+  {
+    "id": "proj-cloudcompass",
+    "slug": "cloudcompass-ai",
+    "title": "CloudCompass AI",
+    "tagline": "AI-assisted AWS architecture canvas with component selection, monthly cost estimation and Terraform export.",
+    "category": "Developer infrastructure",
+    "featured": true,
+    "hasCaseStudy": true,
+    "year": "2025",
+    "statusLabel": "Live web application · 1st Place Tempo × Contra AWS Challenge",
+    "role": "Sole Engineer & Product Designer",
+    "intendedUsers": "Cloud engineers, startup teams and software architects prototyping AWS topologies before writing infrastructure-as-code.",
+    "overview": "CloudCompass AI is an interactive cloud architecture design studio that translates natural-language system descriptions into editable AWS node-and-edge topologies, pairs visual editing with component palettes and monthly cost estimation, and exports Terraform configurations.",
+    "problemStatement": "Early-stage infrastructure planning often splits across static whiteboard diagrams, manual AWS pricing spreadsheets and hand-written Terraform boilerplate. Changes made on a diagram rarely stay synchronized with cost estimates or deployable configuration.",
+    "architectureSummary": "Next.js and TypeScript frontend driving an accessible React Flow node graph, backed by AWS Bedrock (Claude) structured topology synthesis, deterministic AWS service node schemas, client/server cost estimation rules and Terraform HCL code generation.",
+    "architectureLayers": [
+      {
+        "layer": "Interactive Topology Canvas",
+        "detail": "React Flow graph supporting keyboard node/edge navigation, drag-and-drop AWS service palette (EC2, Lambda, S3, DynamoDB, RDS, API Gateway) and PNG diagram export."
+      },
+      {
+        "layer": "AI Architecture Synthesis",
+        "detail": "AWS Bedrock runtime prompting with strict JSON topology validation so generated services and edges map cleanly onto typed canvas nodes."
+      },
+      {
+        "layer": "Cost & IaC Generators",
+        "detail": "Live monthly cost estimator aggregating baseline service configurations alongside an automated Terraform HCL generator."
+      }
+    ],
+    "techStack": ["TypeScript", "Next.js", "React", "React Flow", "AWS Bedrock", "Supabase", "Terraform HCL", "Tailwind CSS"],
+    "engineeringDecisions": [
+      "Constrained LLM output to a strict node-and-connection schema rather than free-form code so users can inspect and edit every AWS resource visually before exporting Terraform.",
+      "Preserved full keyboard accessibility on the React Flow canvas (Enter/Space node selection, arrow-key positioning and Delete/Escape controls).",
+      "Kept manual component insertion first-class alongside AI generation so engineers are never locked into prompt-only editing."
+    ],
+    "implementationChallenges": [
+      "Preventing invalid or dangling edges when translating open-ended natural-language architecture prompts into directed service graphs.",
+      "Maintaining responsive canvas layout and legible node inspection panels across desktop and tablet viewports."
+    ],
+    "testingStrategy": [
+      "Schema validation on generated node/edge payloads prior to canvas state mutation.",
+      "End-to-end verification of prompt-to-graph generation, manual node editing, image export and Terraform HCL syntax structure."
+    ],
+    "demonstratedOutcomes": [
+      "Won 1st Place in the Tempo (YC S23) × Contra Design-Engineering Challenge with AWS (2025).",
+      "Publicly deployed live interactive application at cloudcompassai.vercel.app."
+    ],
+    "lessonsLearned": [
+      "Pairing generative synthesis with a deterministic visual state machine gives engineers far higher trust than generating opaque infrastructure code directly."
+    ],
+    "screenshots": [],
+    "liveUrl": "https://cloudcompassai.vercel.app/",
+    "repoUrl": "https://github.com/Alhibb/CloudCompassAI",
+    "recognitionBadge": "1st Place · Tempo × Contra AWS",
+    "sourceUrl": "https://cloudcompassai.vercel.app/",
+    "verifiedAt": "2026-11-30",
+    "status": "published",
+    "lastUpdated": "2025-12-08",
+    "visibility": "public"
+  },
+  {
+    "id": "proj-hakkina",
+    "slug": "hakkina",
+    "title": "Hakkina",
+    "tagline": "Jurisdiction-aware Nigerian rights and statutory information platform in public beta.",
+    "category": "Community technology",
+    "featured": true,
+    "hasCaseStudy": true,
+    "year": "2026",
+    "statusLabel": "Public beta · Independent Nigerian legal-information initiative",
+    "role": "Founder & Lead Systems Engineer",
+    "intendedUsers": "Nigerian citizens, tenants, workers and small business owners seeking clear statutory grounding before consulting a qualified Nigerian lawyer.",
+    "overview": "Hakkina ('My Right' in Hausa) is a Nigerian public-interest legal information platform designed to make verified statutory rights easier to navigate across everyday scenarios such as police encounters, employment disputes, tenancy and small-business compliance. Note: Hakkina is an independent civic legal-information product and is not associated with Mirath.",
+    "problemStatement": "Everyday legal questions in Nigeria depend heavily on jurisdiction—federal statutes, 36 state laws plus the FCT, customary rules and Sharia personal/civil provisions—while generic AI chatbots frequently hallucinate non-existent sections, confuse unpassed bills with enacted law or silently guess a user's location.",
+    "architectureSummary": "Source-grounded retrieval and guided issue-exploration web application indexing verified Nigerian statutory pages with explicit source IDs, page citations, collection-status indicators and zero-account privacy defaults.",
+    "architectureLayers": [
+      {
+        "layer": "Verified Statutory Corpus",
+        "detail": "Indexes verified enacted Nigerian federal statutes (24 verified sources and 54 tracked records in current public beta), explicitly excluding unenacted bills and unapproved drafts."
+      },
+      {
+        "layer": "Jurisdiction-Explicit Issue Explorer",
+        "detail": "Step-by-step triage across 37 jurisdictions (36 states + FCT) and date context without inferring location from IP address, name or interface language."
+      },
+      {
+        "layer": "Ask Hakkina Q&A & Letterhead Summary",
+        "detail": "Answers plain-language questions with clickable statutory page citations and organizes chronological user facts into a printable A4 summary for legal counsel."
+      }
+    ],
+    "techStack": ["TypeScript", "Next.js", "React", "Retrieval-Augmented Generation", "Statutory Citation Indexing", "Print-Ready A4 CSS"],
+    "engineeringDecisions": [
+      "Refused IP-based or name-based jurisdiction guessing: users explicitly choose their state/FCT (or 'I'm not sure') and can inspect whether state-level statutes are indexed or still pending.",
+      "Required no user account for browsing or asking questions to protect citizen privacy on sensitive topics such as police detention or workplace disputes.",
+      "Separated legal information from legal advice on every response, surfacing coverage gaps honestly rather than interpolating missing state laws."
+    ],
+    "implementationChallenges": [
+      "Structuring heterogeneous Nigerian statutory PDFs so answers link to exact statutory source IDs and page numbers.",
+      "Designing clear epistemic UI indicators ('3 reviewed sources' vs 'Collection pending') so incomplete topic areas never mislead users."
+    ],
+    "testingStrategy": [
+      "Citation-link verification against indexed statutory pages and refusal checks when state-level rules are not yet in the verified collection.",
+      "Accessibility verification including skip links, keyboard form controls and printable A4 letterhead formatting."
+    ],
+    "demonstratedOutcomes": [
+      "Live public beta at www.hakkina.ng tracking 54 statutory records, 24 verified sources and all 36 states plus FCT.",
+      "Supports Ask Hakkina statutory Q&A, Guided Issue Explorer and printable A4 Letterhead Facts Summary with zero account requirement."
+    ],
+    "implementedFeatures": [
+      "Ask Hakkina free-form Q&A grounded in verified federal statutes (including FCCPA, NDPA 2023, Anti-Torture Act and Employees' Compensation Act) with exact page citations.",
+      "Explicit 36-state + FCT selector with zero IP/name inference and transparent per-topic source counts.",
+      "Chronological Letterhead Facts Summary generator producing clean printable A4 briefs for a Nigerian lawyer.",
+      "English interface alongside an experimental Hausa ('Hausa — Gwaji') interface toggle."
+    ],
+    "plannedCapabilities": [
+      "Expanded state-by-state statutory ingestion (e.g., state tenancy and magistrate rules currently marked 'Collection pending').",
+      "Broader local-language coverage and human-reviewed translations beyond the experimental Hausa beta.",
+      "Verified directory and referral workflows for legal aid organizations and Nigerian practitioners."
+    ],
+    "lessonsLearned": [
+      "In high-stakes public-interest domains, explicitly showing what the system has not yet indexed is just as important as accurate retrieval over what it has."
+    ],
+    "screenshots": [],
+    "liveUrl": "https://www.hakkina.ng/",
+    "repoUrl": "https://github.com/Alhibb/hakkina",
+    "repoNote": "Canonical repository path; public read access may be restricted while statutory corpus verification is in beta—inspect the live deployment at www.hakkina.ng.",
+    "sourceUrl": "https://www.hakkina.ng/",
+    "verifiedAt": "2026-11-30",
+    "status": "in_development",
+    "lastUpdated": "2026-11-30",
+    "visibility": "public"
+  },
+  {
+    "id": "proj-tradeguard",
+    "slug": "tradeguard",
+    "title": "TradeGuard",
+    "tagline": "Human-reviewed AI trade agreement extraction, delivery-evidence tracking and Solidity escrow prototype on Monad testnet.",
+    "category": "Blockchain and Web3",
+    "featured": true,
+    "hasCaseStudy": true,
+    "year": "2026",
+    "statusLabel": "Testnet prototype · Monad Testnet (Chain ID 10143) & Sandbox",
+    "role": "Lead Engineer (DevClans)",
+    "intendedUsers": "Commodity buyers, suppliers and designated arbitrators rehearsing structured delivery-dispute and split-escrow workflows.",
+    "overview": "TradeGuard is a full-stack trade workflow and escrow prototype keeping commercial agreements, delivery evidence and settlement allocations on one auditable trail. AI (Qwen Plus) assists solely with draft field extraction for human approval; it never holds wallet keys, decides disputes or releases funds. Important: TradeGuard is a Monad testnet prototype using valueless TGT test tokens, not an audited or production financial service.",
+    "problemStatement": "When physical deliveries fall short of contracted quantities (for example, 90 bags delivered out of 100 ordered), informal chat agreements, delivery receipts and payment releases fragment across disconnected channels, making partial-settlement arbitration slow and error-prone.",
+    "architectureSummary": "React and TypeScript frontend on Vite/Vinext backed by Cloudflare Workers, Cloudflare D1 relational storage, Cloudflare R2 evidence object storage, Singapore Qwen Plus structured extraction (with deterministic parser fallback), and OpenZeppelin Solidity escrow contracts on Monad Testnet via viem.",
+    "architectureLayers": [
+      {
+        "layer": "Human-Reviewed Extraction",
+        "detail": "Server validates Qwen Plus extracted fields and filters source quotes; buyers and suppliers review and explicitly approve terms before persistence."
+      },
+      {
+        "layer": "Off-Chain Evidence & State (Cloudflare Worker + D1 + R2)",
+        "detail": "Stores full trade records in D1 and delivery shortage attachments in R2 while publishing only salted commitments on-chain."
+      },
+      {
+        "layer": "Monad Testnet Solidity Escrow",
+        "detail": "Deployed TGT token (0xfcc8...5f3b) and Escrow contract (0x27ba...f83a) on Chain ID 10143 enforcing buyer, supplier and arbitrator wallet signatures via viem."
+      }
+    ],
+    "techStack": ["TypeScript", "React", "Cloudflare Workers", "Cloudflare D1", "Cloudflare R2", "Solidity", "OpenZeppelin", "viem", "Qwen Plus"],
+    "engineeringDecisions": [
+      "Strictly separated AI assistance from financial authority: AI drafts structured fields with source quotes, while humans and role-specific wallet signatures control every state transition and withdrawal.",
+      "Kept sensitive trade documents and evidence blobs off-chain in R2, writing only salted cryptographic commitments to Monad testnet.",
+      "Built dual workspaces—a persisted local/sandbox rehearsal mode and a three-wallet Monad testnet contract mode—plus a deterministic parser fallback when Qwen is disabled."
+    ],
+    "implementationChallenges": [
+      "Preventing stale state transitions across concurrent buyer/supplier approvals and enforcing cross-owner workspace isolation in Worker routes.",
+      "Designing exact proportional split accounting (e.g., 2,250 TGT to supplier and 250 TGT to buyer in the 90/100-bag shortage scenario) across both D1 sandbox records and 6-decimal Solidity token math."
+    ],
+    "testingStrategy": [
+      "11 passing domain state-machine and extraction validation tests (tests/domain.test.ts, tests/extraction.test.ts).",
+      "7 passing local EVM smart-contract tests (tests/contracts.test.mjs) verifying funding, dispute arbitration and split withdrawals.",
+      "Persisted Worker API verification scripts checking cross-owner access denial, stale-version rejection and read-only Monad testnet contract verification (verify-testnet.mjs)."
+    ],
+    "demonstratedOutcomes": [
+      "Verified deployed contracts on Monad Testnet (Chain ID 10143) passing bytecode, token linkage and decimal checks.",
+      "End-to-end 100/90-bag delivery shortage rehearsal verified across persisted D1/R2 APIs, TypeScript strict checks and all 7 UI navigation views."
+    ],
+    "lessonsLearned": [
+      "Explicitly documenting contract and operational limits—such as advisory post-funding deadlines if an arbitrator becomes unavailable—communicates stronger engineering rigor than overstating testnet readiness."
+    ],
+    "screenshots": [
+      {
+        "src": "/images/projects/tradeguard-overview.webp",
+        "alt": "TradeGuard dashboard showing active trade overview, agreement status and role workspace controls",
+        "caption": "TradeGuard overview dashboard from the synthetic 100/90-bag delivery rehearsal.",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "src": "/images/projects/tradeguard-evidence.webp",
+        "alt": "TradeGuard delivery evidence screen recording 90 bags delivered and 10 bags missing",
+        "caption": "Delivery evidence record documenting a 10-bag shortage prior to arbitration.",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "src": "/images/projects/tradeguard-settlement.webp",
+        "alt": "TradeGuard settlement screen showing 2,250 TGT supplier allocation and 250 TGT buyer refund",
+        "caption": "Audited 90/10 settlement split (2,250 TGT supplier / 250 TGT buyer) in the sandbox workspace.",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "repoUrl": "https://github.com/Alhibb/metropolis_tradeguard",
+    "sourceUrl": "https://github.com/Alhibb/metropolis_tradeguard",
+    "verifiedAt": "2026-11-30",
+    "status": "published",
+    "lastUpdated": "2026-10-05",
+    "visibility": "public"
+  },
+  {
+    "id": "proj-tutoring-rag",
+    "slug": "ai-tutoring-rag",
+    "title": "AI Tutoring RAG",
+    "tagline": "Curriculum-grounded university tutoring assistant using ChromaDB vector retrieval, Gemini and SQLite.",
+    "category": "AI and machine learning",
+    "featured": true,
+    "hasCaseStudy": true,
+    "year": "2025",
+    "statusLabel": "Working prototype · Evaluated on ABU Computer Engineering materials",
+    "role": "Lead Developer & Researcher",
+    "intendedUsers": "Undergraduate Computer Engineering students and course administrators at Ahmadu Bello University, Zaria.",
+    "overview": "AI Tutoring RAG is a multi-tier educational prototype addressing high student-to-lecturer ratios in large public university engineering departments by grounding conversational tutoring and practice quiz generation strictly in lecturer-uploaded course handbooks, lecture notes and textbooks.",
+    "problemStatement": "Students studying specialized Computer Engineering modules often receive generic or hallucinated explanations from ungrounded chatbots that ignore departmental syllabi and notation conventions.",
+    "architectureSummary": "Three-tier Python application pairing a role-based Streamlit student/admin portal with ChromaDB persistent semantic vector indexing, PyPDF2 chunking pipelines, bcrypt-authenticated SQLite session/quiz storage and Google Gemini 1.5 Flash generation.",
+    "architectureLayers": [
+      {
+        "layer": "Presentation & Role Portal",
+        "detail": "Separate Student (RAG chat, adaptive quiz generator, progress analytics) and Administrator (PDF/TXT ingestion, student metrics, system health) interfaces in Streamlit."
+      },
+      {
+        "layer": "Ingestion & Semantic Retrieval",
+        "detail": "DocumentProcessor extracts and chunks departmental PDFs into persistent ChromaDB embeddings queried prior to every tutor response."
+      },
+      {
+        "layer": "Relational State & Grading",
+        "detail": "SQLite DatabaseManager persists bcrypt-hashed accounts, session logs and graded multiple-choice quiz explanations."
+      }
+    ],
+    "techStack": ["Python", "Streamlit", "Google Gemini API", "ChromaDB", "SQLite", "PyPDF2", "Pandas", "Plotly"],
+    "engineeringDecisions": [
+      "Separated unstructured semantic retrieval (ChromaDB) from structured learner progress and account records (SQLite) for straightforward local deployment.",
+      "Gave course administrators direct PDF/TXT ingestion and health-monitoring views so curriculum updates require zero code edits."
+    ],
+    "implementationChallenges": [
+      "Chunking dense engineering lecture notes without severing equations or multi-paragraph definitions across retrieval boundaries.",
+      "Formatting structured multiple-choice quiz outputs reliably for automated grading and per-question feedback."
+    ],
+    "testingStrategy": [
+      "Component unit tests across DatabaseManager, DocumentProcessor and AdvancedVectorStore.",
+      "End-to-end RAG ingestion-to-quiz integration checks and manual factual evaluation on curriculum queries with student volunteers."
+    ],
+    "demonstratedOutcomes": [
+      "Complete open-source prototype supporting student RAG tutoring, custom topic/difficulty quiz generation and administrator document management.",
+      "Demonstrated substantially reduced off-syllabus hallucination during departmental coursework evaluation."
+    ],
+    "lessonsLearned": [
+      "Retrieval chunk quality and source-snippet visibility matter more for student comprehension than switching to larger frontier models."
+    ],
+    "screenshots": [
+      {
+        "src": "/images/projects/tutoring-rag-architecture.webp",
+        "alt": "Multi-tier architecture diagram of AI Tutoring RAG showing Streamlit UI, Python application logic, SQLite and ChromaDB data stores, and Gemini API",
+        "caption": "Multi-tier system architecture from the AI Tutoring RAG repository.",
+        "width": 1200,
+        "height": 760
+      }
+    ],
+    "repoUrl": "https://github.com/Alhibb/ai-tutoring-rag",
+    "sourceUrl": "https://github.com/Alhibb/ai-tutoring-rag",
+    "verifiedAt": "2026-11-30",
+    "status": "published",
+    "lastUpdated": "2025-11-10",
+    "visibility": "public"
+  },
+  {
+    "id": "proj-cognicode",
+    "slug": "cognicode-mcts",
+    "title": "CogniCode-MCTS",
+    "tagline": "Inference-time code generation framework combining Monte Carlo Tree Search (PUCT) with AST sandbox verification.",
+    "category": "Research tooling",
+    "featured": true,
+    "hasCaseStudy": true,
+    "year": "2025 – 2026",
+    "statusLabel": "Research prototype · Open-source Python framework",
+    "role": "Author & Research Engineer",
+    "intendedUsers": "Applied ML engineers and researchers exploring inference-time search and symbolic verification for code generation.",
+    "overview": "CogniCode-MCTS explores inference-time compute scaling for code synthesis by framing program generation as a state-space tree search. Instead of single-pass autoregressive decoding, the engine uses PUCT selection, neural value scoring and proactive AST sandbox checks to prune broken branches and backtrack.",
+    "problemStatement": "Single-pass autoregressive code generation propagates early syntax or structural mistakes irreversibly, especially in smaller models where parameter scaling is constrained.",
+    "architectureSummary": "Modular Python MCTS engine implementing PUCT selection over candidate code expansions, an AST structural patching/validation sandbox for partial programs, an ablation runner comparing UCB1 vs Neural-PUCT and an interactive Streamlit inspection dashboard.",
+    "architectureLayers": [
+      {
+        "layer": "PUCT Tree Search Engine",
+        "detail": "Balances LLM prior probabilities P(s,a) with empirical backpropagated action values Q(s,a) across configurable exploration weights and search depths."
+      },
+      {
+        "layer": "Proactive AST Sandbox",
+        "detail": "Structurally validates partial and complete Python candidates to supply deterministic symbolic feedback before reward backpropagation."
+      },
+      {
+        "layer": "Benchmarking & Inspection UI",
+        "detail": "Reproducible CLI scripts (benchmarks/ablation.py, benchmarks/runner.py) and a Streamlit explorer for comparing UCB1 against Neural-PUCT."
+      }
+    ],
+    "techStack": ["Python", "Monte Carlo Tree Search (PUCT)", "Python AST", "LLM APIs", "Streamlit", "Pandas", "Matplotlib"],
+    "engineeringDecisions": [
+      "Used proactive AST validation on partial expansions so syntactically dead branches are penalized early without executing unsafe arbitrary shell commands.",
+      "Provided offline-configurable ablation scripts separating UCB1 from Neural-PUCT heuristics."
+    ],
+    "implementationChallenges": [
+      "Validating incomplete multi-line Python blocks with AST parsing without falsely rejecting valid prefix states.",
+      "Controlling latency and token budgets across deeper tree rollouts."
+    ],
+    "testingStrategy": [
+      "Controlled ablation comparisons between standard UCB1 and Neural-PUCT across varying exploration constants and iteration budgets."
+    ],
+    "demonstratedOutcomes": [
+      "Published reproducible open-source research prototype with CLI benchmark runners and interactive search-tree inspection."
+    ],
+    "lessonsLearned": [
+      "Deterministic symbolic checks (such as AST and unit assertions) provide a much cleaner search signal than self-critique prompts alone."
+    ],
+    "screenshots": [],
+    "repoUrl": "https://github.com/Alhibb/CogniCode-MCTS",
+    "sourceUrl": "https://github.com/Alhibb/CogniCode-MCTS",
+    "verifiedAt": "2026-11-30",
+    "status": "published",
+    "lastUpdated": "2026-02-23",
+    "visibility": "public"
+  },
+  {
+    "id": "proj-hausa-nlp",
+    "slug": "hausa-topic-classifier",
+    "title": "Hausa News Topic Classification",
+    "tagline": "Transfer-learning NLP classifier for low-resource Hausa news headlines across five topical domains.",
+    "category": "AI and machine learning",
+    "featured": false,
+    "hasCaseStudy": true,
+    "year": "2025",
+    "statusLabel": "Completed academic & applied ML project",
+    "role": "ML Engineer",
+    "intendedUsers": "NLP practitioners and African-language technology builders working with low-resource Hausa text corpora.",
+    "overview": "Developed a low-resource natural language processing pipeline applying transfer learning to classify VOA Hausa news headlines into five structured categories: Nigeria, Africa, World, Health and Politics.",
+    "problemStatement": "African languages such as Hausa remain underrepresented in standard NLP benchmarks and pretrained tokenizers, causing off-the-shelf classifiers to struggle with orthography, morphological variation and domain vocabulary.",
+    "architectureSummary": "End-to-end Python data preparation, tokenization, transfer-learning fine-tuning and evaluation pipeline trained and evaluated on curated VOA Hausa headline corpora.",
+    "architectureLayers": [
+      {
+        "layer": "Corpus Preprocessing",
+        "detail": "Text normalization, label encoding and stratified splits across Nigeria, Africa, World, Health and Politics categories."
+      },
+      {
+        "layer": "Transfer-Learning Classifier",
+        "detail": "Pretrained multilingual representation fine-tuned for 5-way low-resource headline classification."
+      },
+      {
+        "layer": "Evaluation & Inference",
+        "detail": "Per-class precision/recall/F1 confusion analysis and interactive headline classification."
+      }
+    ],
+    "techStack": ["Python", "Transfer Learning", "scikit-learn", "Pandas", "NumPy", "NLP"],
+    "engineeringDecisions": [
+      "Leveraged multilingual transfer learning rather than training from scratch to overcome limited labeled Hausa training volume.",
+      "Audited per-category confusion between overlapping geopolitical classes (Nigeria vs Africa vs World)."
+    ],
+    "implementationChallenges": [
+      "Handling Hausa diacritics/hooked-letter normalization inconsistencies and named-entity overlap across regional news categories."
+    ],
+    "testingStrategy": [
+      "Held-out stratified evaluation measuring macro/weighted F1 and confusion matrices across all five topical classes."
+    ],
+    "demonstratedOutcomes": [
+      "Public open-source NLP codebase demonstrating practical low-resource Hausa text classification across five news domains."
+    ],
+    "lessonsLearned": [
+      "Careful orthographic normalization and confusion-matrix error analysis yield outsized gains in low-resource African language tasks."
+    ],
+    "screenshots": [],
+    "repoUrl": "https://github.com/Alhibb/COEN541-_Natural_Language_Processing",
+    "sourceUrl": "https://github.com/Alhibb/COEN541-_Natural_Language_Processing",
+    "verifiedAt": "2026-11-30",
+    "status": "published",
+    "lastUpdated": "2025-04-17",
+    "visibility": "public"
+  },
+  {
+    "id": "proj-x402-solana",
+    "slug": "x402-payment-gateway",
+    "title": "x402 Programmatic API Payment Demo",
+    "tagline": "Python & FastAPI implementation of the HTTP 402 micropayment protocol using Solana devnet verification.",
+    "category": "Agent systems",
+    "featured": false,
+    "hasCaseStudy": false,
+    "year": "2025",
+    "statusLabel": "Open-source reference demo (Solana devnet)",
+    "role": "Author",
+    "intendedUsers": "Agent infrastructure developers experimenting with machine-to-machine HTTP 402 API monetization.",
+    "overview": "Hands-on Python and FastAPI reference implementation demonstrating how autonomous clients negotiate HTTP 402 Payment Required challenges and unlock API endpoints via verified Solana devnet transactions.",
+    "problemStatement": "Autonomous AI agents struggle with subscription credit-card checkouts when calling metered third-party tools.",
+    "architectureSummary": "FastAPI middleware issuing x402 payment challenges paired with on-chain devnet transaction verification.",
+    "architectureLayers": [],
+    "techStack": ["Python", "FastAPI", "x402 Protocol", "Solana Devnet", "REST APIs"],
+    "engineeringDecisions": ["Used devnet verification and explicit challenge headers to keep agent-to-API settlement stateless."],
+    "implementationChallenges": ["Handling devnet RPC confirmation finality cleanly inside synchronous/async HTTP flows."],
+    "testingStrategy": ["End-to-end client-to-server 402 challenge and receipt replay checks on Solana devnet."],
+    "demonstratedOutcomes": ["Published complete open-source FastAPI x402 reference repository."],
+    "lessonsLearned": ["Cryptographic challenge binding is essential to prevent replay across metered endpoints."],
+    "screenshots": [],
+    "repoUrl": "https://github.com/Alhibb/x402",
+    "sourceUrl": "https://github.com/Alhibb/x402",
+    "verifiedAt": "2026-11-30",
+    "status": "published",
+    "lastUpdated": "2025-10-29",
+    "visibility": "public"
+  },
+  {
+    "id": "proj-whatsapp-commerce",
+    "slug": "whatsapp-commerce-workflow",
+    "title": "Conversational WhatsApp Commerce Workflow (2104 Global)",
+    "tagline": "End-to-end product discovery, payment-link generation and payment verification automation.",
+    "category": "Web applications",
+    "featured": false,
+    "hasCaseStudy": false,
+    "year": "2026",
+    "statusLabel": "Delivered client integration · DevClans Solution Ltd",
+    "role": "Lead Systems Architect (DevClans)",
+    "intendedUsers": "Retail customers and operations staff completing conversational orders over WhatsApp.",
+    "overview": "Designed and delivered a conversational commerce integration for 2104 Global through DevClans Solution Ltd, automating catalog discovery, structured order capture, payment-link generation and webhook-backed payment verification.",
+    "problemStatement": "Manual WhatsApp order handling creates delayed replies, unverified transfer screenshots and inventory mismatches.",
+    "architectureSummary": "Webhook-driven backend workflow integrating WhatsApp messaging, catalog state and payment-verification callbacks.",
+    "architectureLayers": [],
+    "techStack": ["Python", "JavaScript", "REST Webhooks", "WhatsApp Business Integration", "Payment Verification"],
+    "engineeringDecisions": ["Bound order state transitions strictly to verified payment callbacks rather than user-submitted confirmation messages."],
+    "implementationChallenges": ["Maintaining idempotent order state under duplicate webhook deliveries."],
+    "testingStrategy": ["Webhook signature and idempotency verification across simulated payment lifecycle events."],
+    "demonstratedOutcomes": ["Delivered production-ready conversational shopping and payment-verification workflow for 2104 Global."],
+    "lessonsLearned": ["Deterministic state machines around conversational entry points keep business operations auditable."],
+    "screenshots": [],
+    "liveUrl": "https://devclans.org.ng/",
+    "sourceUrl": "https://alhibb.devclans.org.ng/Ibrahim_Rabiu_CV_2026.pdf",
+    "verifiedAt": "2026-11-30",
+    "status": "published",
+    "lastUpdated": "2026-11-30",
+    "visibility": "public"
+  },
+  {
+    "id": "proj-ai-reliability-academy",
+    "slug": "ai-reliability-academy",
+    "title": "AI Reliability Academy",
+    "tagline": "Educational curriculum and practical lab initiative on agent evaluation, regression testing and safe tool use.",
+    "category": "Community technology",
+    "featured": false,
+    "hasCaseStudy": false,
+    "year": "2026",
+    "statusLabel": "Initiative in development",
+    "role": "Founder & Curriculum Author",
+    "intendedUsers": "Software engineers and students learning reproducible AI evaluation, agent permission safety and testing.",
+    "overview": "An educational initiative currently in development focused on teaching software engineers in Nigeria and globally how to test AI agents beyond happy-path demos—covering reproducible fixtures, negative controls, permission boundaries and evaluation pitfalls.",
+    "problemStatement": "Most applied AI tutorials teach prompt chaining and rapid prototyping while omitting regression testing, configuration safety and construct validity.",
+    "architectureSummary": "Hands-on lab modules and reproducible Python/TypeScript exercises (currently in curriculum development).",
+    "architectureLayers": [],
+    "techStack": ["AI Evaluation", "Regression Testing", "Agent Safety", "Open Educational Labs"],
+    "engineeringDecisions": ["Grounded exercises in real open-source agent failure modes rather than toy prompt tricks."],
+    "implementationChallenges": ["Designing self-contained offline evaluation labs that run without expensive API quotas."],
+    "testingStrategy": ["Offline deterministic lab graders."],
+    "demonstratedOutcomes": ["Curriculum and initial lab designs in active development (not yet publicly launched)."],
+    "lessonsLearned": ["Offline replay harnesses make rigorous AI testing accessible to students without paid GPU or API budgets."],
+    "screenshots": [],
+    "sourceUrl": "https://alhibb.devclans.org.ng/",
+    "verifiedAt": "2026-11-30",
+    "status": "in_development",
+    "lastUpdated": "2026-11-30",
+    "visibility": "public"
+  }
+]
