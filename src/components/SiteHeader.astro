@@ -14,7 +14,6 @@ const navItems = [
   { label: 'Writing', href: '/writing' },
   { label: 'About', href: '/about' },
   { label: 'Résumé', href: '/resume' },
-  { label: 'Contact', href: '/contact' },
 ];
 
 function isActive(href: string, path: string): boolean {
@@ -33,8 +32,9 @@ function isActive(href: string, path: string): boolean {
       </span>
     </a>
 
+    <!-- Docked Modern Segmented Navigation Bar -->
     <nav aria-label="Primary navigation" class="desktop-nav">
-      <ul class="nav-list">
+      <ul class="nav-pill-track">
         {navItems.map((item) => {
           const active = isActive(item.href, currentPath);
           return (
@@ -60,7 +60,7 @@ function isActive(href: string, path: string): boolean {
         title="Quick navigation (Ctrl K)"
       >
         <span class="sr-only">Quick navigation </span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
@@ -74,15 +74,21 @@ function isActive(href: string, path: string): boolean {
         aria-label="Switch color theme"
         title="Toggle light or dark mode"
       >
-        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
         </svg>
-        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
         </svg>
-        <span class="sr-only" id="theme-status-label">Toggle theme</span>
       </button>
+
+      <a
+        href="/contact"
+        class:list={['header-cta-btn', { 'is-active': isActive('/contact', currentPath) }]}
+      >
+        Collaborate
+      </a>
 
       <button
         type="button"
@@ -106,7 +112,7 @@ function isActive(href: string, path: string): boolean {
   <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
     <nav aria-label="Mobile navigation" class="container mobile-nav-inner">
       <ul class="mobile-nav-list">
-        {navItems.map((item) => {
+        {[...navItems, { label: 'Recognition', href: '/recognition' }, { label: 'Contact', href: '/contact' }].map((item) => {
           const active = isActive(item.href, currentPath);
           return (
             <li>
@@ -120,11 +126,6 @@ function isActive(href: string, path: string): boolean {
             </li>
           );
         })}
-        <li>
-          <a href="/recognition" class:list={['mobile-nav-link', { 'is-active': isActive('/recognition', currentPath) }]}>
-            Recognition
-          </a>
-        </li>
       </ul>
       <div class="mobile-drawer-footer">
         <a href="/Ibrahim_Rabiu_CV_2026.pdf" download class="btn btn-secondary" style="width: 100%;">
@@ -182,22 +183,23 @@ function isActive(href: string, path: string): boolean {
     top: 0;
     z-index: 150;
     background-color: var(--header-bg);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border-default);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
-    min-height: 64px;
+    gap: var(--space-3);
+    min-height: 62px;
   }
 
   .brand-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
     text-decoration: none;
     color: var(--text-primary);
     flex-shrink: 0;
@@ -209,11 +211,12 @@ function isActive(href: string, path: string): boolean {
     justify-content: center;
     width: 32px;
     height: 32px;
-    border-radius: var(--radius-sm);
-    background-color: var(--bg-elevated);
+    border-radius: 8px;
+    background: linear-gradient(145deg, var(--bg-panel), var(--bg-elevated));
     border: 1px solid var(--border-strong);
+    box-shadow: var(--surface-highlight);
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--accent-research);
   }
@@ -227,13 +230,14 @@ function isActive(href: string, path: string): boolean {
   .brand-name {
     font-family: var(--font-heading);
     font-weight: 650;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
+    letter-spacing: -0.015em;
     color: var(--text-primary);
   }
 
   .brand-alias {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--text-muted);
   }
 
@@ -242,20 +246,26 @@ function isActive(href: string, path: string): boolean {
     align-items: center;
   }
 
-  .nav-list {
+  .nav-pill-track {
     display: flex;
     align-items: center;
-    gap: 0.15rem;
+    gap: 2px;
     list-style: none;
+    padding: 3px;
+    border-radius: 999px;
+    background-color: var(--nav-pill-bg);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--surface-highlight);
   }
 
   .nav-item {
     display: inline-flex;
     align-items: center;
-    padding: 0.42rem 0.68rem;
-    border-radius: var(--radius-sm);
-    font-size: var(--text-sm);
-    font-weight: 500;
+    padding: 0.34rem 0.72rem;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 520;
     color: var(--text-secondary);
     text-decoration: none;
     transition: color var(--duration-micro) var(--ease-standard),
@@ -264,19 +274,19 @@ function isActive(href: string, path: string): boolean {
 
   .nav-item:hover {
     color: var(--text-primary);
-    background-color: var(--bg-subtle-hover);
   }
 
   .nav-item.is-active {
     color: var(--text-primary);
-    background-color: var(--accent-primary-tint);
+    background-color: var(--bg-elevated);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
     font-weight: 600;
   }
 
   .header-actions {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 0.45rem;
     flex-shrink: 0;
   }
 
@@ -285,12 +295,13 @@ function isActive(href: string, path: string): boolean {
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    min-height: 38px;
-    min-width: 38px;
-    padding-inline: 0.6rem;
-    border-radius: var(--radius-sm);
+    min-height: 36px;
+    min-width: 36px;
+    padding-inline: 0.55rem;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border-default);
     background-color: var(--bg-elevated);
+    box-shadow: var(--surface-highlight);
     color: var(--text-secondary);
     cursor: pointer;
     transition: color var(--duration-micro) var(--ease-standard),
@@ -306,8 +317,33 @@ function isActive(href: string, path: string): boolean {
 
   .cmd-kbd {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    padding: 0.08rem 0.32rem;
+    border-radius: 4px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
     color: var(--text-muted);
+  }
+
+  .header-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-md);
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .header-cta-btn:hover {
+    background-color: var(--accent-primary-hover);
+    color: var(--text-on-accent);
   }
 
   :global([data-theme="dark"]) .icon-moon {
@@ -345,12 +381,13 @@ function isActive(href: string, path: string): boolean {
     align-items: center;
     min-height: 44px;
     padding: 0.55rem 0.75rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
     background-color: var(--bg-elevated);
     color: var(--text-primary);
+    font-family: var(--font-heading);
     font-size: var(--text-sm);
-    font-weight: 500;
+    font-weight: 550;
     text-decoration: none;
   }
 
@@ -363,8 +400,9 @@ function isActive(href: string, path: string): boolean {
     margin-top: var(--space-4);
   }
 
-  @media (max-width: 1100px) {
-    .desktop-nav {
+  @media (max-width: 1140px) {
+    .desktop-nav,
+    .header-cta-btn {
       display: none;
     }
     .mobile-menu-toggle {

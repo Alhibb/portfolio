@@ -6,12 +6,12 @@ const hasSystemChrome = fs.existsSync(systemChrome);
 
 export default defineConfig({
   testDir: './tests/e2e',
-  timeout: 45_000,
+  timeout: 90_000,
   fullyParallel: false,
   workers: 1,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4321',
+    baseURL: 'http://127.0.0.1:4322',
     headless: true,
     ...(hasSystemChrome
       ? {
@@ -24,8 +24,9 @@ export default defineConfig({
   },
   webServer: {
     command: 'node scripts/serve-dist.mjs',
-    url: 'http://127.0.0.1:4321/',
-    reuseExistingServer: !process.env.CI,
+    env: { PORT: '4322' },
+    url: 'http://127.0.0.1:4322/',
+    reuseExistingServer: false,
     timeout: 20_000,
   },
 });

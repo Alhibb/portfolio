@@ -6,10 +6,16 @@ import { profile, githubSnapshot } from '../lib/data';
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand-col">
-        <div class="footer-title">{profile.fullName} <span class="mono footer-alias">({profile.alias})</span></div>
+        <div class="footer-brand-row">
+          <span class="footer-monogram" aria-hidden="true">IR</span>
+          <div>
+            <div class="footer-title">{profile.fullName} <span class="mono footer-alias">(@{profile.alias})</span></div>
+            <div class="footer-sub">{profile.primaryTitle}</div>
+          </div>
+        </div>
         <p class="footer-bio">
-          {profile.primaryTitle} · Founder of <a href={profile.company.url} target="_blank" rel="noopener noreferrer">{profile.company.name}</a>.
-          Focused on AI reliability, coding-agent permission safety, reproducible evaluation and open-source engineering.
+          Founder of <a href={profile.company.url} target="_blank" rel="noopener noreferrer">{profile.company.name}</a>.
+          Investigating AI agent reliability, permission safety, reproducible evaluation and developer infrastructure.
         </p>
         <p class="footer-meta mono">
           Snapshot verified {githubSnapshot.snapshotDate} · {profile.location}
@@ -17,7 +23,7 @@ import { profile, githubSnapshot } from '../lib/data';
       </div>
 
       <div class="footer-nav-col">
-        <h2 class="footer-heading mono">Navigation</h2>
+        <h2 class="footer-heading">Navigation</h2>
         <ul>
           <li><a href="/research">Research</a></li>
           <li><a href="/open-source">Open Source</a></li>
@@ -28,18 +34,18 @@ import { profile, githubSnapshot } from '../lib/data';
       </div>
 
       <div class="footer-nav-col">
-        <h2 class="footer-heading mono">Publications & Info</h2>
+        <h2 class="footer-heading">Research & Docs</h2>
         <ul>
           <li><a href="/research/agentconform">AgentConform</a></li>
           <li><a href="/research/evidenceshift">EvidenceShift</a></li>
           <li><a href="/writing">Technical Writing</a></li>
           <li><a href="/resume">Résumé & CV (PDF)</a></li>
-          <li><a href="/colophon">Colophon & Verification</a></li>
+          <li><a href="/colophon">Colophon</a></li>
         </ul>
       </div>
 
       <div class="footer-nav-col">
-        <h2 class="footer-heading mono">Connect</h2>
+        <h2 class="footer-heading">Connect</h2>
         <ul>
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           {profile.socialLinks.map((s) => (
@@ -56,7 +62,7 @@ import { profile, githubSnapshot } from '../lib/data';
 
     <div class="footer-bottom">
       <span>© {new Date().getFullYear()} {profile.fullName}. All factual records link to public evidence.</span>
-      <div class="footer-bottom-links mono">
+      <div class="footer-bottom-links">
         <a href="/about">About</a>
         <span>·</span>
         <a href="/contact">Collaborate</a>
@@ -77,24 +83,50 @@ import { profile, githubSnapshot } from '../lib/data';
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
     gap: var(--space-8);
     padding-bottom: var(--space-8);
     border-bottom: 1px solid var(--border-default);
   }
 
-  .footer-title {
-    font-family: var(--font-heading);
-    font-weight: 650;
-    font-size: var(--text-lg);
-    color: var(--text-primary);
+  .footer-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
     margin-bottom: var(--space-3);
   }
 
+  .footer-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-research);
+  }
+
+  .footer-title {
+    font-family: var(--font-heading);
+    font-weight: 650;
+    font-size: var(--text-base);
+    color: var(--text-primary);
+  }
+
   .footer-alias {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     color: var(--text-muted);
     font-weight: 400;
+  }
+
+  .footer-sub {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
   }
 
   .footer-bio {
@@ -104,15 +136,17 @@ import { profile, githubSnapshot } from '../lib/data';
   }
 
   .footer-meta {
-    font-size: var(--text-xs);
+    font-size: 0.74rem;
     color: var(--text-muted);
   }
 
   .footer-heading {
+    font-family: var(--font-heading);
     font-size: var(--text-xs);
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
     margin-bottom: var(--space-3);
   }
 
@@ -131,7 +165,6 @@ import { profile, githubSnapshot } from '../lib/data';
 
   .footer-nav-col a:hover {
     color: var(--accent-primary);
-    text-decoration: underline;
   }
 
   .footer-bottom {
@@ -148,12 +181,15 @@ import { profile, githubSnapshot } from '../lib/data';
   .footer-bottom-links {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-3);
+    font-family: var(--font-heading);
+    font-weight: 500;
   }
 
   .footer-bottom-links a {
     color: var(--text-secondary);
     text-decoration: none;
+    padding-block: 0.2rem;
   }
 
   .footer-bottom-links a:hover {

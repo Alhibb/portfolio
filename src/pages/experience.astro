@@ -10,62 +10,69 @@ import { publicExperience, profile } from '../lib/data';
   ogImage="/og/default.svg"
   breadcrumbs={[{ label: 'Experience' }]}
 >
-  <section class="section">
+  <section class="section arch-backdrop">
     <div class="container">
       <span class="eyebrow">Career & Leadership</span>
-      <h1>Professional experience</h1>
+      <h1 style="margin-top: 0.35rem;">Professional experience</h1>
       <p class="lead">
         Chronological record spanning company leadership, independent AI reliability research, upstream open-source engineering and developer education.
       </p>
 
-      <ol class="timeline-list">
+      <!-- Connected Modern Timeline Rail -->
+      <ol class="timeline-rail">
         {publicExperience.map((role) => (
-          <li class="timeline-entry card">
-            <div class="entry-top">
-              <div>
-                <div class="entry-badges">
-                  <span class:list={['badge', role.isCurrent ? 'badge-pass' : '']}>
-                    {role.isCurrent ? 'Current Role' : 'Previous Position'}
-                  </span>
-                  <span class="mono entry-period">{role.period}</span>
-                </div>
-                <h2 class="entry-role">{role.role}</h2>
-                <div class="entry-org">
-                  {role.organizationUrl ? (
-                    <a href={role.organizationUrl} target="_blank" rel="noopener noreferrer">
-                      {role.organization} ↗
-                    </a>
-                  ) : (
-                    <span>{role.organization}</span>
-                  )}
-                  <span class="mono entry-loc"> · {role.location}</span>
-                </div>
-              </div>
-              <span class="mono entry-type">{role.employmentType}</span>
+          <li class="timeline-node">
+            <div class="node-marker" aria-hidden="true">
+              <span class:list={['node-dot', { 'is-current': role.isCurrent }]}></span>
             </div>
 
-            <p class="entry-summary">{role.summary}</p>
-
-            <ul class="entry-bullets">
-              {role.responsibilities.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-
-            {role.evidenceLinks.length > 0 && (
-              <div class="entry-links mono">
-                {role.evidenceLinks.map((lnk) => (
-                  <a href={lnk.url} target="_blank" rel="noopener noreferrer">{lnk.label} ↗</a>
-                ))}
+            <div class="card timeline-card">
+              <div class="entry-top">
+                <div>
+                  <div class="entry-badges">
+                    <span class:list={['badge', role.isCurrent ? 'badge-pass' : '']}>
+                      {role.isCurrent ? 'Current Role' : 'Previous Position'}
+                    </span>
+                    <span class="mono entry-period">{role.period}</span>
+                  </div>
+                  <h2 class="entry-role">{role.role}</h2>
+                  <div class="entry-org">
+                    {role.organizationUrl ? (
+                      <a href={role.organizationUrl} target="_blank" rel="noopener noreferrer">
+                        {role.organization} ↗
+                      </a>
+                    ) : (
+                      <span>{role.organization}</span>
+                    )}
+                    <span class="entry-loc"> · {role.location}</span>
+                  </div>
+                </div>
+                <span class="badge">{role.employmentType}</span>
               </div>
-            )}
+
+              <p class="entry-summary">{role.summary}</p>
+
+              <ul class="entry-bullets">
+                {role.responsibilities.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+
+              {role.evidenceLinks.length > 0 && (
+                <div class="entry-links">
+                  {role.evidenceLinks.map((lnk) => (
+                    <a href={lnk.url} target="_blank" rel="noopener noreferrer">{lnk.label} ↗</a>
+                  ))}
+                </div>
+              )}
+            </div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- Structured Technical Capabilities (No arbitrary percentages) -->
+  <!-- Structured Technical Capabilities -->
   <section class="section section-subtle" id="capabilities" aria-labelledby="cap-heading">
     <div class="container">
       <div class="section-header">
@@ -73,13 +80,16 @@ import { publicExperience, profile } from '../lib/data';
           <span class="eyebrow">Demonstrated Stack & Practices</span>
           <h2 id="cap-heading">Technical capabilities</h2>
         </div>
-        <span class="mono cap-note">Linked directly to verified repositories & case studies</span>
+        <span class="cap-note">Connected directly to verified repositories & case studies</span>
       </div>
 
       <div class="capabilities-grid">
-        {profile.capabilityGroups.map((group) => (
+        {profile.capabilityGroups.map((group, idx) => (
           <article class="card cap-card">
-            <h3>{group.title}</h3>
+            <div class="cap-top">
+              <span class="mono cap-idx">0{idx + 1}</span>
+              <h3>{group.title}</h3>
+            </div>
             <p class="cap-summary">{group.summary}</p>
 
             <ul class="tag-list" aria-label={`${group.title} capabilities`}>
@@ -88,8 +98,8 @@ import { publicExperience, profile } from '../lib/data';
               ))}
             </ul>
 
-            <div class="cap-evidence mono">
-              <span class="cap-ev-label">Demonstrated in:</span>
+            <div class="cap-evidence">
+              <span class="cap-ev-label">Demonstrated in</span>
               <div class="cap-ev-links">
                 {group.evidenceLinks.map((ev) => (
                   <a href={ev.href}>{ev.label} →</a>
@@ -111,18 +121,59 @@ import { publicExperience, profile } from '../lib/data';
     margin-bottom: var(--space-8);
   }
 
-  .timeline-list {
+  .timeline-rail {
     list-style: none;
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
+    padding-left: var(--space-6);
   }
 
-  .timeline-entry {
+  .timeline-rail::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background-color: var(--border-strong);
+  }
+
+  .timeline-node {
+    position: relative;
+  }
+
+  .node-marker {
+    position: absolute;
+    left: calc(-1 * var(--space-6));
+    top: 1.45rem;
+    width: 15px;
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+  }
+
+  .node-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--bg-elevated);
+    border: 2px solid var(--border-strong);
+  }
+
+  .node-dot.is-current {
+    background-color: var(--accent-research);
+    border-color: var(--accent-research);
+    box-shadow: 0 0 0 3px var(--accent-research-tint);
+  }
+
+  .timeline-card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    padding: var(--space-6);
+    gap: var(--space-3);
   }
 
   .entry-top {
@@ -138,11 +189,10 @@ import { publicExperience, profile } from '../lib/data';
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
-    margin-bottom: var(--space-2);
+    margin-bottom: 0.35rem;
   }
 
   .entry-period,
-  .entry-type,
   .entry-loc,
   .cap-note {
     font-size: var(--text-xs);
@@ -155,12 +205,13 @@ import { publicExperience, profile } from '../lib/data';
 
   .entry-org {
     margin-top: 0.2rem;
-    font-weight: 500;
+    font-weight: 550;
     color: var(--text-primary);
   }
 
   .entry-summary {
     max-width: 82ch;
+    font-size: var(--text-sm);
   }
 
   .entry-bullets {
@@ -170,7 +221,7 @@ import { publicExperience, profile } from '../lib/data';
   }
 
   .entry-bullets li + li {
-    margin-top: 0.4rem;
+    margin-top: 0.35rem;
   }
 
   .entry-links {
@@ -179,19 +230,40 @@ import { publicExperience, profile } from '../lib/data';
     gap: var(--space-4);
     padding-top: var(--space-3);
     border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-heading);
     font-size: var(--text-xs);
+    font-weight: 600;
   }
 
   .capabilities-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
   }
 
   .cap-card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .cap-top {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .cap-idx {
+    font-size: 0.72rem;
+    color: var(--accent-research);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    background-color: var(--accent-research-tint);
+  }
+
+  .cap-top h3 {
+    font-size: var(--text-base);
   }
 
   .cap-summary {
@@ -207,6 +279,11 @@ import { publicExperience, profile } from '../lib/data';
 
   .cap-ev-label {
     display: block;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.68rem;
     color: var(--text-muted);
     margin-bottom: 0.35rem;
   }
@@ -215,11 +292,25 @@ import { publicExperience, profile } from '../lib/data';
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+    font-family: var(--font-heading);
+    font-weight: 600;
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 1020px) {
+    .capabilities-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
     .capabilities-grid {
       grid-template-columns: 1fr;
+    }
+    .timeline-rail {
+      padding-left: var(--space-4);
+    }
+    .node-marker {
+      left: calc(-1 * var(--space-4));
     }
   }
 </style>

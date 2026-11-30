@@ -24,20 +24,20 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
   ogImage="/og/projects.svg"
   breadcrumbs={[{ label: 'Projects' }]}
 >
-  <section class="section">
+  <section class="section arch-backdrop">
     <div class="container">
       <span class="eyebrow">Applied Engineering</span>
-      <h1>Engineering projects & case studies</h1>
+      <h1 style="margin-top: 0.35rem;">Engineering projects & case studies</h1>
       <p class="lead">
         Selected systems built with an emphasis on verifiable state transitions, clear architectural boundaries and honest documentation of current capabilities versus roadmap items.
       </p>
 
-      <!-- Category Filter Tabs -->
+      <!-- Modern Segmented Category Filter Bar -->
       <div class="category-bar" role="toolbar" aria-label="Filter projects by engineering category">
         {categories.map((cat, idx) => (
           <button
             type="button"
-            class:list={['cat-chip mono', { 'is-active': idx === 0 }]}
+            class:list={['cat-chip', { 'is-active': idx === 0 }]}
             data-cat={cat}
             aria-pressed={idx === 0 ? 'true' : 'false'}
           >
@@ -46,52 +46,78 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
         ))}
       </div>
 
-      <!-- Case Study Projects -->
+      <!-- Case Study Projects with Visual Headers -->
       <h2 class="sub-section-title">Deep-dive case studies</h2>
       <div class="projects-grid" id="case-study-grid">
-        {caseStudies.map((project) => (
-          <article class="card card-interactive proj-card" data-category={project.category}>
-            <div class="proj-meta">
-              <span class="badge">{project.category}</span>
-              {project.recognitionBadge ? (
-                <span class="badge badge-pass">{project.recognitionBadge}</span>
-              ) : (
-                <span class="mono proj-year">{project.year}</span>
-              )}
-            </div>
-
-            <h3><a href={`/projects/${project.slug}`}>{project.title}</a></h3>
-            <p class="proj-tagline">{project.tagline}</p>
-            <p class="proj-desc">{project.overview}</p>
-
-            <div class="proj-status mono">Status: {project.statusLabel}</div>
-
-            <ul class="tag-list" aria-label="Technology stack">
-              {project.techStack.map((tech) => (
-                <li class="tag">{tech}</li>
-              ))}
-            </ul>
-
-            <div class="proj-links mono">
-              <a href={`/projects/${project.slug}`} class="primary-card-link">Read full case study →</a>
-              <div class="ext-links">
-                {project.liveUrl && (
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live ↗</a>
+        {caseStudies.map((project) => {
+          const heroShot = project.screenshots[0];
+          return (
+            <article class="card card-interactive proj-card" data-category={project.category}>
+              <a href={`/projects/${project.slug}`} class="proj-visual-banner" tabindex="-1" aria-hidden="true">
+                {heroShot ? (
+                  <picture>
+                    <source srcset={heroShot.src.replace(/\.webp$/, '.avif')} type="image/avif" />
+                    <img
+                      src={heroShot.src}
+                      alt=""
+                      width={heroShot.width}
+                      height={heroShot.height}
+                      loading="lazy"
+                      decoding="async"
+                      class="proj-banner-img"
+                    />
+                  </picture>
+                ) : (
+                  <div class="proj-schematic-placeholder">
+                    <span class="mono schematic-cat">{project.category}</span>
+                    <strong class="schematic-name">{project.title}</strong>
+                    <span class="mono schematic-stack">{project.techStack.slice(0, 4).join(' · ')}</span>
+                  </div>
                 )}
-                {project.repoUrl && !project.repoNote && (
-                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Repo ↗</a>
-                )}
+              </a>
+
+              <div class="proj-card-content">
+                <div class="proj-meta">
+                  <span class="badge">{project.category}</span>
+                  {project.recognitionBadge ? (
+                    <span class="badge badge-pass">{project.recognitionBadge}</span>
+                  ) : (
+                    <span class="mono proj-year">{project.year}</span>
+                  )}
+                </div>
+
+                <h3><a href={`/projects/${project.slug}`}>{project.title}</a></h3>
+                <p class="proj-tagline">{project.tagline}</p>
+                <p class="proj-desc">{project.overview}</p>
+
+                <ul class="tag-list" aria-label="Technology stack">
+                  {project.techStack.map((tech) => (
+                    <li class="tag">{tech}</li>
+                  ))}
+                </ul>
+
+                <div class="proj-links">
+                  <a href={`/projects/${project.slug}`} class="primary-card-link">Read full case study →</a>
+                  <div class="ext-links">
+                    {project.liveUrl && (
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                    )}
+                    {project.repoUrl && !project.repoNote && (
+                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       <!-- Additional Selected Work & Initiatives -->
-      <h2 class="sub-section-title" style="margin-top: 3.5rem;">Additional selected work & initiatives</h2>
-      <div class="projects-grid secondary-grid" id="secondary-grid">
+      <h2 class="sub-section-title" style="margin-top: 3rem;">Additional selected work & initiatives</h2>
+      <div class="secondary-grid" id="secondary-grid">
         {additionalWork.map((project) => (
-          <article class="card proj-card" data-category={project.category}>
+          <article class="card proj-secondary-card proj-card" data-category={project.category}>
             <div class="proj-meta">
               <span class="badge">{project.category}</span>
               <span class:list={['badge', project.status === 'in_development' ? 'badge-warn' : 'badge-info']}>
@@ -107,7 +133,7 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
               ))}
             </ul>
             {(project.repoUrl || project.liveUrl) && (
-              <div class="proj-links mono">
+              <div class="proj-links">
                 {project.repoUrl && (
                   <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Repository ↗</a>
                 )}
@@ -163,18 +189,25 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
   .category-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: 0.4rem;
     margin-block: var(--space-6) var(--space-8);
+    padding: 0.35rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    width: fit-content;
   }
 
   .cat-chip {
-    min-height: 36px;
-    padding: 0.35rem 0.75rem;
+    min-height: 34px;
+    padding: 0.32rem 0.78rem;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--border-default);
-    background-color: var(--bg-elevated);
+    border: 1px solid transparent;
+    background-color: transparent;
     color: var(--text-secondary);
+    font-family: var(--font-heading);
     font-size: var(--text-xs);
+    font-weight: 550;
     cursor: pointer;
     transition: background-color var(--duration-micro) var(--ease-standard),
                 color var(--duration-micro) var(--ease-standard),
@@ -183,14 +216,14 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
 
   .cat-chip:hover {
     color: var(--text-primary);
-    border-color: var(--border-strong);
   }
 
   .cat-chip.is-active {
-    background-color: var(--accent-primary-tint);
-    border-color: var(--accent-primary);
+    background-color: var(--bg-elevated);
+    border-color: var(--border-default);
+    box-shadow: var(--shadow-sm);
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: 650;
   }
 
   .sub-section-title {
@@ -204,7 +237,77 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
     gap: var(--space-5);
   }
 
-  .proj-card {
+  .proj-card:not(.proj-secondary-card) {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .proj-visual-banner {
+    display: block;
+    aspect-ratio: 16 / 7;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-default);
+    overflow: hidden;
+  }
+
+  .proj-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .proj-schematic-placeholder {
+    width: 100%;
+    height: 100%;
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-image:
+      radial-gradient(circle at 85% 20%, var(--accent-primary-tint), transparent 55%),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+  }
+
+  .schematic-cat {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-research);
+  }
+
+  .schematic-name {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .schematic-stack {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .proj-card-content {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
+  }
+
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .proj-secondary-card {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
@@ -230,7 +333,6 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
 
   .proj-card h3 a:hover {
     color: var(--accent-primary);
-    text-decoration: underline;
   }
 
   .proj-tagline {
@@ -244,11 +346,6 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
     flex: 1;
   }
 
-  .proj-status {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-
   .proj-links {
     display: flex;
     flex-wrap: wrap;
@@ -257,7 +354,9 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
     gap: var(--space-3);
     padding-top: var(--space-3);
     border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-heading);
     font-size: var(--text-xs);
+    font-weight: 600;
   }
 
   .ext-links {
@@ -271,8 +370,15 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
     font-size: var(--text-sm);
   }
 
+  @media (max-width: 960px) {
+    .secondary-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
   @media (max-width: 820px) {
-    .projects-grid {
+    .projects-grid,
+    .secondary-grid {
       grid-template-columns: 1fr;
     }
   }

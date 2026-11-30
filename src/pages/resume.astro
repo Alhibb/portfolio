@@ -17,153 +17,170 @@ import {
   ogImage="/og/default.svg"
   breadcrumbs={[{ label: 'Résumé' }]}
 >
-  <section class="section">
-    <div class="container">
+  <section class="section arch-backdrop">
+    <div class="container resume-container">
       <div class="resume-toolbar no-print">
         <div>
           <span class="eyebrow">Curriculum Vitae</span>
           <h1>Résumé</h1>
-          <p class="mono updated-note">Last updated: November 30, 2026 · Verified against public repositories</p>
+          <p class="updated-note">Last updated: November 30, 2026 · Verified against public repositories & artifacts</p>
         </div>
         <div class="toolbar-actions">
           <a href="/Ibrahim_Rabiu_CV_2026.pdf" download="Ibrahim_Rabiu_CV_2026.pdf" class="btn btn-primary">
-            Download PDF CV (2026)
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+            </svg>
+            <span>Download PDF CV (2026)</span>
           </a>
           <button type="button" id="print-resume-btn" class="btn btn-secondary">
-            Print / Save A4 PDF
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Print / Save A4 PDF</span>
           </button>
         </div>
       </div>
 
-      <!-- ATS-Friendly Selectable Semantic Résumé Document -->
-      <article class="card resume-sheet" aria-label="Ibrahim Rabiu Résumé">
+      <!-- Executive Selectable ATS-Friendly Résumé Sheet -->
+      <article class="ledger-panel resume-sheet" aria-label="Ibrahim Rabiu Résumé">
         <header class="cv-header">
-          <div>
+          <div class="cv-identity">
             <h2 class="cv-name">{profile.fullName}</h2>
             <p class="cv-role">{profile.primaryTitle}</p>
+            <p class="cv-location">Zaria & Abuja, Nigeria · Founder, {profile.company.name}</p>
           </div>
           <div class="cv-contact mono">
-            <div>Nigeria (Zaria & Abuja)</div>
             <div><a href={`mailto:${profile.email}`}>{profile.email}</a></div>
             <div><a href="https://alhibb.devclans.org.ng/">alhibb.devclans.org.ng</a> · <a href="https://github.com/Alhibb">github.com/Alhibb</a></div>
             <div><a href="https://www.linkedin.com/in/alhibb/">linkedin.com/in/alhibb</a> · <a href="https://devclans.org.ng/">devclans.org.ng</a></div>
           </div>
         </header>
 
-        <!-- 1. Professional Summary -->
-        <section class="cv-section" aria-labelledby="cv-summary-h">
-          <h3 id="cv-summary-h" class="cv-section-title mono">Professional Summary</h3>
-          <p>
-            Computer Engineering graduate (B.Eng., Ahmadu Bello University, Zaria), independent AI reliability researcher, open-source contributor and technical founder with software engineering experience since 2021. Focuses on coding-agent permission safety, behavioral regression testing, evidence-grounded language model evaluation, applied AI products and developer infrastructure. Author of 48 merged upstream pull requests across Exmergo Dex, AgentiPY, PyHealth, Goose and RAEN.
-          </p>
-        </section>
+        <div class="cv-body">
+          <!-- 1. Professional Summary -->
+          <section class="cv-section" aria-labelledby="cv-summary-h">
+            <h3 id="cv-summary-h" class="cv-section-title">Professional Summary</h3>
+            <p class="cv-summary-text">
+              Computer Engineering graduate (B.Eng., Ahmadu Bello University, Zaria), independent AI reliability researcher, open-source contributor and technical founder with software engineering experience since 2021. Focuses on coding-agent permission safety, behavioral regression testing, evidence-grounded language model evaluation, applied AI products and developer infrastructure. Author of 48 merged upstream pull requests across Exmergo Dex, AgentiPY, PyHealth, Goose and RAEN.
+            </p>
+          </section>
 
-        <!-- 2. Research Experience -->
-        <section class="cv-section" aria-labelledby="cv-research-h">
-          <h3 id="cv-research-h" class="cv-section-title mono">Independent Research Experience</h3>
-          {researchData.projects.map((study) => (
-            <div class="cv-entry">
-              <div class="cv-entry-head">
-                <strong>{study.title}</strong>
-                <span class="mono">2026 – Present</span>
-              </div>
-              <p class="cv-sub">{study.researchStatusLabel}</p>
-              <ul>
-                {study.keyFindingsSummary.slice(0, 3).map((pt) => (
-                  <li>{pt}</li>
+          <!-- 2. Research Experience -->
+          <section class="cv-section" aria-labelledby="cv-research-h">
+            <h3 id="cv-research-h" class="cv-section-title">Independent Research Experience</h3>
+            <div class="cv-entries">
+              {researchData.projects.map((study) => (
+                <div class="cv-entry">
+                  <div class="cv-entry-head">
+                    <strong>{study.title}</strong>
+                    <span class="mono cv-period">2026 – Present</span>
+                  </div>
+                  <p class="cv-sub">{study.researchStatusLabel}</p>
+                  <ul>
+                    {study.keyFindingsSummary.slice(0, 3).map((pt) => (
+                      <li>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <!-- 3. Open-Source Contributions -->
+          <section class="cv-section" aria-labelledby="cv-oss-h">
+            <h3 id="cv-oss-h" class="cv-section-title">
+              Selected Open-Source Contributions (Snapshot: {githubSnapshot.snapshotDate})
+            </h3>
+            <ul class="cv-compact-list">
+              {githubSnapshot.upstreamRepositories.map((repo) => (
+                <li>
+                  <strong>{repo.project} ({repo.repo}) — {repo.mergedPrs} merged PR{repo.mergedPrs === 1 ? '' : 's'}</strong>
+                  {repo.reportedIssues > 0 ? `, ${repo.reportedIssues} bug reports` : ''}: {repo.summary}
+                </li>
+              ))}
+              <li>
+                <strong>Stay-Safe (chalkbadger/stay-safe#109) — 3 accepted Codex configuration challenges:</strong> Demonstrated cross-layer permission profile replacement under proposed sandbox advice, dormant app false positives and empty saved-rules misreporting; all 3 accepted and fixed on main with regression tests.
+              </li>
+            </ul>
+          </section>
+
+          <!-- 4. Technical & Leadership Experience -->
+          <section class="cv-section" aria-labelledby="cv-exp-h">
+            <h3 id="cv-exp-h" class="cv-section-title">Professional Experience</h3>
+            <div class="cv-entries">
+              {publicExperience.filter((e) => e.id !== 'exp-research').map((role) => (
+                <div class="cv-entry">
+                  <div class="cv-entry-head">
+                    <strong>{role.role} — {role.organization}</strong>
+                    <span class="mono cv-period">{role.period}</span>
+                  </div>
+                  <p class="cv-sub">{role.location} · {role.isCurrent ? 'Current Position' : 'Previous Position'}</p>
+                  <ul>
+                    {role.responsibilities.slice(0, 3).map((r) => (
+                      <li>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <!-- 5. Selected Engineering Projects -->
+          <section class="cv-section" aria-labelledby="cv-proj-h">
+            <h3 id="cv-proj-h" class="cv-section-title">Selected Engineering Projects</h3>
+            <ul class="cv-compact-list">
+              {featuredProjects.map((p) => (
+                <li>
+                  <strong>{p.title} ({p.year}):</strong> {p.tagline} Stack: {p.techStack.slice(0, 6).join(', ')}.
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <!-- 6. Technical Capabilities -->
+          <section class="cv-section" aria-labelledby="cv-skills-h">
+            <h3 id="cv-skills-h" class="cv-section-title">Technical Capabilities</h3>
+            <div class="cv-caps-grid">
+              {profile.capabilityGroups.map((g) => (
+                <div class="cv-cap-block">
+                  <strong>{g.title}</strong>
+                  <p>{g.skills.join(' · ')}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <!-- 7. Recognition & Education Two-Column Footer -->
+          <div class="cv-dual-footer">
+            <section class="cv-section" aria-labelledby="cv-rec-h">
+              <h3 id="cv-rec-h" class="cv-section-title">Recognition & Security Research</h3>
+              <ul class="cv-compact-list">
+                {publicRecognition.map((rec) => (
+                  <li>
+                    <strong>{rec.name}</strong> ({rec.organization}, {rec.date}).
+                  </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </section>
+            </section>
 
-        <!-- 3. Open-Source Contributions -->
-        <section class="cv-section" aria-labelledby="cv-oss-h">
-          <h3 id="cv-oss-h" class="cv-section-title mono">
-            Selected Open-Source Contributions (Snapshot: {githubSnapshot.snapshotDate})
-          </h3>
-          <ul class="cv-compact-list">
-            {githubSnapshot.upstreamRepositories.map((repo) => (
-              <li>
-                <strong>{repo.project} ({repo.repo}) — {repo.mergedPrs} merged PR{repo.mergedPrs === 1 ? '' : 's'}</strong>
-                {repo.reportedIssues > 0 ? `, ${repo.reportedIssues} bug reports` : ''}: {repo.summary}
-              </li>
-            ))}
-            <li>
-              <strong>Stay-Safe (chalkbadger/stay-safe#109) — 3 accepted Codex configuration challenges:</strong> Demonstrated cross-layer permission profile replacement under proposed sandbox advice, dormant app false positives and empty saved-rules misreporting; all 3 accepted and fixed on main with regression tests.
-            </li>
-          </ul>
-        </section>
-
-        <!-- 4. Technical & Leadership Experience -->
-        <section class="cv-section" aria-labelledby="cv-exp-h">
-          <h3 id="cv-exp-h" class="cv-section-title mono">Professional Experience</h3>
-          {publicExperience.filter((e) => e.id !== 'exp-research').map((role) => (
-            <div class="cv-entry">
-              <div class="cv-entry-head">
-                <strong>{role.role} — {role.organization}</strong>
-                <span class="mono">{role.period}</span>
-              </div>
-              <p class="cv-sub">{role.location} · {role.isCurrent ? 'Current' : 'Previous'}</p>
-              <ul>
-                {role.responsibilities.slice(0, 3).map((r) => (
-                  <li>{r}</li>
+            <section class="cv-section" aria-labelledby="cv-edu-h">
+              <h3 id="cv-edu-h" class="cv-section-title">Education & Credentials</h3>
+              <ul class="cv-compact-list">
+                {profile.education.map((edu) => (
+                  <li>
+                    <strong>{edu.qualification}</strong> — {edu.institution}, {edu.location} ({edu.period}).
+                  </li>
+                ))}
+                {profile.certifications.map((c) => (
+                  <li>
+                    <strong>{c.title}</strong> — {c.issuer} ({c.period}).
+                  </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </section>
-
-        <!-- 5. Selected Engineering Projects -->
-        <section class="cv-section" aria-labelledby="cv-proj-h">
-          <h3 id="cv-proj-h" class="cv-section-title mono">Selected Engineering Projects</h3>
-          <ul class="cv-compact-list">
-            {featuredProjects.map((p) => (
-              <li>
-                <strong>{p.title} ({p.year}):</strong> {p.tagline} Stack: {p.techStack.slice(0, 6).join(', ')}.
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <!-- 6. Technical Capabilities -->
-        <section class="cv-section" aria-labelledby="cv-skills-h">
-          <h3 id="cv-skills-h" class="cv-section-title mono">Technical Capabilities</h3>
-          <ul class="cv-compact-list">
-            {profile.capabilityGroups.map((g) => (
-              <li>
-                <strong>{g.title}:</strong> {g.skills.join(', ')}.
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <!-- 7. Recognition -->
-        <section class="cv-section" aria-labelledby="cv-rec-h">
-          <h3 id="cv-rec-h" class="cv-section-title mono">Recognition & Security Research</h3>
-          <ul class="cv-compact-list">
-            {publicRecognition.map((rec) => (
-              <li>
-                <strong>{rec.name}</strong> ({rec.organization}, {rec.date}).
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <!-- 8. Education & Certifications -->
-        <section class="cv-section" aria-labelledby="cv-edu-h">
-          <h3 id="cv-edu-h" class="cv-section-title mono">Education & Professional Development</h3>
-          <ul class="cv-compact-list">
-            {profile.education.map((edu) => (
-              <li>
-                <strong>{edu.qualification}</strong> — {edu.institution}, {edu.location} ({edu.period}).
-              </li>
-            ))}
-            <li>
-              <strong>Certifications & Coursework:</strong> {profile.certifications.map((c) => `${c.title} (${c.issuer}, ${c.period})`).join('; ')}.
-            </li>
-          </ul>
-        </section>
+            </section>
+          </div>
+        </div>
       </article>
     </div>
   </section>
@@ -181,6 +198,10 @@ import {
 </BaseLayout>
 
 <style>
+  .resume-container {
+    max-width: 1020px;
+  }
+
   .resume-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -191,7 +212,7 @@ import {
   }
 
   .updated-note {
-    margin-top: var(--space-2);
+    margin-top: 0.35rem;
     font-size: var(--text-xs);
     color: var(--text-muted);
   }
@@ -203,8 +224,7 @@ import {
   }
 
   .resume-sheet {
-    padding: var(--space-8);
-    max-width: 960px;
+    background-color: var(--bg-elevated);
   }
 
   .cv-header {
@@ -213,26 +233,35 @@ import {
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-4);
-    padding-bottom: var(--space-5);
-    border-bottom: 1px solid var(--border-strong);
+    padding: var(--space-6) var(--space-8);
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-default);
   }
 
   .cv-name {
     font-size: var(--text-3xl);
+    letter-spacing: -0.03em;
   }
 
   .cv-role {
+    font-family: var(--font-heading);
     font-size: var(--text-base);
     color: var(--accent-research);
-    font-weight: 500;
-    margin-top: 0.25rem;
+    font-weight: 600;
+    margin-top: 0.2rem;
+  }
+
+  .cv-location {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
   }
 
   .cv-contact {
     font-size: var(--text-xs);
     color: var(--text-secondary);
     text-align: right;
-    line-height: 1.65;
+    line-height: 1.6;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -242,12 +271,17 @@ import {
     display: inline-block;
     padding-block: 0.22rem;
     padding-inline: 0.15rem;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-primary-border);
+    text-underline-offset: 3px;
   }
 
-  @media print {
-    .cv-contact a {
-      padding: 0;
-    }
+  .cv-contact a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .cv-body {
+    padding: var(--space-6) var(--space-8) var(--space-8);
   }
 
   .cv-section {
@@ -256,16 +290,31 @@ import {
     border-top: 1px solid var(--border-subtle);
   }
 
+  .cv-body > .cv-section:first-child {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+  }
+
   .cv-section-title {
-    font-size: var(--text-xs);
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 650;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--accent-primary);
     margin-bottom: var(--space-3);
   }
 
-  .cv-entry + .cv-entry {
-    margin-top: var(--space-4);
+  .cv-summary-text {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+  }
+
+  .cv-entries {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   .cv-entry-head {
@@ -275,6 +324,11 @@ import {
     gap: var(--space-2);
     font-size: var(--text-sm);
     color: var(--text-primary);
+  }
+
+  .cv-period {
+    font-size: 0.75rem;
+    color: var(--text-muted);
   }
 
   .cv-sub {
@@ -294,12 +348,53 @@ import {
     margin-top: 0.35rem;
   }
 
-  @media (max-width: 720px) {
-    .resume-sheet {
+  .cv-caps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .cv-cap-block strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-xs);
+    color: var(--text-primary);
+    margin-bottom: 0.15rem;
+  }
+
+  .cv-cap-block p {
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+
+  .cv-dual-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  @media print {
+    .cv-contact a {
+      padding: 0;
+    }
+    .cv-header,
+    .cv-body {
+      padding: 0.5rem 0 !important;
+      background: transparent !important;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .cv-header,
+    .cv-body {
       padding: var(--space-5);
     }
     .cv-contact {
       text-align: left;
+    }
+    .cv-caps-grid,
+    .cv-dual-footer {
+      grid-template-columns: 1fr;
     }
   }
 </style>

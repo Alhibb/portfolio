@@ -202,6 +202,7 @@ test.describe('Alhibb Portfolio V2.0 — Functional, Responsive, SEO & Accessibi
     });
     await page.waitForTimeout(220);
     await page.screenshot({ path: path.join(ARTIFACT_SHOTS_DIR, 'after-v2-home-dark-1440.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_SHOTS_DIR, 'after-v2-home-full-dark.png'), fullPage: true });
 
     await page.evaluate(() => {
       document.documentElement.setAttribute('data-theme', 'light');

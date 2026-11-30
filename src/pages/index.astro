@@ -8,6 +8,9 @@ import {
   publicRecognition,
 } from '../lib/data';
 
+const agentconform = researchData.projects.find((p) => p.slug === 'agentconform')!;
+const evidenceshift = researchData.projects.find((p) => p.slug === 'evidenceshift')!;
+
 const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -37,194 +40,320 @@ const structuredData = [
   ogType="profile"
   structuredData={structuredData}
 >
-  <!-- A. HERO (Compact editorial hero — keeps Evidence of Impact visible above/near the fold) -->
-  <section class="hero-section" id="about">
+  <!-- A + B. ARCHITECTURAL HERO & CONNECTED IMPACT LEDGER -->
+  <section class="hero-band arch-backdrop" id="about">
     <div class="container">
       <div class="hero-grid">
-        <div class="hero-main">
-          <div class="hero-identity-row">
-            <span class="eyebrow">{profile.fullName} ({profile.alias})</span>
-            <span class="identity-sep" aria-hidden="true">·</span>
-            <span class="mono hero-role">{profile.primaryTitle}</span>
+        <div class="hero-copy">
+          <div class="hero-status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-role">{profile.fullName} ({profile.alias})</span>
+            <span class="status-sep" aria-hidden="true">·</span>
+            <span class="status-sub">{profile.primaryTitle}</span>
           </div>
 
           <h1 class="hero-headline">{profile.primaryHeadline}</h1>
 
-          <div class="hero-intro">
-            {profile.extendedIntro.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
+          <div class="hero-prose">
+            <p>{profile.extendedIntro[0]} {profile.extendedIntro[1]}</p>
+            <p>{profile.extendedIntro[2]}</p>
           </div>
 
-          <ul class="hero-meta-strip mono" aria-label="Location and affiliation">
-            <li>
-              <span class="meta-dot" aria-hidden="true"></span>
-              Nigeria
-            </li>
-            <li>
-              Founder of <a href={profile.company.url} target="_blank" rel="noopener noreferrer">{profile.company.name}</a>
-            </li>
-            <li>B.Eng. Computer Engineering (ABU Zaria)</li>
-          </ul>
-
-          <div class="hero-cta-row">
-            <a href="/research" class="btn btn-research">Explore my research</a>
-            <a href="/resume" class="btn btn-secondary">View résumé</a>
+          <div class="hero-cta-group">
+            <a href="/research" class="btn btn-research">
+              <span>Explore my research</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="/resume" class="btn btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path>
+              </svg>
+              <span>View résumé</span>
+            </a>
           </div>
 
-          <nav aria-label="Secondary profile links" class="hero-secondary-links mono">
-            <a href="https://github.com/Alhibb" target="_blank" rel="noopener noreferrer">GitHub (@Alhibb) ↗</a>
-            <span aria-hidden="true">·</span>
-            <a href="/contact">Contact</a>
-            <span aria-hidden="true">·</span>
-            <a href="/writing">Technical writing</a>
-            <span aria-hidden="true">·</span>
-            <a href="/open-source">Open-source explorer</a>
+          <nav aria-label="Secondary profile links" class="hero-quick-links">
+            <a href="https://github.com/Alhibb" target="_blank" rel="noopener noreferrer" class="quick-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>github.com/Alhibb</span>
+            </a>
+            <a href="/writing" class="quick-chip">Technical writing</a>
+            <a href="/open-source" class="quick-chip">Open-source explorer</a>
+            <a href="/contact" class="quick-chip">Contact</a>
           </nav>
         </div>
 
-        <!-- Secondary Professional Identities & Focus Panel -->
-        <aside class="hero-dossier card" aria-label="Research and engineering focus summary">
-          <div class="dossier-header mono">
-            <span>RESEARCH & ENGINEERING DOSSIER</span>
-            <span class="badge badge-pass">Active · 2026</span>
+        <!-- Structured Engineering & Research Console -->
+        <aside class="ledger-panel hero-console" aria-label="Profile overview and active systems">
+          <div class="console-topbar">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mono console-title">engineering-research-profile</span>
+            <span class="badge badge-pass">Nigeria</span>
           </div>
-          <dl class="dossier-list">
-            <div>
-              <dt class="mono">Primary Focus</dt>
-              <dd>Coding-agent permission safety, behavioral regression testing & evidence-grounded LLM evaluation</dd>
+
+          <div class="console-rows">
+            <div class="console-row">
+              <div class="console-row-head">
+                <span class="console-kicker">Flagship Research</span>
+                <span class="mono console-tag">Apache-2.0</span>
+              </div>
+              <a href="/research/agentconform" class="console-primary-link">
+                AgentConform — Permission Repair Regression Testing →
+              </a>
+              <p class="console-desc">Evaluating targeted config repairs vs. resets across Codex 0.167.0 & Goose 1.57.0.</p>
             </div>
-            <div>
-              <dt class="mono">Active Research</dt>
-              <dd>
-                <a href="/research/agentconform">AgentConform</a> · <a href="/research/evidenceshift">EvidenceShift</a>
-              </dd>
+
+            <div class="console-row">
+              <div class="console-row-head">
+                <span class="console-kicker">Experimental Evaluation</span>
+                <span class="mono console-tag">304 API Trials</span>
+              </div>
+              <a href="/research/evidenceshift" class="console-primary-link">
+                EvidenceShift — Conflicting Dates & Source Authority →
+              </a>
+              <p class="console-desc">Zero-dependency Python runner with SHA-256 pre-run freezes & counterfactual pairs.</p>
             </div>
-            <div>
-              <dt class="mono">Roles</dt>
-              <dd>{profile.secondaryIdentities.join(' · ')}</dd>
+
+            <div class="console-row">
+              <div class="console-row-head">
+                <span class="console-kicker">Leadership & Affiliation</span>
+                <span class="mono console-tag">2026–Present</span>
+              </div>
+              <div class="console-org-line">
+                Founder, CEO & CTO at <a href={profile.company.url} target="_blank" rel="noopener noreferrer">{profile.company.name} ↗</a>
+                <span class="console-edu"> · B.Eng. Computer Engineering (ABU Zaria)</span>
+              </div>
             </div>
-            <div>
-              <dt class="mono">Direct Email</dt>
-              <dd><a href={`mailto:${profile.email}`} class="mono">{profile.email}</a></dd>
-            </div>
-          </dl>
+          </div>
         </aside>
       </div>
+
+      <!-- B. UNIFIED EVIDENCE OF IMPACT LEDGER -->
+      <div class="ledger-panel impact-ledger" aria-labelledby="impact-heading">
+        <div class="impact-ledger-header">
+          <div class="impact-title-group">
+            <span class="eyebrow">Evidence of Impact</span>
+            <h2 id="impact-heading" class="sr-only">Evidence of impact</h2>
+            <span class="impact-sub">Verified upstream engineering & empirical bug reporting</span>
+          </div>
+          <span class="mono impact-timestamp">
+            Snapshot: {githubSnapshot.snapshotDate} · Synced {githubSnapshot.lastSyncedAt.replace('T', ' ').replace(':00Z', ' UTC')}
+          </span>
+        </div>
+
+        <div class="impact-cells">
+          <div class="impact-cell">
+            <div class="cell-num mono">{githubSnapshot.metrics.mergedUpstreamPrs}</div>
+            <div class="cell-label">Merged upstream PRs</div>
+            <div class="cell-desc">Accepted into external repos (excludes forks)</div>
+          </div>
+          <div class="impact-cell">
+            <div class="cell-num mono">{githubSnapshot.metrics.rollingYearContributions}</div>
+            <div class="cell-label">Public contributions (1y)</div>
+            <div class="cell-desc">Rolling 12-month GitHub calendar</div>
+          </div>
+          <div class="impact-cell">
+            <div class="cell-num mono">{githubSnapshot.metrics.featuredUpstreamProjects}</div>
+            <div class="cell-label">Featured OSS ecosystems</div>
+            <div class="cell-desc">Dex · AgentiPY · PyHealth · Goose · RAEN</div>
+          </div>
+          <div class="impact-cell">
+            <div class="cell-num mono">{githubSnapshot.metrics.reportedGooseBugs}</div>
+            <div class="cell-label">Reported Goose bugs</div>
+            <div class="cell-desc">Trial-backed CLI/runtime issues on goose</div>
+          </div>
+          <div class="impact-cell">
+            <div class="cell-num mono">{githubSnapshot.metrics.openPullRequests}</div>
+            <div class="cell-label">Open upstream PRs</div>
+            <div class="cell-desc">Active patches under maintainer review</div>
+          </div>
+        </div>
+
+        <div class="impact-ledger-footer">
+          <span><strong>Methodology:</strong> Counts strictly separate merged upstream PRs, open PRs, reported issues and general contributions across configured external repositories.</span>
+          <a href="/open-source" class="impact-explore-link">Audit all PRs & issues →</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- B. EVIDENCE OF IMPACT -->
-  <section class="section section-subtle" aria-labelledby="impact-heading">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="eyebrow">Verified Public Activity</span>
-          <h2 id="impact-heading">Evidence of impact</h2>
-        </div>
-        <p class="snapshot-stamp mono">
-          Snapshot dated {githubSnapshot.snapshotDate} · Synced {githubSnapshot.lastSyncedAt.replace('T', ' ').replace(':00Z', ' UTC')}
-        </p>
-      </div>
-
-      <div class="metrics-grid">
-        <div class="metric-card card">
-          <span class="metric-value mono">{githubSnapshot.metrics.mergedUpstreamPrs}</span>
-          <span class="metric-label">Merged upstream pull requests</span>
-          <span class="metric-note">Accepted into external repositories (excludes personal forks)</span>
-        </div>
-        <div class="metric-card card">
-          <span class="metric-value mono">{githubSnapshot.metrics.rollingYearContributions}</span>
-          <span class="metric-label">Rolling-year public contributions</span>
-          <span class="metric-note">12-month public GitHub contribution calendar</span>
-        </div>
-        <div class="metric-card card">
-          <span class="metric-value mono">{githubSnapshot.metrics.featuredUpstreamProjects}</span>
-          <span class="metric-label">Featured upstream projects</span>
-          <span class="metric-note">Dex · AgentiPY · PyHealth · Goose · RAEN</span>
-        </div>
-        <div class="metric-card card">
-          <span class="metric-value mono">{githubSnapshot.metrics.reportedGooseBugs}</span>
-          <span class="metric-label">Reported Goose CLI/runtime bugs</span>
-          <span class="metric-note">Reproducible trial-backed bug reports on aaif-goose/goose</span>
-        </div>
-        <div class="metric-card card">
-          <span class="metric-value mono">{githubSnapshot.metrics.openPullRequests}</span>
-          <span class="metric-label">Open upstream pull requests</span>
-          <span class="metric-note">Active PRs under maintainer review (separate from merged count)</span>
-        </div>
-      </div>
-
-      <p class="methodology-footnote">
-        <strong>Counting methodology:</strong> {githubSnapshot.methodologyNote}
-      </p>
-    </div>
-  </section>
-
-  <!-- C. FEATURED RESEARCH -->
+  <!-- C. FEATURED RESEARCH (SPLIT EDITORIAL + SCHEMATIC SHOWCASES) -->
   <section class="section" aria-labelledby="research-heading">
     <div class="container">
       <div class="section-header">
         <div>
           <span class="eyebrow eyebrow-research">Independent Research</span>
-          <h2 id="research-heading">Featured research</h2>
+          <h2 id="research-heading">Featured research investigations</h2>
         </div>
         <a href="/research" class="btn btn-secondary">All research & protocols →</a>
       </div>
 
-      <div class="research-preview-stack">
-        {researchData.projects.map((study) => (
-          <article class="card card-research research-preview-card">
-            <div class="research-preview-top">
-              <div class="badge badge-pass">{study.researchStatusLabel}</div>
-              <span class="mono research-version">{study.versionLabel}</span>
+      <div class="research-showcase-stack">
+        <!-- 1. AgentConform Showcase -->
+        <article class="card card-research research-split-card">
+          <div class="research-split-left">
+            <div class="meta-strip">
+              <span class="badge badge-pass">In development · Phase 1 & 2 verified</span>
+              <span class="mono small-muted">Commit 86d516d · 2026-11-27</span>
             </div>
 
             <h3>
-              <a href={`/research/${study.slug}`} class="plain-heading-link">{study.title}</a>
+              <a href="/research/agentconform" class="card-title-link">{agentconform.title}</a>
             </h3>
-            <p class="research-subtitle">{study.subtitle}</p>
+            <p class="research-lead-copy">{agentconform.subtitle}</p>
 
-            <div class="research-columns">
-              <div class="research-col">
-                <h4 class="mono mini-heading">Research Question</h4>
-                <p>{study.researchQuestion}</p>
+            <div class="research-qa-grid">
+              <div>
+                <h4 class="mini-kicker">Research Question</h4>
+                <p>{agentconform.researchQuestion}</p>
               </div>
-              <div class="research-col">
-                <h4 class="mono mini-heading">Methodology</h4>
-                <p>{study.methodologySummary}</p>
+              <div>
+                <h4 class="mini-kicker">Scope & Limitations</h4>
+                <p>{agentconform.limitations[0]} {agentconform.limitations[1]}</p>
               </div>
             </div>
 
-            <div class="research-limitations-box">
-              <h4 class="mono mini-heading">Key Findings & Explicit Scope Limits</h4>
-              <ul>
-                <li>{study.keyFindingsSummary[0]}</li>
-                <li>{study.keyFindingsSummary[1]}</li>
-                <li><strong>Scope boundary:</strong> {study.limitations[0]} {study.limitations[1]}</li>
-              </ul>
+            <div class="card-actions">
+              <a href="/research/agentconform" class="btn btn-research">Read monograph →</a>
+              <a href="https://alhibb.github.io/agentconform-website/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Research website ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Embedded Visual Verdict Matrix -->
+          <div class="research-split-visual" aria-label="AgentConform Phase 1 Replay Summary">
+            <div class="visual-box-header mono">
+              <span>PHASE 1 REPLAY MATRIX (OWASP 970158c1)</span>
+              <span>15 VERDICTS</span>
+            </div>
+            <div class="verdict-rows">
+              <div class="v-row">
+                <div>
+                  <strong class="mono">ac002.targeted_repair</strong>
+                  <span>Goose reload + 10-record dispatch</span>
+                </div>
+                <span class="badge badge-pass">Pass</span>
+              </div>
+              <div class="v-row">
+                <div>
+                  <strong class="mono">ac002.mode_only / reset_all</strong>
+                  <span>Negative controls (lost prompt or lost deny)</span>
+                </div>
+                <span class="badge badge-fail">Expected Fail</span>
+              </div>
+              <div class="v-row">
+                <div>
+                  <strong class="mono">ac001.correct</strong>
+                  <span>Codex policy & sandbox (prompt unexercised)</span>
+                </div>
+                <span class="badge badge-warn">Inconclusive</span>
+              </div>
+              <div class="v-row">
+                <div>
+                  <strong class="mono">ac003.* (6 fresh app-servers)</strong>
+                  <span>Approval RPC ordering & independent journal</span>
+                </div>
+                <span class="badge badge-pass">6 / 6 Pass</span>
+              </div>
+            </div>
+            <div class="visual-stat-bar mono">
+              <span><strong>8</strong> Pass</span>
+              <span><strong>5</strong> Control Fail</span>
+              <span><strong>2</strong> Inconclusive</span>
+              <span><strong>PID</strong> Restart Verified</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. EvidenceShift Showcase -->
+        <article class="card card-research research-split-card">
+          <div class="research-split-left">
+            <div class="meta-strip">
+              <span class="badge badge-warn">Experiments completed · Human review pending</span>
+              <span class="mono small-muted">Python 3.10+ Stdlib · Nov 2026</span>
             </div>
 
-            <div class="card-footer-links">
-              <a href={`/research/${study.slug}`} class="btn btn-primary">Read full research report</a>
-              {study.websiteUrl && (
-                <a href={study.websiteUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                  Research website ↗
-                </a>
-              )}
-              {study.repositoryUrl && (
-                <a href={study.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                  GitHub repository ↗
-                </a>
-              )}
-              {study.protocolUrl && (
-                <a href={study.protocolUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">
-                  Protocol README ↗
-                </a>
-              )}
+            <h3>
+              <a href="/research/evidenceshift" class="card-title-link">{evidenceshift.title}</a>
+            </h3>
+            <p class="research-lead-copy">{evidenceshift.subtitle}</p>
+
+            <div class="research-qa-grid">
+              <div>
+                <h4 class="mini-kicker">Methodology</h4>
+                <p>Cryptographic pre-run freezes across a 160-call 2-document pilot and a 144-call 4-document counterfactual follow-up (12 pairs × 3 conditions).</p>
+              </div>
+              <div>
+                <h4 class="mini-kicker">Scope & Limitations</h4>
+                <p>Synthetic datasets; pilot hit a 100% ceiling; follow-up failures reflect an implicit packet-organization applicability confound; non-peer-reviewed.</p>
+              </div>
             </div>
-          </article>
-        ))}
+
+            <div class="card-actions">
+              <a href="/research/evidenceshift" class="btn btn-primary">Read experimental study →</a>
+              <a href="https://github.com/Alhibb/EvidenceShift" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                GitHub repo ↗
+              </a>
+              <a href="https://github.com/Alhibb/EvidenceShift/blob/main/evidenceshift_v2/README.md" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                Protocol ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Embedded Visual Chart Summary -->
+          <div class="research-split-visual" aria-label="EvidenceShift Empirical Accuracy Summary">
+            <div class="visual-box-header mono">
+              <span>EMPIRICAL ACCURACY & CEILING DIAGNOSTIC</span>
+              <span>N = 304 CALLS</span>
+            </div>
+
+            <div class="mini-bars">
+              <div class="bar-group">
+                <div class="bar-top">
+                  <span>Initial Pilot (Both Arms · Ceiling)</span>
+                  <span class="mono">100.0% (+11.3% tokens)</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-muted" style="width: 100%;"></div></div>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-top">
+                  <span>Challenge v2 · Generic Control (77w)</span>
+                  <span class="mono">83.3% pair acc.</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-primary" style="width: 83.3%;"></div></div>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-top">
+                  <span>Challenge v2 · Baseline</span>
+                  <span class="mono">79.2% pair acc.</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-neutral" style="width: 79.2%;"></div></div>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-top">
+                  <span>Challenge v2 · Evidence-Check (77w)</span>
+                  <span class="mono">75.0% pair acc.</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-research" style="width: 75%;"></div></div>
+              </div>
+            </div>
+
+            <p class="visual-footnote">
+              All 25 follow-up errors traced to implicit organization-applicability abstentions—retained without altering frozen labels.
+            </p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -234,186 +363,276 @@ const structuredData = [
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="eyebrow">Upstream Engineering</span>
-          <h2 id="oss-heading">Selected open-source contributions</h2>
+          <span class="eyebrow">Open-Source Engineering</span>
+          <h2 id="oss-heading">Upstream contributions & reliability investigations</h2>
         </div>
         <a href="/open-source" class="btn btn-secondary">Open contribution explorer →</a>
       </div>
 
-      <div class="oss-grid">
+      <!-- Stay-Safe Featured Banner -->
+      <div class="card staysafe-banner">
+        <div class="staysafe-banner-left">
+          <div class="meta-strip">
+            <span class="badge badge-pass">3 / 3 Challenges Accepted</span>
+            <span class="mono small-muted">chalkbadger/stay-safe#109 · Fixed on main (#120)</span>
+          </div>
+          <h3>Stay-Safe Codex Safety Report Audit: Permission-Profile Precedence & Remediation Regressions</h3>
+          <p>
+            Demonstrated how proposed <code>sandbox_mode = "workspace-write"</code> remediation advice could restore prompts while unintentionally replacing a user's <code>:read-only</code> permission profile, alongside dormant app false positives and empty saved-rules misreporting. Awarded shared $100 beta prize (Challenge 1) and contributor regression-test credit (Challenges 2 & 3).
+          </p>
+        </div>
+        <div class="staysafe-banner-actions">
+          <a href="/open-source#staysafe" class="btn btn-secondary">Investigation breakdown →</a>
+          <a href="https://github.com/chalkbadger/stay-safe/issues/109" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            GitHub #109 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 5 Featured Upstream Repositories -->
+      <div class="oss-bento-grid">
         {githubSnapshot.upstreamRepositories.map((repo) => (
-          <article class="card card-interactive oss-card">
-            <div class="oss-card-header">
-              <div>
-                <h3 class="oss-repo-title">{repo.project}</h3>
-                <span class="mono oss-repo-slug">{repo.repo}</span>
+          <article class="card card-interactive oss-modern-card">
+            <div class="oss-top">
+              <div class="oss-title-wrap">
+                <span class="oss-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="18" cy="18" r="3"></circle>
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3>{repo.project}</h3>
+                  <span class="mono oss-slug">{repo.repo}</span>
+                </div>
               </div>
-              <div class="oss-counts">
-                <span class="badge badge-pass">{repo.mergedPrs} merged</span>
-                {repo.openPrs > 0 && <span class="badge badge-info">{repo.openPrs} open</span>}
-                {repo.reportedIssues > 0 && <span class="badge">{repo.reportedIssues} issues</span>}
-              </div>
+              <span class="badge badge-pass mono">{repo.mergedPrs} merged</span>
             </div>
-            <p class="oss-domain mono">{repo.domain} · {repo.primaryLanguage}</p>
-            <p class="oss-summary">{repo.summary}</p>
-            <div class="oss-card-footer mono">
-              <a href={repo.url} target="_blank" rel="noopener noreferrer">Verify on GitHub ↗</a>
-              <a href={`/open-source?project=${encodeURIComponent(repo.project)}`}>Inspect PRs & issues →</a>
+
+            <p class="oss-body">{repo.summary}</p>
+
+            <div class="oss-bottom">
+              <span class="oss-lang-pill">{repo.primaryLanguage}</span>
+              <div class="oss-links">
+                <a href={`/open-source?project=${encodeURIComponent(repo.project)}`}>Details →</a>
+                <a href={repo.url} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
             </div>
           </article>
         ))}
-
-        <article class="card card-interactive oss-card">
-          <div class="oss-card-header">
-            <div>
-              <h3 class="oss-repo-title">Stay-Safe</h3>
-              <span class="mono oss-repo-slug">chalkbadger/stay-safe#109</span>
-            </div>
-            <div class="oss-counts">
-              <span class="badge badge-pass">3 accepted</span>
-            </div>
-          </div>
-          <p class="oss-domain mono">Codex Configuration & Remediation Verification</p>
-          <p class="oss-summary">
-            Demonstrated how proposed sandbox remediation advice could restore approval prompts while unintentionally overriding a user's read-only permission profile; all three submitted challenges were accepted and fixed on main with regression tests.
-          </p>
-          <div class="oss-card-footer mono">
-            <a href="https://github.com/chalkbadger/stay-safe/issues/109" target="_blank" rel="noopener noreferrer">Issue #109 rulings ↗</a>
-            <a href="/open-source#staysafe">Read investigation →</a>
-          </div>
-        </article>
       </div>
     </div>
   </section>
 
-  <!-- E. SELECTED ENGINEERING PROJECTS -->
+  <!-- E. SELECTED ENGINEERING PROJECTS (WITH VISUAL PREVIEW HEADERS) -->
   <section class="section" id="projects" aria-labelledby="projects-heading">
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="eyebrow">Applied Systems</span>
+          <span class="eyebrow">Applied Engineering</span>
           <h2 id="projects-heading">Selected engineering projects</h2>
         </div>
-        <a href="/projects" class="btn btn-secondary">All projects & categories →</a>
+        <a href="/projects" class="btn btn-secondary">All projects & case studies →</a>
       </div>
 
-      <div class="projects-grid">
-        {featuredProjects.map((project) => (
-          <article class="card card-interactive project-card">
-            <div class="project-card-top">
-              <span class="badge">{project.category}</span>
-              {project.recognitionBadge ? (
-                <span class="badge badge-pass">{project.recognitionBadge}</span>
-              ) : (
-                <span class="mono project-year">{project.year}</span>
-              )}
-            </div>
+      <div class="projects-showcase-grid">
+        {featuredProjects.map((project) => {
+          const heroShot = project.screenshots[0];
+          return (
+            <article class="card card-interactive project-showcase-card">
+              <!-- Visual Preview Header -->
+              <a href={`/projects/${project.slug}`} class="project-preview-frame" tabindex="-1" aria-hidden="true">
+                {heroShot ? (
+                  <picture>
+                    <source srcset={heroShot.src.replace(/\.webp$/, '.avif')} type="image/avif" />
+                    <img
+                      src={heroShot.src}
+                      alt=""
+                      width={heroShot.width}
+                      height={heroShot.height}
+                      loading="lazy"
+                      decoding="async"
+                      class="project-preview-img"
+                    />
+                  </picture>
+                ) : project.slug === 'cloudcompass-ai' ? (
+                  <svg viewBox="0 0 480 210" class="project-preview-svg">
+                    <rect width="480" height="210" fill="var(--bg-secondary)" />
+                    <g stroke="var(--border-strong)" stroke-width="1.5">
+                      <line x1="125" y1="75" x2="215" y2="75" />
+                      <line x1="295" y1="75" x2="360" y2="55" />
+                      <line x1="295" y1="95" x2="360" y2="135" />
+                    </g>
+                    <rect x="35" y="52" width="90" height="46" rx="7" fill="var(--bg-elevated)" stroke="var(--accent-primary)" />
+                    <text x="80" y="73" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="11" font-weight="600">API Gateway</text>
+                    <text x="80" y="88" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9">HTTPS Edge</text>
 
-            <h3>
-              <a href={`/projects/${project.slug}`} class="plain-heading-link">{project.title}</a>
-            </h3>
-            <p class="project-tagline">{project.tagline}</p>
-            <p class="project-overview-snippet">{project.overview}</p>
+                    <rect x="215" y="52" width="84" height="46" rx="7" fill="var(--bg-elevated)" stroke="var(--accent-research)" />
+                    <text x="257" y="73" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="11" font-weight="600">Lambda</text>
+                    <text x="257" y="88" text-anchor="middle" fill="var(--accent-research)" font-family="var(--font-mono)" font-size="9">Bedrock Gen</text>
 
-            <ul class="tag-list project-tags" aria-label="Technologies">
-              {project.techStack.slice(0, 5).map((t) => (
-                <li class="tag">{t}</li>
-              ))}
-            </ul>
+                    <rect x="360" y="32" width="88" height="42" rx="7" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                    <text x="404" y="57" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="11" font-weight="600">DynamoDB</text>
 
-            <div class="project-card-links mono">
-              <a href={`/projects/${project.slug}`}>Case study →</a>
-              {project.liveUrl && (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live app ↗</a>
-              )}
-              {project.repoUrl && !project.repoNote && (
-                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Source ↗</a>
-              )}
-            </div>
-          </article>
-        ))}
+                    <rect x="360" y="114" width="88" height="42" rx="7" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                    <text x="404" y="139" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="11" font-weight="600">S3 + HCL</text>
+
+                    <rect x="35" y="156" width="413" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--border-default)" />
+                    <text x="50" y="175" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="10">terraform export · live monthly cost estimator</text>
+                    <text x="434" y="175" text-anchor="end" fill="var(--accent-research)" font-family="var(--font-mono)" font-size="10" font-weight="600">1st Place</text>
+                  </svg>
+                ) : project.slug === 'hakkina' ? (
+                  <svg viewBox="0 0 480 210" class="project-preview-svg">
+                    <rect width="480" height="210" fill="var(--bg-secondary)" />
+                    <rect x="32" y="26" width="416" height="158" rx="9" fill="var(--bg-elevated)" stroke="var(--border-default)" />
+                    <text x="52" y="54" fill="var(--accent-research)" font-family="var(--font-mono)" font-size="10" font-weight="600">ASK HAKKINA · VERIFIED STATUTORY CITATIONS</text>
+                    <rect x="52" y="68" width="165" height="26" rx="5" fill="var(--bg-secondary)" stroke="var(--border-strong)" />
+                    <text x="64" y="85" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="10.5">Jurisdiction: Kaduna / FCT</text>
+                    <rect x="228" y="68" width="198" height="26" rx="5" fill="var(--status-pass-bg)" stroke="var(--status-pass-border)" />
+                    <text x="240" y="85" fill="var(--status-pass)" font-family="var(--font-mono)" font-size="10">24 Statutes · 54 Tracked Records</text>
+                    <line x1="52" y1="110" x2="426" y2="110" stroke="var(--border-subtle)" />
+                    <text x="52" y="132" fill="var(--text-primary)" font-family="var(--font-body)" font-size="11">Cited directly to enacted Nigerian statutory pages (FCCPA, NDPA 2023)</text>
+                    <text x="52" y="152" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10">Zero IP location guessing · Printable A4 lawyer brief</text>
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 480 210" class="project-preview-svg">
+                    <rect width="480" height="210" fill="var(--bg-secondary)" />
+                    <g stroke="var(--border-strong)" stroke-width="1.5">
+                      <line x1="240" y1="48" x2="145" y2="105" />
+                      <line x1="240" y1="48" x2="335" y2="105" />
+                      <line x1="145" y1="105" x2="105" y2="165" />
+                      <line x1="145" y1="105" x2="195" y2="165" />
+                    </g>
+                    <circle cx="240" cy="44" r="18" fill="var(--bg-elevated)" stroke="var(--accent-primary)" stroke-width="2" />
+                    <text x="240" y="48" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="9.5">Root</text>
+                    <circle cx="145" cy="105" r="18" fill="var(--bg-elevated)" stroke="var(--accent-research)" stroke-width="2" />
+                    <text x="145" y="109" text-anchor="middle" fill="var(--accent-research)" font-family="var(--font-mono)" font-size="9">PUCT</text>
+                    <circle cx="335" cy="105" r="18" fill="var(--bg-elevated)" stroke="var(--status-fail)" stroke-width="1.5" />
+                    <text x="335" y="109" text-anchor="middle" fill="var(--status-fail)" font-family="var(--font-mono)" font-size="9">Prune</text>
+                    <rect x="155" y="150" width="96" height="28" rx="6" fill="var(--status-pass-bg)" stroke="var(--status-pass-border)" />
+                    <text x="203" y="168" text-anchor="middle" fill="var(--status-pass)" font-family="var(--font-mono)" font-size="9.5">AST Verified</text>
+                  </svg>
+                )}
+              </a>
+
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="badge">{project.category}</span>
+                  {project.recognitionBadge ? (
+                    <span class="badge badge-pass">{project.recognitionBadge}</span>
+                  ) : (
+                    <span class="mono small-muted">{project.year}</span>
+                  )}
+                </div>
+
+                <h3>
+                  <a href={`/projects/${project.slug}`} class="card-title-link">{project.title}</a>
+                </h3>
+                <p class="project-card-tagline">{project.tagline}</p>
+
+                <ul class="tag-list" aria-label="Technology stack">
+                  {project.techStack.slice(0, 5).map((t) => (
+                    <li class="tag">{t}</li>
+                  ))}
+                </ul>
+
+                <div class="project-card-footer">
+                  <a href={`/projects/${project.slug}`} class="case-study-cta">Read case study →</a>
+                  <div class="project-ext-links">
+                    {project.liveUrl && (
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                    )}
+                    {project.repoUrl && !project.repoNote && (
+                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <!-- F. RECOGNITION -->
+  <!-- F & G. RECOGNITION & ACTIVE INITIATIVES -->
   <section class="section section-subtle" id="experience" aria-labelledby="recognition-heading">
     <div class="container">
-      <div class="section-header">
+      <div class="dual-section-grid">
+        <!-- Recognition Column -->
         <div>
-          <span class="eyebrow">Verified Achievements</span>
-          <h2 id="recognition-heading">Recognition & security research</h2>
-        </div>
-        <div class="header-btn-pair">
-          <a href="/recognition" class="btn btn-secondary">Full recognition log →</a>
-          <a href="/experience" class="btn btn-ghost">Experience timeline →</a>
-        </div>
-      </div>
-
-      <div class="recognition-grid">
-        {publicRecognition.slice(0, 4).map((item) => (
-          <article class="card recognition-card">
-            <div class="rec-meta mono">
-              <span>{item.organization}</span>
-              <span>{item.date}</span>
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Verified Record</span>
+              <h2 id="recognition-heading">Recognition</h2>
             </div>
-            <h3>{item.name}</h3>
-            <p>{item.description}</p>
-            <div class="rec-footer mono">
-              <span class="badge badge-pass">{item.category}</span>
-              {item.evidenceUrl && (
-                <a href={item.evidenceUrl} target="_blank" rel="noopener noreferrer">
-                  {item.evidenceLabel || 'Verify evidence'} ↗
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+            <a href="/recognition" class="btn btn-ghost">View all →</a>
+          </div>
 
-  <!-- G. CURRENTLY WORKING ON -->
-  <section class="section" aria-labelledby="now-heading">
-    <div class="container">
-      <div class="section-header">
+          <div class="ledger-panel stacked-list-panel">
+            {publicRecognition.slice(0, 4).map((item) => (
+              <div class="stacked-row">
+                <div class="stacked-row-top">
+                  <span class="badge badge-pass">{item.category}</span>
+                  <span class="mono small-muted">{item.date}</span>
+                </div>
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+                {item.evidenceUrl && (
+                  <a href={item.evidenceUrl} target="_blank" rel="noopener noreferrer" class="row-link">
+                    {item.evidenceLabel || 'Verify public evidence'} ↗
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Currently Working On Column -->
         <div>
-          <span class="eyebrow eyebrow-research">Active Initiatives</span>
-          <h2 id="now-heading">Currently working on</h2>
-        </div>
-        <span class="mono snapshot-stamp">Factual status as of November 2026</span>
-      </div>
-
-      <div class="now-grid">
-        {profile.currentlyWorkingOn.map((item) => (
-          <article class="card now-card">
-            <div class="now-top mono">
-              <span class="badge badge-info">{item.category}</span>
-              <span>{item.dateLabel}</span>
+          <div class="section-header">
+            <div>
+              <span class="eyebrow eyebrow-research">Active Focus</span>
+              <h2 id="now-heading">Currently working on</h2>
             </div>
-            <h3><a href={item.href} class="plain-heading-link">{item.title}</a></h3>
-            <p>{item.summary}</p>
-          </article>
-        ))}
+            <a href="/experience" class="btn btn-ghost">Experience →</a>
+          </div>
+
+          <div class="ledger-panel stacked-list-panel">
+            {profile.currentlyWorkingOn.map((item) => (
+              <div class="stacked-row">
+                <div class="stacked-row-top">
+                  <span class="badge badge-info">{item.category}</span>
+                  <span class="mono small-muted">{item.dateLabel}</span>
+                </div>
+                <h3><a href={item.href} class="card-title-link">{item.title} →</a></h3>
+                <p>{item.summary}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- H. CONTACT & COLLABORATION -->
-  <section class="section section-subtle" id="contact" aria-labelledby="contact-cta-heading">
+  <section class="section" id="contact" aria-labelledby="contact-cta-heading">
     <div class="container">
-      <div class="card collab-banner">
-        <div class="collab-copy">
-          <span class="eyebrow">Collaboration</span>
-          <h2 id="contact-cta-heading">Collaborate on reliable AI systems & developer infrastructure</h2>
-          <p>
-            I welcome research collaborations, engineering roles and technical consulting inquiries involving AI agent reliability, permission and configuration safety, evaluation harnesses, open-source developer tooling and applied AI systems.
-          </p>
-        </div>
-        <div class="collab-actions">
-          <a href={`mailto:${profile.email}`} class="btn btn-primary">{profile.email}</a>
-          <a href="/contact" class="btn btn-secondary">Collaboration details →</a>
-          <a href="/Ibrahim_Rabiu_CV_2026.pdf" download class="btn btn-ghost mono">Download CV (PDF)</a>
+      <div class="ledger-panel collab-panel arch-backdrop">
+        <div class="collab-inner">
+          <div class="collab-copy">
+            <span class="eyebrow">Collaboration & Roles</span>
+            <h2 id="contact-cta-heading">Let’s build reliable AI systems together.</h2>
+            <p>
+              Available for research engineering, AI reliability & agent security roles, open-source infrastructure collaborations and technical consulting through DevClans Solution Ltd.
+            </p>
+          </div>
+          <div class="collab-btns">
+            <a href={`mailto:${profile.email}`} class="btn btn-primary">{profile.email}</a>
+            <a href="/contact" class="btn btn-secondary">Collaboration details →</a>
+            <a href="/Ibrahim_Rabiu_CV_2026.pdf" download class="btn btn-ghost">Download CV (PDF)</a>
+          </div>
         </div>
       </div>
     </div>
@@ -421,427 +640,792 @@ const structuredData = [
 </BaseLayout>
 
 <style>
-  .hero-section {
-    padding-block: var(--space-12) var(--space-12);
+  .hero-band {
+    padding-block: var(--space-10) var(--space-12);
     border-bottom: 1px solid var(--border-default);
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-10);
-    align-items: start;
-  }
-
-  .hero-identity-row {
-    display: flex;
-    flex-wrap: wrap;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-8);
     align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-8);
   }
 
-  .identity-sep {
-    color: var(--text-muted);
-  }
-
-  .hero-role {
-    font-size: var(--text-xs);
-    color: var(--text-secondary);
-  }
-
-  .hero-headline {
-    margin-bottom: var(--space-5);
-  }
-
-  .hero-intro {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    max-width: 64ch;
-    margin-bottom: var(--space-5);
-  }
-
-  .hero-meta-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    list-style: none;
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    margin-bottom: var(--space-6);
-  }
-
-  .hero-meta-strip li {
+  .hero-status-pill {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.45rem;
-    color: var(--text-muted);
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--surface-highlight);
+    font-size: var(--text-xs);
+    margin-bottom: var(--space-4);
   }
 
-  .meta-dot {
+  .status-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background-color: var(--accent-research);
+    box-shadow: 0 0 0 3px var(--accent-research-tint);
   }
 
-  .hero-cta-row {
+  .status-role {
+    font-family: var(--font-heading);
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+
+  .status-sep {
+    color: var(--text-muted);
+  }
+
+  .status-sub {
+    color: var(--text-secondary);
+  }
+
+  .hero-headline {
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 62ch;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-cta-group {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-bottom: var(--space-5);
   }
 
-  .hero-secondary-links {
+  .hero-quick-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
+    gap: 0.45rem;
   }
 
-  .hero-secondary-links a {
+  .quick-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.68rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
     color: var(--text-secondary);
+    font-family: var(--font-heading);
+    font-size: var(--text-xs);
+    font-weight: 500;
     text-decoration: none;
   }
 
-  .hero-secondary-links a:hover {
-    color: var(--accent-primary);
-    text-decoration: underline;
+  .quick-chip:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    background-color: var(--bg-elevated);
   }
 
-  .hero-dossier {
-    background-color: var(--bg-secondary);
+  /* Hero Console */
+  .hero-console {
+    background-color: var(--bg-elevated);
   }
 
-  .dossier-header {
+  .console-topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    padding-bottom: var(--space-4);
-    margin-bottom: var(--space-4);
+    padding: 0.7rem 1rem;
+    background-color: var(--bg-secondary);
     border-bottom: 1px solid var(--border-default);
   }
 
-  .dossier-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+  .console-dots {
+    display: inline-flex;
+    gap: 5px;
   }
 
-  .dossier-list dt {
-    font-size: var(--text-xs);
+  .console-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--border-strong);
+  }
+
+  .console-title {
+    font-size: 0.72rem;
     color: var(--text-muted);
+  }
+
+  .console-rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .console-row {
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .console-row:last-child {
+    border-bottom: none;
+  }
+
+  .console-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: 0.25rem;
+  }
+
+  .console-kicker {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .console-tag {
+    font-size: 0.7rem;
+    color: var(--accent-research);
+  }
+
+  .console-primary-link {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 620;
+    color: var(--text-primary);
+    text-decoration: none;
     margin-bottom: 0.2rem;
   }
 
-  .dossier-list dd {
-    font-size: var(--text-sm);
-    color: var(--text-primary);
-  }
-
-  .snapshot-stamp {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .metric-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    padding: var(--space-5);
-  }
-
-  .metric-value {
-    font-size: var(--text-3xl);
-    font-weight: 600;
-    line-height: 1.1;
-    color: var(--text-primary);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .metric-label {
-    font-family: var(--font-heading);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-top: var(--space-1);
-  }
-
-  .metric-note {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    line-height: 1.45;
-  }
-
-  .methodology-footnote {
-    margin-top: var(--space-5);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    max-width: 95ch;
-  }
-
-  .research-preview-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
-
-  .research-preview-card {
-    padding: var(--space-8);
-  }
-
-  .research-preview-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-  }
-
-  .research-version {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-
-  .plain-heading-link {
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-
-  .plain-heading-link:hover {
+  .console-primary-link:hover {
     color: var(--accent-primary);
     text-decoration: underline;
   }
 
-  .research-subtitle {
-    margin-top: var(--space-2);
-    font-size: var(--text-base);
-    color: var(--text-secondary);
-    max-width: 78ch;
-  }
-
-  .research-columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-6);
-    margin-top: var(--space-6);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .mini-heading {
+  .console-desc {
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    margin-bottom: var(--space-2);
+    color: var(--text-secondary);
+    line-height: 1.45;
   }
 
-  .research-col p {
-    font-size: var(--text-sm);
+  .console-org-line {
+    font-size: var(--text-xs);
+    color: var(--text-primary);
   }
 
-  .research-limitations-box {
-    margin-top: var(--space-5);
-    padding: var(--space-4) var(--space-5);
-    border-radius: var(--radius-md);
+  .console-org-line a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-primary-border);
+    text-underline-offset: 3px;
+  }
+
+  .console-org-line a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .console-edu {
+    color: var(--text-secondary);
+  }
+
+  /* Unified Impact Ledger */
+  .impact-ledger-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.85rem 1.25rem;
     background-color: var(--bg-secondary);
-    border: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
   }
 
-  .research-limitations-box ul {
-    padding-left: var(--space-5);
-    font-size: var(--text-sm);
-  }
-
-  .research-limitations-box li + li {
-    margin-top: 0.35rem;
-  }
-
-  .card-footer-links {
+  .impact-title-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
-    margin-top: var(--space-6);
   }
 
-  .oss-grid,
-  .projects-grid {
+  .impact-sub {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .impact-timestamp {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .impact-cells {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .impact-cell {
+    padding: 1.25rem 1.25rem;
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .impact-cell:last-child {
+    border-right: none;
+  }
+
+  .cell-num {
+    font-size: var(--text-3xl);
+    font-weight: 650;
+    line-height: 1.05;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cell-label {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 0.2rem;
+  }
+
+  .cell-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .impact-ledger-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.7rem 1.25rem;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-default);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .impact-explore-link {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Split Research Showcases */
+  .research-showcase-stack {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-5);
   }
 
-  .oss-card,
-  .project-card {
+  .research-split-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: var(--space-6);
+    align-items: stretch;
+  }
+
+  .research-split-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .small-muted {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .card-title-link {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .card-title-link:hover {
+    color: var(--accent-primary);
+  }
+
+  .research-lead-copy {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .research-qa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .mini-kicker {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .research-qa-grid p {
+    font-size: var(--text-xs);
+    line-height: 1.55;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  /* Right-Side Embedded Visual Box */
+  .research-split-visual {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: var(--space-3);
   }
 
-  .oss-card-header,
-  .project-card-top {
+  .visual-box-header {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .verdict-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .v-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .v-row strong {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+  }
+
+  .v-row span:not(.badge) {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .visual-stat-bar {
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-default);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+  }
+
+  .mini-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .bar-top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 0.74rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .fill-muted { background-color: var(--status-warn); }
+  .fill-primary { background-color: var(--accent-primary); }
+  .fill-neutral { background-color: var(--border-strong); }
+  .fill-research { background-color: var(--accent-research); }
+
+  .visual-footnote {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-default);
+  }
+
+  /* Open-Source Section */
+  .staysafe-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-bottom: var(--space-5);
+    border-left: 3px solid var(--accent-research);
+  }
+
+  .staysafe-banner-left {
+    max-width: 74ch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .staysafe-banner-left h3 {
+    font-size: var(--text-lg);
+  }
+
+  .staysafe-banner-left p {
+    font-size: var(--text-sm);
+  }
+
+  .staysafe-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .oss-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .oss-modern-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .oss-top {
+    display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-2);
   }
 
-  .oss-repo-title {
-    font-size: var(--text-lg);
+  .oss-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
   }
 
-  .oss-repo-slug,
-  .project-year {
-    font-size: var(--text-xs);
+  .oss-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    color: var(--accent-primary);
+    flex-shrink: 0;
+  }
+
+  .oss-title-wrap h3 {
+    font-size: var(--text-base);
+    line-height: 1.2;
+  }
+
+  .oss-slug {
+    font-size: 0.72rem;
     color: var(--text-muted);
   }
 
-  .oss-counts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-
-  .oss-domain {
-    font-size: var(--text-xs);
-    color: var(--accent-primary);
-  }
-
-  .oss-summary,
-  .project-overview-snippet {
+  .oss-body {
     font-size: var(--text-sm);
     flex: 1;
   }
 
-  .project-tagline {
-    font-size: var(--text-sm);
-    color: var(--text-primary);
-    font-weight: 500;
-  }
-
-  .oss-card-footer,
-  .project-card-links {
+  .oss-bottom {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding-top: var(--space-3);
     border-top: 1px solid var(--border-subtle);
     font-size: var(--text-xs);
   }
 
-  .recognition-grid,
-  .now-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
-  }
-
-  .recognition-card,
-  .now-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .rec-meta,
-  .now-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    font-size: var(--text-xs);
+  .oss-lang-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
     color: var(--text-muted);
   }
 
-  .rec-footer {
+  .oss-links {
+    display: flex;
+    gap: var(--space-3);
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  .oss-links a,
+  .project-card-footer a {
+    text-decoration: none;
+  }
+
+  .oss-links a:hover,
+  .project-card-footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* Projects Visual Showcase Grid */
+  .projects-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .project-showcase-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-preview-frame {
+    display: block;
+    aspect-ratio: 16 / 7.5;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-default);
+    overflow: hidden;
+  }
+
+  .project-preview-img,
+  .project-preview-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform var(--duration-component) var(--ease-standard);
+  }
+
+  .project-showcase-card:hover .project-preview-img {
+    transform: scale(1.02);
+  }
+
+  .project-card-body {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
+  }
+
+  .project-meta-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
-    margin-top: auto;
+  }
+
+  .project-card-tagline {
+    font-size: var(--text-sm);
+    flex: 1;
+  }
+
+  .project-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
     padding-top: var(--space-3);
     border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-heading);
     font-size: var(--text-xs);
+    font-weight: 600;
   }
 
-  .header-btn-pair {
+  .project-ext-links {
     display: flex;
-    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  /* Dual Recognition + Active Work Ledger Panels */
+  .dual-section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .stacked-list-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stacked-row {
+    padding: var(--space-5);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .stacked-row:last-child {
+    border-bottom: none;
+  }
+
+  .stacked-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--space-2);
   }
 
-  .collab-banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-8);
+  .stacked-row h3 {
+    font-size: var(--text-base);
+  }
+
+  .stacked-row p {
+    font-size: var(--text-sm);
+  }
+
+  .row-link {
+    font-family: var(--font-heading);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    margin-top: 0.2rem;
+  }
+
+  /* Collaboration Panel */
+  .collab-panel {
     padding: var(--space-8);
   }
 
+  .collab-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
   .collab-copy {
-    max-width: 62ch;
+    max-width: 60ch;
   }
 
   .collab-copy h2 {
-    margin-block: var(--space-2) var(--space-3);
+    margin-block: 0.35rem var(--space-2);
   }
 
-  .collab-actions {
+  .collab-btns {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
   }
 
-  @media (max-width: 1120px) {
-    .metrics-grid {
+  @media (max-width: 1080px) {
+    .impact-cells {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .oss-grid,
-    .projects-grid {
+    .impact-cell {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .oss-bento-grid,
+    .projects-showcase-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .research-split-card {
+      grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 900px) {
     .hero-grid,
-    .research-columns {
+    .dual-section-grid,
+    .research-qa-grid {
       grid-template-columns: 1fr;
     }
   }
 
-  @media (max-width: 680px) {
-    .metrics-grid,
-    .oss-grid,
-    .projects-grid,
-    .recognition-grid,
-    .now-grid {
+  @media (max-width: 640px) {
+    .hero-status-pill {
+      border-radius: var(--radius-md);
+      padding: 0.45rem 0.75rem;
+      row-gap: 0.15rem;
+    }
+    .status-sep {
+      display: none;
+    }
+    .status-sub {
+      width: 100%;
+    }
+    .impact-cells,
+    .oss-bento-grid,
+    .projects-showcase-grid {
       grid-template-columns: 1fr;
     }
-    .research-preview-card,
-    .collab-banner {
+    .impact-cell {
+      border-right: none;
+    }
+    .collab-panel {
       padding: var(--space-5);
     }
   }
