@@ -8,7 +8,7 @@ verifiedAt: "2026-11-30"
 status: "published"
 visibility: "public"
 noteKind: "Protocol & Reproducibility Note"
-provenanceNotice: "Verified repository protocol summary derived directly from Alhibb/EvidenceShift (evidenceshift_v2/README.md and challenge_v2/README.md). Working experimental documentation, not a peer-reviewed publication."
+provenanceNotice: "Protocol notes from Alhibb/EvidenceShift (evidenceshift_v2/README.md and challenge_v2/README.md). Working study, not peer-reviewed."
 sourceUrl: "https://github.com/Alhibb/EvidenceShift/blob/main/evidenceshift_v2/README.md"
 tags: ["Python Stdlib", "Evaluation Protocol", "Bootstrap", "Construct Validity"]
 relatedSlugs: ["permission-precedence-and-saved-approval-notes"]

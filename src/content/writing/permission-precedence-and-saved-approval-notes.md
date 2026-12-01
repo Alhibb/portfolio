@@ -8,7 +8,7 @@ verifiedAt: "2026-11-30"
 status: "published"
 visibility: "public"
 noteKind: "Engineering Investigation Note"
-provenanceNotice: "Compiled from verified public records in Alhibb/agentconform-website (commit 86d516d, 2026-11-27) and accepted public rulings in chalkbadger/stay-safe#109."
+provenanceNotice: "Notes from Alhibb/agentconform-website (commit 86d516d, 2026-11-27) and chalkbadger/stay-safe#109."
 sourceUrl: "https://github.com/chalkbadger/stay-safe/issues/109"
 tags: ["Permission Safety", "Codex", "Goose", "OWASP Harness"]
 relatedSlugs: ["evidenceshift-protocol-and-ceiling-notes"]

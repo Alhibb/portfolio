@@ -12,7 +12,7 @@ import { publicRecognition, profile } from '../lib/data';
 >
   <section class="section arch-backdrop">
     <div class="container">
-      <span class="eyebrow">Verified Record</span>
+      <span class="eyebrow">Recognition</span>
       <h1>Recognition, security research & credentials</h1>
       <p class="lead">
         Verified awards, accepted bug-bounty and configuration-safety findings, upstream open-source impact and professional training. Confidential vulnerability payloads and pending submissions are never disclosed.
@@ -31,7 +31,7 @@ import { publicRecognition, profile } from '../lib/data';
               <span>Verification: {item.verificationStatus}</span>
               {item.evidenceUrl && (
                 <a href={item.evidenceUrl} target="_blank" rel="noopener noreferrer">
-                  {item.evidenceLabel || 'Inspect public evidence'} ↗
+                  {item.evidenceLabel || 'View link'} ↗
                 </a>
               )}
             </div>

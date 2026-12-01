@@ -49,7 +49,7 @@ const collaborationAreas = [
           ))}
         </ul>
 
-        <h2 class="areas-heading">Verified public profiles</h2>
+        <h2 class="areas-heading">Profiles</h2>
         <ul class="social-grid">
           {profile.socialLinks.map((s) => (
             <li>
@@ -66,7 +66,7 @@ const collaborationAreas = [
       <aside class="card composer-card" aria-labelledby="composer-heading">
         <h2 id="composer-heading">Compose an email draft</h2>
         <p class="composer-note">
-          This helper formats your subject and message and opens it in your configured email client via <code>mailto:{profile.email}</code>. No personal data is stored on this static website, and delivery is never simulated.
+          Opens your default email app with the subject and message prefilled for <code>{profile.email}</code>. Nothing is sent or stored on this site.
         </p>
 
         <form id="mailto-composer" class="composer-form">

@@ -126,7 +126,7 @@ const structuredData = [
         ))}
       </ul>
       <p class="ledger-footnote">
-        Verified from public GitHub data on <span class="mono">{githubSnapshot.snapshotDate}</span>. Merged PRs, open PRs and reported bugs are counted separately. <a href="/open-source">See every contribution →</a>
+        From public GitHub activity as of <span class="mono">{githubSnapshot.snapshotDate}</span>. Merged PRs, open PRs, and reported bugs are counted separately. <a href="/open-source">See all contributions →</a>
       </p>
     </div>
   </section>
@@ -288,7 +288,7 @@ const structuredData = [
               {item.evidenceUrl && (
                 <div class="action-links">
                   <a href={item.evidenceUrl} target="_blank" rel="noopener noreferrer">
-                    {item.evidenceLabel || 'Verify public evidence'} ↗
+                    {item.evidenceLabel || 'View link'} ↗
                   </a>
                 </div>
               )}

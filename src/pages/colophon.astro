@@ -16,7 +16,7 @@ import { githubSnapshot } from '../lib/data';
         <span class="eyebrow">Site Engineering</span>
         <h1 style="margin-top: 0.5rem;">Colophon</h1>
         <p>
-          Version 2.0 of <code>alhibb.devclans.org.ng</code> is engineered as a static-first research and software publication prioritizing fast rendering, strict data provenance, accessible contrast and long-term maintainability.
+          Version 2.0 of <code>alhibb.devclans.org.ng</code> is engineered as a static-first research and software publication built for fast rendering, accessible contrast, and long-term maintainability.
         </p>
 
         <h2>Architecture & Dependencies</h2>
@@ -29,10 +29,10 @@ import { githubSnapshot } from '../lib/data';
 
         <h2>Accessibility & Design Tokens</h2>
         <p>
-          Both Dark (<code>#0B1018</code> / <code>#151E2B</code>) and Light (<code>#FAFAF8</code> / <code>#FFFFFF</code>) color tokens are validated programmatically in <code>scripts/validate-content.mjs</code> and tested via <code>@axe-core/playwright</code> against WCAG 2.2 AA contrast thresholds, keyboard navigation, skip links, reduced-motion media queries and print layouts.
+          Both Dark (<code>#0E0E10</code> / <code>#18181B</code>) and Light (<code>#FAFAF8</code> / <code>#FFFFFF</code>) color tokens are validated programmatically in <code>scripts/validate-content.mjs</code> and tested via <code>@axe-core/playwright</code> against WCAG 2.2 AA contrast thresholds, keyboard navigation, skip links, reduced-motion media queries and print layouts.
         </p>
 
-        <h2>Data Provenance & Synchronization</h2>
+        <h2>Data & GitHub Sync</h2>
         <p>
           Structured content lives in Zod-validated JSON schemas (<code>data/*.json</code>) and Markdown collections (<code>src/content/writing/</code>). GitHub upstream statistics (last synced <code>{githubSnapshot.lastSyncedAt}</code>) count only pull requests merged into explicitly configured external repositories, excluding self-owned forks, and preserve the last valid snapshot if API synchronization is unavailable.
         </p>
