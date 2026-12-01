@@ -1,15 +1,15 @@
 {
   "account": "Alhibb",
-  "snapshotDate": "2026-11-30",
-  "lastSyncedAt": "2026-11-30T05:14:00Z",
+  "snapshotDate": "2026-12-01",
+  "lastSyncedAt": "2026-12-01T23:52:58.000Z",
   "syncSource": "GitHub REST & GraphQL API verified snapshot (Alhibb)",
   "methodologyNote": "Counts strictly include pull requests merged into explicitly configured external upstream repositories (exmergo/dex, niceberginc/agentipy, sunlabuiuc/PyHealth, aaif-goose/goose, bshelby88/raen-bounties). Self-owned repositories and personal fork pull requests (such as Alhibb/raen-bounties#1) are excluded from upstream merged totals. Open pull requests, reported issues, and rolling 12-month public calendar contributions are reported separately.",
   "metrics": {
     "mergedUpstreamPrs": 48,
-    "rollingYearContributions": 207,
+    "rollingYearContributions": 215,
     "featuredUpstreamProjects": 5,
     "reportedGooseBugs": 5,
-    "openPullRequests": 4
+    "openPullRequests": 8
   },
   "upstreamRepositories": [
     {
@@ -61,7 +61,7 @@
       "repo": "bshelby88/raen-bounties",
       "url": "https://github.com/bshelby88/raen-bounties/pull/28",
       "mergedPrs": 1,
-      "openPrs": 0,
+      "openPrs": 4,
       "reportedIssues": 1,
       "primaryLanguage": "Python",
       "domain": "Agentic x402 Micropayments & Cryptography",
