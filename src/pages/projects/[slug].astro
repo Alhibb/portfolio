@@ -42,11 +42,9 @@ const structuredData = {
   <article class="section">
     <div class="container">
       <header class="cs-header">
-        <div class="cs-badges">
-          <span class="badge">{project.category}</span>
-          {project.recognitionBadge && <span class="badge badge-pass">{project.recognitionBadge}</span>}
-          <span class="mono cs-year">{project.year} · Updated {project.lastUpdated}</span>
-        </div>
+        <p class="cs-meta-line mono">
+          {project.year}{project.recognitionBadge ? ` · ${project.recognitionBadge}` : ''} · Updated {project.lastUpdated}
+        </p>
 
         <h1>{project.title}</h1>
         <p class="cs-tagline">{project.tagline}</p>
@@ -129,7 +127,7 @@ const structuredData = {
             <h2 id="cs-scope">Implemented Features vs. Planned Capabilities</h2>
             <div class="two-col-cards">
               <div class="card">
-                <span class="badge badge-pass" style="margin-bottom: 0.75rem;">Implemented in Current Beta</span>
+                <h3 class="mono scope-heading">Implemented in current beta</h3>
                 <ul>
                   {project.implementedFeatures.map((f) => (
                     <li>{f}</li>
@@ -137,7 +135,7 @@ const structuredData = {
                 </ul>
               </div>
               <div class="card">
-                <span class="badge badge-warn" style="margin-bottom: 0.75rem;">Planned / Expanding Roadmap</span>
+                <h3 class="mono scope-heading">Planned roadmap</h3>
                 <ul>
                   {project.plannedCapabilities.map((f) => (
                     <li>{f}</li>
@@ -242,17 +240,18 @@ const structuredData = {
     border-bottom: 1px solid var(--border-default);
   }
 
-  .cs-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-4);
-  }
-
-  .cs-year {
+  .cs-meta-line {
     font-size: var(--text-xs);
     color: var(--text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .scope-heading {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
   }
 
   .cs-tagline {

@@ -202,6 +202,14 @@ test.describe('Alhibb Portfolio V2.0 — Functional, Responsive, SEO & Accessibi
     });
     await page.waitForTimeout(220);
     await page.screenshot({ path: path.join(ARTIFACT_SHOTS_DIR, 'after-v2-home-dark-1440.png') });
+    await page.evaluate(async () => {
+      for (let y = 0; y <= document.body.scrollHeight; y += 520) {
+        window.scrollTo({ top: y, behavior: 'instant' });
+        await new Promise((r) => setTimeout(r, 90));
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+    await page.waitForTimeout(550);
     await page.screenshot({ path: path.join(ARTIFACT_SHOTS_DIR, 'after-v2-home-full-dark.png'), fullPage: true });
 
     await page.evaluate(() => {
@@ -222,6 +230,14 @@ test.describe('Alhibb Portfolio V2.0 — Functional, Responsive, SEO & Accessibi
     await page.screenshot({ path: path.join(ARTIFACT_SHOTS_DIR, 'after-v2-home-mobile-375.png') });
 
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/research');
+    await page.waitForTimeout(220);
+    await page.screenshot({ path: path.join(ARTIFACT_SHOTS_DIR, 'after-v2-research-1440.png') });
+
+    await page.goto('/projects');
+    await page.waitForTimeout(220);
+    await page.screenshot({ path: path.join(ARTIFACT_SHOTS_DIR, 'after-v2-projects-1440.png') });
+
     await page.goto('/research/agentconform');
     await page.screenshot({ path: path.join(ARTIFACT_SHOTS_DIR, 'after-v2-agentconform-1440.png') });
 

@@ -24,7 +24,7 @@ const researchEntries = [
   {
     study: agentconform,
     href: '/research/agentconform',
-    meta: '2026 · In development · Phase 1 & 2 verified',
+    meta: '2026 · Coding-agent permission safety',
     empirical: 'Phase 1: 15 replay verdicts + 10 Goose dispatch records',
     externalLabel: 'Project website ↗',
     externalUrl: agentconform.websiteUrl,
@@ -32,7 +32,7 @@ const researchEntries = [
   {
     study: evidenceshift,
     href: '/research/evidenceshift',
-    meta: '2026 · Completed · 304 API trials',
+    meta: '2026 · 304 API trials',
     empirical: 'Pilot: 100% ceiling · Follow-up: 79.2% / 83.3% / 75.0% pair acc.',
     externalLabel: 'Repository ↗',
     externalUrl: evidenceshift.sourceUrl,
@@ -224,7 +224,7 @@ const structuredData = [
             <article class:list={['index-row', 'project-row', { 'has-media': !!shot }]}>
               <div class="project-content">
                 <p class="row-meta mono">
-                  {project.year} · {project.category}{project.recognitionBadge ? ` · ${project.recognitionBadge}` : ''}
+                  {project.year}{project.recognitionBadge ? ` · ${project.recognitionBadge}` : ''}
                 </p>
                 <h3 class="row-title">
                   <a href={`/projects/${project.slug}`}>{project.title}</a>
@@ -714,6 +714,11 @@ const structuredData = [
   .project-thumb img {
     object-fit: cover;
     object-position: top center;
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-thumb:hover img {
+    transform: scale(1.02);
   }
 
   .project-thumb.thumb-diagram {

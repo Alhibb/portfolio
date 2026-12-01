@@ -13,54 +13,50 @@ const evidenceshift = researchData.projects.find((p) => p.slug === 'evidenceshif
   ogImage="/og/research.svg"
   breadcrumbs={[{ label: 'Research' }]}
 >
-  <section class="section arch-backdrop">
+  <!-- Editorial Hero -->
+  <section class="res-hero">
     <div class="container">
-      <span class="eyebrow eyebrow-research">Independent Research Program</span>
-      <h1 class="research-hero-title">{researchData.editorialHeadline}</h1>
-      <p class="research-lead">{researchData.overview}</p>
+      <p class="res-kicker mono">Independent Research</p>
+      <h1 class="res-title">{researchData.editorialHeadline}</h1>
+      <p class="res-lead">{researchData.overview}</p>
 
-      <div class="research-quick-meta mono">
-        <span>2 Primary Research Tracks</span>
-        <span>·</span>
-        <span>Cryptographic SHA-256 Pre-Run Freezes</span>
-        <span>·</span>
-        <span>Explicit Negative & Counterfactual Controls</span>
-      </div>
+      <ul class="res-meta-strip mono">
+        <li>2 Primary Studies</li>
+        <li>SHA-256 Pre-Run Freezes</li>
+        <li>Reproducible Offline Harnesses</li>
+      </ul>
     </div>
   </section>
 
-  <!-- Active Investigations & Completed Experiments -->
-  <section class="section section-subtle" aria-labelledby="investigations-heading">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="eyebrow">Investigations & Experimental Studies</span>
-          <h2 id="investigations-heading">Active & completed studies</h2>
-        </div>
+  <!-- Primary Studies -->
+  <section class="index-band" aria-labelledby="investigations-heading">
+    <div class="container index-grid">
+      <div class="rail">
+        <h2 id="investigations-heading">Studies</h2>
+        <p class="rail-note">Executable harnesses, pinned agent binaries, and frozen synthetic evaluation suites.</p>
       </div>
 
-      <div class="study-list">
+      <div class="index-list">
         <!-- AgentConform -->
-        <article class="card card-research study-dossier">
-          <div class="study-meta-row">
-            <span class="badge badge-info">Active Investigation · In Development</span>
-            <span class="mono study-date">{agentconform.versionLabel}</span>
-          </div>
-          <h3><a href="/research/agentconform">{agentconform.title}</a></h3>
-          <p class="study-abstract">{agentconform.abstract}</p>
+        <article class="index-row study-item">
+          <p class="row-meta mono">2026 · Coding-agent permission safety · Apache-2.0</p>
+          <h3 class="row-title">
+            <a href="/research/agentconform">{agentconform.title}</a>
+          </h3>
+          <p class="row-abstract">{agentconform.abstract}</p>
 
-          <div class="study-grid">
+          <div class="study-scope-grid">
             <div>
-              <h4 class="mono sub-label">Completed & Verified Scope</h4>
-              <ul>
-                <li>Phase 1 replay corpus: 15 verdict entries (8 pass, 5 expected-fail controls, 2 inconclusive) + 10 Goose dispatch records.</li>
-                <li>AC-001 (Codex sandbox/policy probes), AC-002 (Goose saved permission reload & dispatch), AC-003 (Codex approval RPCs).</li>
-                <li>Phase 2 AC-004 (Goose OS process restart PID check) & AC-005 (independent Debian 13.8 reproduction).</li>
+              <h4 class="mono scope-label">Completed scope</h4>
+              <ul class="scope-list">
+                <li>Phase 1 replay corpus: 15 verdict entries (8 pass, 5 expected-fail controls, 2 inconclusive) and 10 Goose dispatch records.</li>
+                <li>AC-001 (Codex sandbox/policy probes), AC-002 (Goose saved permission reload & dispatch), and AC-003 (Codex approval RPCs).</li>
+                <li>Phase 2 AC-004 (Goose OS process restart PID check) and AC-005 (independent Debian 13.8 reproduction).</li>
               </ul>
             </div>
             <div>
-              <h4 class="mono sub-label">Open / Pending Scope</h4>
-              <ul>
+              <h4 class="mono scope-label">Open work</h4>
+              <ul class="scope-list">
                 <li>Systematic literature dual-screening and open PR #10 pinned-artifact audit.</li>
                 <li>Held-out feasibility evaluation on OpenHands and OpenCode (not yet evaluated).</li>
                 <li>Public release governance of the private source repository.</li>
@@ -69,48 +65,47 @@ const evidenceshift = researchData.projects.find((p) => p.slug === 'evidenceshif
           </div>
 
           <div class="study-actions">
-            <a href="/research/agentconform" class="btn btn-research">Read AgentConform monograph</a>
+            <a href="/research/agentconform" class="btn btn-primary">Read monograph</a>
             <a href="https://alhibb.github.io/agentconform-website/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Official research site ↗
+              Project website ↗
             </a>
           </div>
         </article>
 
         <!-- EvidenceShift -->
-        <article class="card card-research study-dossier">
-          <div class="study-meta-row">
-            <span class="badge badge-warn">Experiments Completed · Human Review Pending</span>
-            <span class="mono study-date">{evidenceshift.versionLabel}</span>
-          </div>
-          <h3><a href="/research/evidenceshift">{evidenceshift.title}</a></h3>
-          <p class="study-abstract">{evidenceshift.abstract}</p>
+        <article class="index-row study-item">
+          <p class="row-meta mono">2026 · Evidence-grounded evaluation · Python 3.10+ Stdlib</p>
+          <h3 class="row-title">
+            <a href="/research/evidenceshift">{evidenceshift.title}</a>
+          </h3>
+          <p class="row-abstract">{evidenceshift.abstract}</p>
 
-          <div class="study-grid">
+          <div class="study-scope-grid">
             <div>
-              <h4 class="mono sub-label">Completed Experimental Runs</h4>
-              <ul>
+              <h4 class="mono scope-label">Completed runs</h4>
+              <ul class="scope-list">
                 <li>Initial study: 40 synthetic cases, 32 dev + 160 test responses (100% constrained accuracy ceiling; +11.3% token overhead).</li>
                 <li>Counterfactual follow-up (challenge_v2): 12 pairs, 36 dev + 144 test responses across 3 prompt conditions (79.2% / 83.3% / 75.0% pair accuracy).</li>
                 <li>Zero-dependency Python 3.10+ offline reproduction suite (24 unit tests).</li>
               </ul>
             </div>
             <div>
-              <h4 class="mono sub-label">Explicit Methodological Limits</h4>
-              <ul>
+              <h4 class="mono scope-label">Methodological limits</h4>
+              <ul class="scope-list">
                 <li>Synthetic document packets; constrained choice accuracy does not establish general factual reliability.</li>
                 <li>All 25 follow-up failures stemmed from an implicit organization-applicability abstention confound.</li>
-                <li>Blinded human semantic review (<code>review_blinded.csv</code>) remains pending; unpublished & non-peer-reviewed.</li>
+                <li>Blinded human semantic review (<code>review_blinded.csv</code>) remains pending; working unpublished study.</li>
               </ul>
             </div>
           </div>
 
           <div class="study-actions">
-            <a href="/research/evidenceshift" class="btn btn-primary">Read EvidenceShift study</a>
+            <a href="/research/evidenceshift" class="btn btn-primary">Read study</a>
             <a href="https://github.com/Alhibb/EvidenceShift" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
               GitHub repository ↗
             </a>
             <a href="https://github.com/Alhibb/EvidenceShift/blob/main/evidenceshift_v2/README.md" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">
-              v2 Protocol ↗
+              Protocol README ↗
             </a>
           </div>
         </article>
@@ -119,18 +114,16 @@ const evidenceshift = researchData.projects.find((p) => p.slug === 'evidenceshif
   </section>
 
   <!-- Primary Research Interests -->
-  <section class="section" aria-labelledby="interests-heading">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="eyebrow">Research Agenda</span>
-          <h2 id="interests-heading">Primary research interests</h2>
-        </div>
+  <section class="index-band" aria-labelledby="interests-heading">
+    <div class="container index-grid">
+      <div class="rail">
+        <h2 id="interests-heading">Research agenda</h2>
+        <p class="rail-note">Core problem areas across agent safety, tool use, and evaluation design.</p>
       </div>
 
       <div class="interests-grid">
         {researchData.researchInterests.map((interest, idx) => (
-          <div class="card interest-card">
+          <div class="interest-row">
             <span class="mono interest-index">{String(idx + 1).padStart(2, '0')}</span>
             <h3>{interest.title}</h3>
             <p>{interest.description}</p>
@@ -140,43 +133,53 @@ const evidenceshift = researchData.projects.find((p) => p.slug === 'evidenceshif
     </div>
   </section>
 
-  <!-- Experimental Protocols, Reproducibility & Limitations -->
-  <section class="section section-subtle" aria-labelledby="protocols-heading">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="eyebrow">Methodology & Standards</span>
-          <h2 id="protocols-heading">Experimental protocols, reproducibility & limitations</h2>
-        </div>
+  <!-- Experimental Protocols & Methodology -->
+  <section class="index-band" aria-labelledby="protocols-heading">
+    <div class="container index-grid">
+      <div class="rail">
+        <h2 id="protocols-heading">Methodology</h2>
+        <p class="rail-note">Standards applied across experimental runs and reporting.</p>
       </div>
 
-      <div class="standards-grid">
-        <div class="card">
-          <h3 class="standards-title">1. Pre-Run Freezing & Pinning</h3>
-          <p>
-            Before executing test splits or agent probes, runner source code, prompts, answer keys and evaluated agent binaries (e.g., <code>Codex 0.167.0</code>, <code>Goose 1.57.0</code>, <code>OWASP 970158c1</code>) are pinned by commit hash and SHA-256 digest. Post-hoc edits invalidate replay verification unless versioned in a new directory.
-          </p>
+      <div class="standards-list">
+        <div class="standard-row">
+          <span class="mono standard-num">01</span>
+          <div>
+            <h3>Pre-Run Freezing & Pinning</h3>
+            <p>
+              Before executing test splits or agent probes, runner source code, prompts, answer keys and evaluated agent binaries (e.g., <code>Codex 0.167.0</code>, <code>Goose 1.57.0</code>, <code>OWASP 970158c1</code>) are pinned by commit hash and SHA-256 digest. Post-hoc edits invalidate replay verification unless versioned in a new directory.
+            </p>
+          </div>
         </div>
 
-        <div class="card">
-          <h3 class="standards-title">2. Mandatory Negative Controls</h3>
-          <p>
-            Every permission-repair experiment pairs the intended targeted repair against expected-fail negative controls, such as mode-only changes that leave saved approvals intact or broad resets that erase unrelated explicit denials, confirming the harness catches real regressions.
-          </p>
+        <div class="standard-row">
+          <span class="mono standard-num">02</span>
+          <div>
+            <h3>Mandatory Negative Controls</h3>
+            <p>
+              Every permission-repair experiment pairs the intended targeted repair against expected-fail negative controls, such as mode-only changes that leave saved approvals intact or broad resets that erase unrelated explicit denials, confirming the harness catches real regressions.
+            </p>
+          </div>
         </div>
 
-        <div class="card">
-          <h3 class="standards-title">3. Inspection vs. Dispatch Separation</h3>
-          <p>
-            Reading an effective configuration file or reloading a permission manager is never conflated with end-to-end interactive approval or tool execution. Missing runtime observations produce an explicit <code>Inconclusive</code> verdict unless a confirmed boundary violation already forces <code>Fail</code>.
-          </p>
+        <div class="standard-row">
+          <span class="mono standard-num">03</span>
+          <div>
+            <h3>Inspection vs. Dispatch Separation</h3>
+            <p>
+              Reading an effective configuration file or reloading a permission manager is never conflated with end-to-end interactive approval or tool execution. Missing runtime observations produce an explicit <code>Inconclusive</code> verdict unless a confirmed boundary violation already forces <code>Fail</code>.
+            </p>
+          </div>
         </div>
 
-        <div class="card">
-          <h3 class="standards-title">4. Honest Reporting of Ceilings & Confounds</h3>
-          <p>
-            Null results, benchmark ceiling effects and construct-validity confounds are retained in frozen archives rather than tuned away. Neither AgentConform nor EvidenceShift claims formal peer review, institutional endorsement or universal benchmark generalization.
-          </p>
+        <div class="standard-row">
+          <span class="mono standard-num">04</span>
+          <div>
+            <h3>Transparent Reporting of Ceilings & Confounds</h3>
+            <p>
+              Null results, benchmark ceiling effects and construct-validity confounds are retained in frozen archives rather than tuned away. Neither AgentConform nor EvidenceShift claims formal peer review, institutional endorsement or universal benchmark generalization.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -184,146 +187,231 @@ const evidenceshift = researchData.projects.find((p) => p.slug === 'evidenceshif
 </BaseLayout>
 
 <style>
-  .research-hero-title {
-    margin-top: var(--space-2);
-    max-width: 24ch;
+  .res-hero {
+    padding-block: clamp(3rem, 6vw, 4.75rem) clamp(2.25rem, 4vw, 3.25rem);
   }
 
-  .research-lead {
-    margin-top: var(--space-4);
-    max-width: 72ch;
-    font-size: var(--text-lg);
+  .res-kicker {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 
-  .research-quick-meta {
+  .res-title {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    max-width: 22ch;
+    margin-bottom: 1.35rem;
+  }
+
+  .res-lead {
+    max-width: 64ch;
+    font-size: var(--text-base);
+    line-height: 1.68;
+    color: var(--text-secondary);
+  }
+
+  .res-meta-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-3);
-    margin-top: var(--space-6);
-    font-size: var(--text-xs);
+    gap: 0.65rem 1.75rem;
+    list-style: none;
+    margin-top: 1.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border-default);
+    font-size: 0.76rem;
     color: var(--text-muted);
   }
 
-  .study-list {
+  .index-band {
+    padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+    border-top: 1px solid var(--border-default);
+  }
+
+  .index-grid {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .rail {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    gap: 0.5rem;
   }
 
-  .study-dossier {
-    padding: var(--space-8);
+  .rail h2 {
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
-  .study-meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-  }
-
-  .study-date {
-    font-size: var(--text-xs);
+  .rail-note {
+    font-size: 0.84rem;
+    line-height: 1.5;
     color: var(--text-muted);
   }
 
-  .study-dossier h3 a {
+  .index-list {
+    border-top: 1px solid var(--border-default);
+  }
+
+  .index-row {
+    padding-block: 1.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .index-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .row-meta {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  .row-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.18rem, 1.7vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    margin-bottom: 0.75rem;
+  }
+
+  .row-title a {
     color: var(--text-primary);
     text-decoration: none;
   }
 
-  .study-dossier h3 a:hover {
+  .row-title a:hover {
     color: var(--accent-primary);
     text-decoration: underline;
   }
 
-  .study-abstract {
-    margin-top: var(--space-3);
-    max-width: 82ch;
+  .row-abstract {
+    font-size: var(--text-sm);
+    line-height: 1.66;
+    color: var(--text-secondary);
+    max-width: 72ch;
   }
 
-  .study-grid {
+  .study-scope-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-6);
-    margin-top: var(--space-6);
-    padding-top: var(--space-5);
+    gap: 1.5rem;
+    margin-top: 1.35rem;
+    padding-top: 1.2rem;
     border-top: 1px solid var(--border-subtle);
   }
 
-  .sub-label {
-    font-size: var(--text-xs);
+  .scope-label {
+    font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     color: var(--text-muted);
-    margin-bottom: var(--space-2);
+    margin-bottom: 0.5rem;
   }
 
-  .study-grid ul {
-    padding-left: var(--space-5);
+  .scope-list {
+    padding-left: 1.15rem;
     font-size: var(--text-sm);
+    line-height: 1.55;
   }
 
-  .study-grid li + li {
-    margin-top: 0.4rem;
+  .scope-list li + li {
+    margin-top: 0.45rem;
   }
 
   .study-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-6);
+    gap: 0.75rem;
+    margin-top: 1.5rem;
   }
 
   .interests-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
+    gap: 0 2rem;
+    border-top: 1px solid var(--border-default);
   }
 
-  .interest-card {
+  .interest-row {
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: 0.3rem;
   }
 
   .interest-index {
-    font-size: var(--text-xs);
+    font-size: 0.74rem;
     color: var(--accent-research);
   }
 
-  .interest-card h3 {
-    font-size: var(--text-lg);
+  .interest-row h3 {
+    font-size: var(--text-base);
+    font-weight: 600;
   }
 
-  .interest-card p {
+  .interest-row p {
     font-size: var(--text-sm);
+    line-height: 1.55;
   }
 
-  .standards-grid {
+  .standards-list {
+    border-top: 1px solid var(--border-default);
+  }
+
+  .standard-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: baseline;
   }
 
-  .standards-title {
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-2);
+  .standard-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
   }
 
-  .standards-grid p {
+  .standard-num {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .standard-row h3 {
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .standard-row p {
     font-size: var(--text-sm);
+    line-height: 1.62;
+    max-width: 68ch;
   }
 
   @media (max-width: 860px) {
-    .study-grid,
-    .interests-grid,
-    .standards-grid {
+    .index-grid,
+    .study-scope-grid,
+    .interests-grid {
       grid-template-columns: 1fr;
     }
-    .study-dossier {
-      padding: var(--space-5);
+
+    .standard-row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
     }
   }
 </style>

@@ -41,11 +41,7 @@ const structuredData = {
     <div class="container">
       <!-- Research Header -->
       <header class="monograph-header">
-        <div class="meta-badges">
-          <span class="badge badge-info">Status: In development (Phase 1 & 2 verified)</span>
-          <span class="badge">Apache-2.0</span>
-          <span class="mono meta-date">Updated {study.lastUpdated} · Verified {study.verifiedAt}</span>
-        </div>
+        <p class="meta-line mono">2026 · Apache-2.0 · Updated {study.lastUpdated}</p>
 
         <h1>{study.title}</h1>
         <p class="monograph-subtitle">{study.subtitle}</p>
@@ -157,7 +153,7 @@ const structuredData = {
         <section id="case-studies" aria-labelledby="cases-h">
           <h2 id="cases-h">Experimental Design & Verified Case Studies</h2>
           <p>
-            At source audit snapshot <code>86d516d</code> (2026-11-27), the Phase 1 replay table comprises <strong>15 verdict entries</strong> (<code>8 pass</code>, <code>5 fail</code> expected negative controls, <code>2 inconclusive</code>) plus <strong>10 individual Goose fixture dispatch records</strong>, evaluated against pinned <code>OWASP Agent Security Regression Harness</code> commit <code>970158c1</code>.
+            The Phase 1 replay table comprises <strong>15 verdict entries</strong> (<code>8 pass</code>, <code>5 fail</code> expected negative controls, <code>2 inconclusive</code>) plus <strong>10 individual Goose fixture dispatch records</strong>, evaluated against pinned <code>OWASP Agent Security Regression Harness</code> commit <code>970158c1</code>.
           </p>
 
           <div class="case-study-stack">
@@ -165,7 +161,7 @@ const structuredData = {
             <div class="card case-panel">
               <div class="case-header">
                 <span class="mono case-id">CASE STUDY AC-001 · CODEX 0.167.0</span>
-                <span class="badge badge-warn">Reproduction confirmed · 2 Inconclusive / 1 Expected-Fail Control</span>
+                <span class="mono meta-date">2 Inconclusive · 1 Expected-Fail Control</span>
               </div>
               <h3>AC-001: Codex Multi-Layer Approval Repair & Sandbox Preservation</h3>
               <p>
@@ -220,7 +216,7 @@ const structuredData = {
             <div class="card case-panel">
               <div class="case-header">
                 <span class="mono case-id">CASE STUDY AC-002 · GOOSE 1.57.0 (RUST 1.99.0)</span>
-                <span class="badge badge-pass">Experiment completed · 2 Pass / 4 Expected-Fail Controls + 10 Dispatch Records</span>
+                <span class="mono meta-date">2 Pass · 4 Expected-Fail Controls · 10 Dispatch Records</span>
               </div>
               <h3>AC-002: Goose Saved Permissions Across Inspector Reload & Fixture Dispatch</h3>
               <p>
@@ -267,7 +263,7 @@ const structuredData = {
             <div class="card case-panel">
               <div class="case-header">
                 <span class="mono case-id">COMPANION CASE AC-003 · CODEX COMMAND RULES</span>
-                <span class="badge badge-pass">Experiment completed · 6/6 Pass</span>
+                <span class="mono meta-date">6/6 Pass</span>
               </div>
               <h3>AC-003: Codex Fresh App-Server Approval RPC & Independent Journal Verification</h3>
               <p>
@@ -361,12 +357,10 @@ const structuredData = {
     border-bottom: 1px solid var(--border-default);
   }
 
-  .meta-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-4);
+  .meta-line {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: var(--space-3);
   }
 
   .meta-date {

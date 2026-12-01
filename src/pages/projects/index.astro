@@ -24,15 +24,15 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
   ogImage="/og/projects.svg"
   breadcrumbs={[{ label: 'Projects' }]}
 >
-  <section class="section arch-backdrop">
+  <!-- Editorial Hero + Underline Category Filter -->
+  <section class="proj-hero">
     <div class="container">
-      <span class="eyebrow">Applied Engineering</span>
-      <h1 style="margin-top: 0.35rem;">Engineering projects & case studies</h1>
-      <p class="lead">
+      <p class="proj-kicker mono">Applied Engineering</p>
+      <h1 class="proj-title">Engineering projects & case studies</h1>
+      <p class="proj-lead">
         Selected systems built with an emphasis on verifiable state transitions, clear architectural boundaries and honest documentation of current capabilities versus roadmap items.
       </p>
 
-      <!-- Modern Segmented Category Filter Bar -->
       <div class="category-bar" role="toolbar" aria-label="Filter projects by engineering category">
         {categories.map((cat, idx) => (
           <button
@@ -45,19 +45,52 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
           </button>
         ))}
       </div>
+    </div>
+  </section>
 
-      <!-- Case Study Projects with Visual Headers -->
-      <h2 class="sub-section-title">Deep-dive case studies</h2>
-      <div class="projects-grid" id="case-study-grid">
+  <!-- Deep-Dive Case Studies -->
+  <section class="index-band" aria-labelledby="case-studies-heading">
+    <div class="container index-grid">
+      <div class="rail">
+        <h2 id="case-studies-heading">Case studies</h2>
+        <p class="rail-note">Production applications, architectural tradeoffs, and verification harnesses.</p>
+      </div>
+
+      <div class="index-list" id="case-study-grid">
         {caseStudies.map((project) => {
           const heroShot = project.screenshots[0];
           const isDiagram = !!heroShot && /architecture|diagram/i.test(heroShot.src);
           return (
-            <article class="card card-interactive proj-card" data-category={project.category}>
+            <article
+              class:list={['index-row', 'project-entry', 'proj-card', { 'has-media': !!heroShot }]}
+              data-category={project.category}
+            >
+              <div class="project-content">
+                <p class="row-meta mono">
+                  {project.year}{project.recognitionBadge ? ` · ${project.recognitionBadge}` : ''}
+                </p>
+                <h3 class="row-title">
+                  <a href={`/projects/${project.slug}`}>{project.title}</a>
+                </h3>
+                <p class="row-tagline">{project.tagline}</p>
+                <p class="row-desc">{project.overview}</p>
+                <p class="row-stack mono">{project.techStack.join(' · ')}</p>
+
+                <div class="action-links">
+                  <a href={`/projects/${project.slug}`}>Read full case study →</a>
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                  )}
+                  {project.repoUrl && !project.repoNote && (
+                    <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  )}
+                </div>
+              </div>
+
               {heroShot && (
                 <a
                   href={`/projects/${project.slug}`}
-                  class:list={['proj-visual-banner', { 'proj-banner-diagram': isDiagram }]}
+                  class:list={['proj-thumb', { 'proj-banner-diagram': isDiagram }]}
                   tabindex="-1"
                   aria-hidden="true"
                 >
@@ -70,70 +103,37 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
                       height={heroShot.height}
                       loading="lazy"
                       decoding="async"
-                      class="proj-banner-img"
                     />
                   </picture>
                 </a>
               )}
-
-              <div class="proj-card-content">
-                <div class="proj-meta">
-                  <span class="badge">{project.category}</span>
-                  {project.recognitionBadge ? (
-                    <span class="badge badge-pass">{project.recognitionBadge}</span>
-                  ) : (
-                    <span class="mono proj-year">{project.year}</span>
-                  )}
-                </div>
-
-                <h3><a href={`/projects/${project.slug}`}>{project.title}</a></h3>
-                <p class="proj-tagline">{project.tagline}</p>
-                <p class="proj-desc">{project.overview}</p>
-
-                <ul class="tag-list" aria-label="Technology stack">
-                  {project.techStack.map((tech) => (
-                    <li class="tag">{tech}</li>
-                  ))}
-                </ul>
-
-                <div class="proj-links">
-                  <a href={`/projects/${project.slug}`} class="primary-card-link">Read full case study →</a>
-                  <div class="ext-links">
-                    {project.liveUrl && (
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-                    )}
-                    {project.repoUrl && !project.repoNote && (
-                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    )}
-                  </div>
-                </div>
-              </div>
             </article>
           );
         })}
       </div>
+    </div>
+  </section>
 
-      <!-- Additional Selected Work & Initiatives -->
-      <h2 class="sub-section-title" style="margin-top: 3rem;">Additional selected work & initiatives</h2>
-      <div class="secondary-grid" id="secondary-grid">
+  <!-- Additional Selected Work & Initiatives -->
+  <section class="index-band" aria-labelledby="additional-heading">
+    <div class="container index-grid">
+      <div class="rail">
+        <h2 id="additional-heading">Additional work</h2>
+        <p class="rail-note">Applied ML experiments, client integrations, and curriculum prototypes.</p>
+      </div>
+
+      <div class="index-list" id="secondary-grid">
         {additionalWork.map((project) => (
-          <article class="card proj-secondary-card proj-card" data-category={project.category}>
-            <div class="proj-meta">
-              <span class="badge">{project.category}</span>
-              <span class:list={['badge', project.status === 'in_development' ? 'badge-warn' : 'badge-info']}>
-                {project.statusLabel}
-              </span>
+          <article class="index-row project-entry proj-card" data-category={project.category}>
+            <div class="add-head">
+              <h3 class="row-title">{project.title}</h3>
+              <span class="mono row-year">{project.year}</span>
             </div>
-            <h3>{project.title}</h3>
-            <p class="proj-tagline">{project.tagline}</p>
-            <p class="proj-desc">{project.overview}</p>
-            <ul class="tag-list">
-              {project.techStack.map((tech) => (
-                <li class="tag">{tech}</li>
-              ))}
-            </ul>
+            <p class="row-tagline">{project.tagline}</p>
+            <p class="row-desc">{project.overview}</p>
+            <p class="row-stack mono">{project.techStack.join(' · ')}</p>
             {(project.repoUrl || project.liveUrl) && (
-              <div class="proj-links">
+              <div class="action-links">
                 {project.repoUrl && (
                   <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Repository ↗</a>
                 )}
@@ -145,7 +145,9 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
           </article>
         ))}
       </div>
+    </div>
 
+    <div class="container">
       <p id="projects-empty" class="empty-msg mono" hidden>
         No projects in this category view. Select "All" to view every project.
       </p>
@@ -170,7 +172,10 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
           cards.forEach(function (card) {
             var match = selected === 'All' || card.getAttribute('data-category') === selected;
             card.hidden = !match;
-            if (match) visible += 1;
+            if (match) {
+              card.setAttribute('data-reveal', 'visible');
+              visible += 1;
+            }
           });
           if (emptyMsg) emptyMsg.hidden = visible > 0;
         });
@@ -180,37 +185,56 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
 </BaseLayout>
 
 <style>
-  .lead {
-    margin-top: var(--space-3);
-    max-width: 68ch;
-    font-size: var(--text-lg);
+  .proj-hero {
+    padding-block: clamp(3rem, 6vw, 4.75rem) clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .proj-kicker {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .proj-title {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    max-width: 22ch;
+    margin-bottom: 1.25rem;
+  }
+
+  .proj-lead {
+    max-width: 64ch;
+    font-size: var(--text-base);
+    line-height: 1.68;
+    color: var(--text-secondary);
   }
 
   .category-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-block: var(--space-6) var(--space-8);
-    padding: 0.35rem;
-    border-radius: var(--radius-lg);
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--border-default);
-    width: fit-content;
+    gap: 0.25rem 0.95rem;
+    margin-top: 2rem;
+    border-bottom: 1px solid var(--border-default);
   }
 
   .cat-chip {
-    min-height: 34px;
-    padding: 0.32rem 0.78rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
+    min-height: 38px;
+    padding: 0.45rem 0;
+    margin-bottom: -1px;
+    border: none;
+    border-bottom: 2px solid transparent;
     background-color: transparent;
     color: var(--text-secondary);
     font-family: var(--font-heading);
-    font-size: var(--text-xs);
-    font-weight: 550;
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
-    transition: background-color var(--duration-micro) var(--ease-standard),
-                color var(--duration-micro) var(--ease-standard),
+    transition: color var(--duration-micro) var(--ease-standard),
                 border-color var(--duration-micro) var(--ease-standard);
   }
 
@@ -219,144 +243,198 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
   }
 
   .cat-chip.is-active {
-    background-color: var(--bg-elevated);
-    border-color: var(--border-default);
-    box-shadow: var(--shadow-sm);
     color: var(--text-primary);
-    font-weight: 650;
+    font-weight: 600;
+    border-bottom-color: var(--text-primary);
   }
 
-  .sub-section-title {
-    font-size: var(--text-xl);
-    margin-bottom: var(--space-5);
+  .index-band {
+    padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+    border-top: 1px solid var(--border-default);
   }
 
-  .projects-grid {
+  .index-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
   }
 
-  .proj-card:not(.proj-secondary-card) {
-    padding: 0;
-    overflow: hidden;
+  .rail {
     display: flex;
     flex-direction: column;
+    gap: 0.5rem;
   }
 
-  .proj-visual-banner {
+  .rail h2 {
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .rail-note {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .index-list {
+    border-top: 1px solid var(--border-default);
+  }
+
+  .index-row {
+    padding-block: 1.65rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .index-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .project-entry.has-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .row-meta {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .add-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .row-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.12rem, 1.5vw, 1.28rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    margin-bottom: 0.45rem;
+  }
+
+  .add-head .row-title {
+    margin-bottom: 0;
+  }
+
+  .row-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .row-title a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .row-year {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .row-tagline {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+    max-width: 68ch;
+  }
+
+  .row-desc {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.62;
+    max-width: 68ch;
+  }
+
+  .row-stack {
+    margin-top: 0.7rem;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .action-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .action-links a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    text-decoration: none;
+  }
+
+  .action-links a:hover {
+    text-decoration: underline;
+  }
+
+  .proj-thumb {
     display: block;
-    aspect-ratio: 16 / 7;
-    background-color: var(--bg-secondary);
-    border-bottom: 1px solid var(--border-default);
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
     overflow: hidden;
+    background-color: var(--bg-secondary);
+    text-decoration: none;
   }
 
-  .proj-banner-img {
+  .proj-thumb picture,
+  .proj-thumb img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top center;
     display: block;
   }
 
-  .proj-banner-diagram {
+  .proj-thumb img {
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .proj-thumb:hover img {
+    transform: scale(1.02);
+  }
+
+  .proj-thumb.proj-banner-diagram {
     background-color: var(--bg-elevated);
   }
 
-  .proj-banner-diagram .proj-banner-img {
+  .proj-thumb.proj-banner-diagram img {
     object-fit: contain;
     object-position: center;
     padding: 0.65rem;
   }
 
-  .proj-card-content {
-    padding: var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    flex: 1;
-  }
-
-  .secondary-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .proj-secondary-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .proj-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .proj-year {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-
-  .proj-card h3 a {
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-
-  .proj-card h3 a:hover {
-    color: var(--accent-primary);
-  }
-
-  .proj-tagline {
-    font-size: var(--text-sm);
-    color: var(--text-primary);
-    font-weight: 500;
-  }
-
-  .proj-desc {
-    font-size: var(--text-sm);
-    flex: 1;
-  }
-
-  .proj-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--border-subtle);
-    font-family: var(--font-heading);
-    font-size: var(--text-xs);
-    font-weight: 600;
-  }
-
-  .ext-links {
-    display: flex;
-    gap: var(--space-3);
-  }
-
   .empty-msg {
-    margin-top: var(--space-6);
+    margin-top: 1.5rem;
     color: var(--text-muted);
     font-size: var(--text-sm);
   }
 
-  @media (max-width: 960px) {
-    .secondary-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  @media (max-width: 820px) {
-    .projects-grid,
-    .secondary-grid {
+  @media (max-width: 860px) {
+    .index-grid,
+    .project-entry.has-media {
       grid-template-columns: 1fr;
+    }
+
+    .proj-thumb {
+      max-width: 340px;
     }
   }
 </style>
