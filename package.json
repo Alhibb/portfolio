@@ -6,6 +6,9 @@
   "description": "Personal engineering and independent research website for Ibrahim Rabiu (Alhibb).",
   "author": "Ibrahim Rabiu <alhibb01@gmail.com>",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "node scripts/astro-cli.mjs dev",
     "build": "node scripts/validate-content.mjs && node scripts/astro-cli.mjs build && node scripts/check-links.mjs",
