@@ -44,7 +44,6 @@ const collaborationAreas = [
         <ul class="areas-list">
           {collaborationAreas.map((area) => (
             <li class="card area-pill">
-              <span class="area-dot" aria-hidden="true"></span>
               <span>{area}</span>
             </li>
           ))}
@@ -144,7 +143,7 @@ const collaborationAreas = [
           if (errEl) errEl.hidden = true;
           var topic = topicEl.value;
           var sender = nameEl.value.trim();
-          var subject = '[' + topic + '] Inquiry' + (sender ? ' — ' + sender : '');
+          var subject = '[' + topic + '] Inquiry' + (sender ? ' - ' + sender : '');
           var href =
             'mailto:alhibb01@gmail.com?subject=' +
             encodeURIComponent(subject) +
@@ -218,14 +217,6 @@ const collaborationAreas = [
     gap: 0.55rem;
     font-size: var(--text-sm);
     color: var(--text-primary);
-  }
-
-  .area-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--accent-research);
-    flex-shrink: 0;
   }
 
   .social-grid {

@@ -8,7 +8,7 @@ verifiedAt: "2026-11-30"
 status: "draft"
 visibility: "draft"
 noteKind: "Protocol & Reproducibility Note"
-provenanceNotice: "Internal draft governance test fixture—must never render publicly."
+provenanceNotice: "Internal draft governance test fixture; must never render publicly."
 sourceUrl: "https://alhibb.devclans.org.ng/"
 tags: ["DraftTest"]
 ---

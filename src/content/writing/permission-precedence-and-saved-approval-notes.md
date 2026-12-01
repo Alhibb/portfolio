@@ -14,7 +14,7 @@ tags: ["Permission Safety", "Codex", "Goose", "OWASP Harness"]
 relatedSlugs: ["evidenceshift-protocol-and-ceiling-notes"]
 citations:
   - id: "1"
-    text: "Stay-Safe Issue #109 — Accepted Codex safety report challenges and PR #120 regression fixes."
+    text: "Stay-Safe Issue #109: Accepted Codex safety report challenges and PR #120 regression fixes."
     url: "https://github.com/chalkbadger/stay-safe/issues/109"
   - id: "2"
     text: "AgentConform Public Evidence Manifest v1.0.0 (asOfDate 2026-11-27)."
@@ -34,7 +34,7 @@ $$
 \text{ValidRepair}(C, C') \iff I(C') \;\land\; P(C, C')
 $$
 
-Whenever $I(C')$ holds but $P(C, C')$ fails—or when an observation surface omits interactive approval verification—treating syntax validity as a pass masks real regressions.
+Whenever $I(C')$ holds but $P(C, C')$ fails, or when an observation surface omits interactive approval verification, treating syntax validity as a pass masks real regressions.
 
 ## Case 1: Higher-Layer Sandbox Advice Overriding a Read-Only Profile
 

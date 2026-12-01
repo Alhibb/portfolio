@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Alhibb Portfolio V2.0 — Modern Architectural Design System
-   Inspired by Linear, Vercel, Anthropic, Stripe & shadcn/ui.
+   Alhibb Portfolio V2.0 — Swiss Editorial Design System
+   Inspired by Paco Coursey, Lee Robinson, Emil Kowalski & Stripe Press.
    Validated for WCAG 2.2 AA contrast in both Dark and Light themes.
    ========================================================================== */
 
@@ -8,35 +8,38 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Layered Architectural Surfaces */
-  --bg-primary: #0B1018;
-  --bg-secondary: #0F1622;
-  --bg-elevated: #141D2B;
-  --bg-panel: #182232;
-  --bg-subtle-hover: #1E2A3D;
+  /* True-Neutral Obsidian Surfaces */
+  --bg-primary: #0E0E10;
+  --bg-secondary: #141417;
+  --bg-elevated: #18181B;
+  --bg-panel: #1C1C20;
+  --bg-subtle-hover: #222227;
 
   /* Foreground / Ink */
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --text-muted: #8896AB;
-  --text-on-accent: #080D14;
+  --text-primary: #EDEDEF;
+  --text-secondary: #A1A1AA;
+  --text-muted: #8E8E98;
+  --text-on-accent: #0E0E10;
+  --btn-ink-bg: #EDEDEF;
+  --btn-ink-bg-hover: #FFFFFF;
+  --btn-ink-fg: #0E0E10;
 
-  /* Hairline Borders & Specular Highlights */
-  --border-default: #222E40;
-  --border-strong: #33445E;
-  --border-subtle: #192332;
-  --surface-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  /* Hairline Borders */
+  --border-default: #27272A;
+  --border-strong: #3F3F46;
+  --border-subtle: #1D1D21;
+  --surface-highlight: none;
 
   /* Brand & Research Accents */
-  --accent-primary: #8BAAF5;
-  --accent-primary-hover: #A6BFFA;
-  --accent-primary-tint: rgba(139, 170, 245, 0.12);
-  --accent-primary-border: rgba(139, 170, 245, 0.32);
+  --accent-primary: #93B4FA;
+  --accent-primary-hover: #B4CBFC;
+  --accent-primary-tint: rgba(147, 180, 250, 0.10);
+  --accent-primary-border: rgba(147, 180, 250, 0.35);
 
   --accent-research: #69D6AB;
   --accent-research-hover: #86E2BE;
-  --accent-research-tint: rgba(105, 214, 171, 0.12);
-  --accent-research-border: rgba(105, 214, 171, 0.32);
+  --accent-research-tint: rgba(105, 214, 171, 0.10);
+  --accent-research-border: rgba(105, 214, 171, 0.35);
 
   /* Semantic Status */
   --status-pass: #69D6AB;
@@ -51,57 +54,60 @@
   --status-fail-bg: rgba(252, 165, 165, 0.11);
   --status-fail-border: rgba(252, 165, 165, 0.3);
 
-  --status-info: #8BAAF5;
-  --status-info-bg: rgba(139, 170, 245, 0.11);
-  --status-info-border: rgba(139, 170, 245, 0.3);
+  --status-info: #93B4FA;
+  --status-info-bg: rgba(147, 180, 250, 0.11);
+  --status-info-border: rgba(147, 180, 250, 0.3);
 
-  /* Modern Layered Elevation */
-  --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.045), 0 2px 6px rgba(2, 6, 14, 0.32);
-  --shadow-card-hover: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 10px 28px -6px rgba(2, 6, 14, 0.55);
-  --shadow-sm: 0 1px 2px rgba(2, 6, 12, 0.35);
-  --shadow-md: 0 8px 24px rgba(2, 6, 12, 0.45);
-  --shadow-overlay: 0 20px 48px rgba(2, 6, 12, 0.7);
+  /* Restrained Elevation */
+  --shadow-card: none;
+  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.6);
 
-  /* Backdrop & Grid */
-  --header-bg: rgba(11, 16, 24, 0.82);
-  --nav-pill-bg: rgba(20, 29, 43, 0.85);
-  --code-bg: #0D131D;
-  --grid-line: rgba(139, 170, 245, 0.055);
-  --hero-glow: radial-gradient(900px 420px at 50% -80px, rgba(139, 170, 245, 0.10), rgba(105, 214, 171, 0.04) 45%, transparent 75%);
+  /* Header & Surfaces */
+  --header-bg: rgba(14, 14, 16, 0.94);
+  --nav-pill-bg: transparent;
+  --code-bg: #141417;
+  --grid-line: transparent;
+  --hero-glow: none;
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Layered Architectural Surfaces */
+  /* Warm Archival Paper Surfaces */
   --bg-primary: #FAFAF8;
-  --bg-secondary: #F2F4F7;
+  --bg-secondary: #F3F2EE;
   --bg-elevated: #FFFFFF;
-  --bg-panel: #F8FAFC;
-  --bg-subtle-hover: #EAEEF3;
+  --bg-panel: #F7F6F2;
+  --bg-subtle-hover: #ECEAE4;
 
   /* Foreground / Ink */
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #526075;
+  --text-primary: #141413;
+  --text-secondary: #4B4A45;
+  --text-muted: #66655F;
   --text-on-accent: #FFFFFF;
+  --btn-ink-bg: #141413;
+  --btn-ink-bg-hover: #2C2C2A;
+  --btn-ink-fg: #FAFAF8;
 
-  /* Hairline Borders & Specular Highlights */
-  --border-default: #E1E6ED;
-  --border-strong: #C5CEDB;
-  --border-subtle: #EAEFF4;
-  --surface-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  /* Hairline Borders */
+  --border-default: #E4E2DC;
+  --border-strong: #CCCAC2;
+  --border-subtle: #ECEAE4;
+  --surface-highlight: none;
 
   /* Brand & Research Accents */
-  --accent-primary: #2447B2;
-  --accent-primary-hover: #1B378E;
-  --accent-primary-tint: rgba(36, 71, 178, 0.08);
-  --accent-primary-border: rgba(36, 71, 178, 0.25);
+  --accent-primary: #1D4ED8;
+  --accent-primary-hover: #1E40AF;
+  --accent-primary-tint: rgba(29, 78, 216, 0.07);
+  --accent-primary-border: rgba(29, 78, 216, 0.28);
 
   --accent-research: #176B50;
   --accent-research-hover: #11523D;
   --accent-research-tint: rgba(23, 107, 80, 0.08);
-  --accent-research-border: rgba(23, 107, 80, 0.25);
+  --accent-research-border: rgba(23, 107, 80, 0.28);
 
   /* Semantic Status */
   --status-pass: #176B50;
@@ -116,23 +122,23 @@
   --status-fail-bg: rgba(185, 28, 28, 0.07);
   --status-fail-border: rgba(185, 28, 28, 0.25);
 
-  --status-info: #2447B2;
-  --status-info-bg: rgba(36, 71, 178, 0.08);
-  --status-info-border: rgba(36, 71, 178, 0.25);
+  --status-info: #1D4ED8;
+  --status-info-bg: rgba(29, 78, 216, 0.08);
+  --status-info-border: rgba(29, 78, 216, 0.25);
 
-  /* Modern Layered Elevation */
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 14px 28px -6px rgba(15, 23, 42, 0.08);
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-overlay: 0 20px 48px rgba(15, 23, 42, 0.16);
+  /* Restrained Elevation */
+  --shadow-card: none;
+  --shadow-card-hover: 0 2px 10px rgba(20, 20, 19, 0.06);
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.05);
+  --shadow-md: 0 6px 20px rgba(20, 20, 19, 0.08);
+  --shadow-overlay: 0 16px 40px rgba(20, 20, 19, 0.14);
 
-  /* Backdrop & Grid */
-  --header-bg: rgba(250, 250, 248, 0.85);
-  --nav-pill-bg: rgba(241, 244, 248, 0.92);
-  --code-bg: #F3F5F8;
-  --grid-line: rgba(15, 23, 42, 0.045);
-  --hero-glow: radial-gradient(900px 420px at 50% -80px, rgba(36, 71, 178, 0.07), rgba(23, 107, 80, 0.04) 45%, transparent 75%);
+  /* Header & Surfaces */
+  --header-bg: rgba(250, 250, 248, 0.94);
+  --nav-pill-bg: transparent;
+  --code-bg: #F3F2EE;
+  --grid-line: transparent;
+  --hero-glow: none;
 }
 
 :root {
@@ -141,7 +147,7 @@
   --font-body: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Refined Fluid Typography Scale */
+  /* Fluid Editorial Typography Scale */
   --text-xs: clamp(0.75rem, 0.73rem + 0.06vw, 0.8125rem);
   --text-sm: clamp(0.8438rem, 0.82rem + 0.08vw, 0.9063rem);
   --text-base: clamp(0.95rem, 0.92rem + 0.12vw, 1.02rem);
@@ -166,18 +172,18 @@
   --space-24: 6rem;
 
   /* Layout Constraints */
-  --container-max: 78rem;     /* 1248px crisp modern width */
+  --container-max: 68rem;     /* 1088px crisp editorial grid */
   --reading-max: 46.5rem;     /* 744px */
 
-  /* Corner Radii (6-12px) */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
+  /* Restrained Corner Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
 
   /* Motion Timing */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --duration-micro: 140ms;
-  --duration-component: 220ms;
-  --duration-page: 240ms;
+  --duration-component: 200ms;
+  --duration-page: 220ms;
 }

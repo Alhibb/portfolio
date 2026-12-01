@@ -72,7 +72,7 @@
     "role": "Founder & Lead Systems Engineer",
     "intendedUsers": "Nigerian citizens, tenants, workers and small business owners seeking clear statutory grounding before consulting a qualified Nigerian lawyer.",
     "overview": "Hakkina ('My Right' in Hausa) is a Nigerian public-interest legal information platform designed to make verified statutory rights easier to navigate across everyday scenarios such as police encounters, employment disputes, tenancy and small-business compliance. Note: Hakkina is an independent civic legal-information product and is not associated with Mirath.",
-    "problemStatement": "Everyday legal questions in Nigeria depend heavily on jurisdiction—federal statutes, 36 state laws plus the FCT, customary rules and Sharia personal/civil provisions—while generic AI chatbots frequently hallucinate non-existent sections, confuse unpassed bills with enacted law or silently guess a user's location.",
+    "problemStatement": "Everyday legal questions in Nigeria depend heavily on jurisdiction (federal statutes, 36 state laws plus the FCT, customary rules and Sharia personal/civil provisions), while generic AI chatbots frequently hallucinate non-existent sections, confuse unpassed bills with enacted law or silently guess a user's location.",
     "architectureSummary": "Source-grounded retrieval and guided issue-exploration web application indexing verified Nigerian statutory pages with explicit source IDs, page citations, collection-status indicators and zero-account privacy defaults.",
     "architectureLayers": [
       {
@@ -110,7 +110,7 @@
       "Ask Hakkina free-form Q&A grounded in verified federal statutes (including FCCPA, NDPA 2023, Anti-Torture Act and Employees' Compensation Act) with exact page citations.",
       "Explicit 36-state + FCT selector with zero IP/name inference and transparent per-topic source counts.",
       "Chronological Letterhead Facts Summary generator producing clean printable A4 briefs for a Nigerian lawyer.",
-      "English interface alongside an experimental Hausa ('Hausa — Gwaji') interface toggle."
+      "English interface alongside an experimental Hausa ('Hausa: Gwaji') interface toggle."
     ],
     "plannedCapabilities": [
       "Expanded state-by-state statutory ingestion (e.g., state tenancy and magistrate rules currently marked 'Collection pending').",
@@ -123,7 +123,7 @@
     "screenshots": [],
     "liveUrl": "https://www.hakkina.ng/",
     "repoUrl": "https://github.com/Alhibb/hakkina",
-    "repoNote": "Canonical repository path; public read access may be restricted while statutory corpus verification is in beta—inspect the live deployment at www.hakkina.ng.",
+    "repoNote": "Canonical repository path; public read access may be restricted while statutory corpus verification is in beta; inspect the live deployment at www.hakkina.ng.",
     "sourceUrl": "https://www.hakkina.ng/",
     "verifiedAt": "2026-11-30",
     "status": "in_development",
@@ -163,7 +163,7 @@
     "engineeringDecisions": [
       "Strictly separated AI assistance from financial authority: AI drafts structured fields with source quotes, while humans and role-specific wallet signatures control every state transition and withdrawal.",
       "Kept sensitive trade documents and evidence blobs off-chain in R2, writing only salted cryptographic commitments to Monad testnet.",
-      "Built dual workspaces—a persisted local/sandbox rehearsal mode and a three-wallet Monad testnet contract mode—plus a deterministic parser fallback when Qwen is disabled."
+      "Built dual workspaces (a persisted local/sandbox rehearsal mode and a three-wallet Monad testnet contract mode), plus a deterministic parser fallback when Qwen is disabled."
     ],
     "implementationChallenges": [
       "Preventing stale state transitions across concurrent buyer/supplier approvals and enforcing cross-owner workspace isolation in Worker routes.",
@@ -179,7 +179,7 @@
       "End-to-end 100/90-bag delivery shortage rehearsal verified across persisted D1/R2 APIs, TypeScript strict checks and all 7 UI navigation views."
     ],
     "lessonsLearned": [
-      "Explicitly documenting contract and operational limits—such as advisory post-funding deadlines if an arbitrator becomes unavailable—communicates stronger engineering rigor than overstating testnet readiness."
+      "Explicitly documenting contract and operational limits, such as advisory post-funding deadlines if an arbitrator becomes unavailable, communicates stronger engineering rigor than overstating testnet readiness."
     ],
     "screenshots": [
       {
@@ -457,7 +457,7 @@
     "statusLabel": "Initiative in development",
     "role": "Founder & Curriculum Author",
     "intendedUsers": "Software engineers and students learning reproducible AI evaluation, agent permission safety and testing.",
-    "overview": "An educational initiative currently in development focused on teaching software engineers in Nigeria and globally how to test AI agents beyond happy-path demos—covering reproducible fixtures, negative controls, permission boundaries and evaluation pitfalls.",
+    "overview": "An educational initiative currently in development focused on teaching software engineers in Nigeria and globally how to test AI agents beyond happy-path demos, covering reproducible fixtures, negative controls, permission boundaries and evaluation pitfalls.",
     "problemStatement": "Most applied AI tutorials teach prompt chaining and rapid prototyping while omitting regression testing, configuration safety and construct validity.",
     "architectureSummary": "Hands-on lab modules and reproducible Python/TypeScript exercises (currently in curriculum development).",
     "architectureLayers": [],

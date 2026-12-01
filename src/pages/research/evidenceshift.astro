@@ -245,7 +245,7 @@ const structuredData = {
           <ul>
             <li><strong>Benchmark ceiling effect:</strong> The initial 40-case study hit 100% constrained decision accuracy in both test arms, demonstrating task saturation on two-document synthetic packets.</li>
             <li><strong>Synthetic data & constrained scoring:</strong> Every organization, date and policy packet is synthetic. Selecting the right multiple-choice option and status tag does not establish general free-form factual reliability.</li>
-            <li><strong>Exploratory follow-up & construct-validity confound:</strong> With only 12 counterfactual pair clusters, uncertainty intervals are strictly exploratory. Post-hoc inspection (<code>runs/test/error_audit.csv</code>) revealed all 25 scored failures (24 abstentions and 1 length-limit overrun) questioned whether unattributed packet documents governed the named organization—a dataset construct-validity lesson preserved without altering frozen labels.</li>
+            <li><strong>Exploratory follow-up & construct-validity confound:</strong> With only 12 counterfactual pair clusters, uncertainty intervals are strictly exploratory. Post-hoc inspection (<code>runs/test/error_audit.csv</code>) revealed all 25 scored failures (24 abstentions and 1 length-limit overrun) questioned whether unattributed packet documents governed the named organization, a dataset construct-validity lesson preserved without altering frozen labels.</li>
             <li><strong>Pending human semantic review:</strong> Blinded human annotation CSVs (<code>review_blinded.csv</code>) are generated and separated from private condition keys, but independent human semantic scoring has not yet been completed.</li>
             <li><strong>Unpublished status:</strong> Neither study has been peer reviewed or formally published, and the results never establish universal superiority or inferiority of any prompting strategy.</li>
           </ul>
@@ -275,7 +275,7 @@ const structuredData = {
             {study.references.map((ref) => (
               <li>
                 <span class="mono ref-id">[{ref.id}]</span> {ref.citation}{' '}
-                <a href={ref.url} target="_blank" rel="noopener noreferrer">Inspect on GitHub ↗</a> — <em>{ref.role}</em>
+                <a href={ref.url} target="_blank" rel="noopener noreferrer">Inspect on GitHub ↗</a> · <em>{ref.role}</em>
               </li>
             ))}
           </ul>

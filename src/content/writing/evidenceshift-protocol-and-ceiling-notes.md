@@ -8,7 +8,7 @@ verifiedAt: "2026-11-30"
 status: "published"
 visibility: "public"
 noteKind: "Protocol & Reproducibility Note"
-provenanceNotice: "Verified repository protocol summary derived directly from Alhibb/EvidenceShift (evidenceshift_v2/README.md and challenge_v2/README.md). Working experimental documentation—not a peer-reviewed publication."
+provenanceNotice: "Verified repository protocol summary derived directly from Alhibb/EvidenceShift (evidenceshift_v2/README.md and challenge_v2/README.md). Working experimental documentation, not a peer-reviewed publication."
 sourceUrl: "https://github.com/Alhibb/EvidenceShift/blob/main/evidenceshift_v2/README.md"
 tags: ["Python Stdlib", "Evaluation Protocol", "Bootstrap", "Construct Validity"]
 relatedSlugs: ["permission-precedence-and-saved-approval-notes"]
@@ -55,7 +55,7 @@ Because repeated orders and templated variants are dependent observations, resam
 
 | Study Split | Cases / Pairs | API Calls | Baseline | Generic Control | Evidence-Check | Primary Diagnostic |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| Initial Pilot | 40 cases (10 families) | 160 | 100.0% | — | 100.0% | Ceiling effect (+11.3% tokens) |
+| Initial Pilot | 40 cases (10 families) | 160 | 100.0% | n/a | 100.0% | Ceiling effect (+11.3% tokens) |
 | Challenge v2 | 12 counterfactual pairs | 144 | 79.2% | 83.3% | 75.0% | $\hat{\Delta}_{E-G} = -8.33\text{ pp}$ (`[-20.83, 0.0]`) |
 
 ## Construct-Validity Guardrail

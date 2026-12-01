@@ -132,7 +132,7 @@
     "state": "accepted",
     "date": "2026-11-19",
     "url": "https://github.com/chalkbadger/stay-safe/issues/109",
-    "summary": "First beta tester on stay-safe's Codex safety report challenge (#109). Submitted three reproducible wrong-answer cases at commit 27b77dd against pinned Codex 0.167.0—most notably demonstrating how remediation advice adding sandbox_mode = 'workspace-write' to a higher layer could restore approval prompts while unintentionally overriding a user's ':read-only' default_permissions profile. All three findings were accepted, fixed on main (#120) and backed by regression tests.",
+    "summary": "First beta tester on stay-safe's Codex safety report challenge (#109). Submitted three reproducible wrong-answer cases at commit 27b77dd against pinned Codex 0.167.0, most notably demonstrating how remediation advice adding sandbox_mode = 'workspace-write' to a higher layer could restore approval prompts while unintentionally overriding a user's ':read-only' default_permissions profile. All three findings were accepted, fixed on main (#120) and backed by regression tests.",
     "technicalScope": ["Codex Config Precedence", "Permission Profiles", "Remediation Safety", "Regression Testing"],
     "investigation": {
       "problem": "Operators rely on stay-safe's static report to tighten Codex settings; flawed cross-layer advice or feature-flag handling can mislead a user into weakening an existing restriction or misreading dormant/empty configs.",

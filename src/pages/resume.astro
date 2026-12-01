@@ -11,7 +11,7 @@ import {
 ---
 
 <BaseLayout
-  title="Résumé & CV — Ibrahim Rabiu (Alhibb) | AI Systems Engineer & Independent Researcher"
+  title="Résumé & CV | Ibrahim Rabiu (Alhibb)"
   description="ATS-friendly HTML résumé and downloadable verified PDF CV of Ibrahim Rabiu (Alhibb) covering AI reliability research, 48 merged upstream open-source PRs, DevClans Solution Ltd leadership and selected software systems."
   canonicalPath="/resume"
   ogImage="/og/default.svg"
@@ -48,7 +48,7 @@ import {
           <div class="cv-identity">
             <h2 class="cv-name">{profile.fullName}</h2>
             <p class="cv-role">{profile.primaryTitle}</p>
-            <p class="cv-location">Zaria & Abuja, Nigeria · Founder, {profile.company.name}</p>
+            <p class="cv-location">{profile.location} · Founder, {profile.company.name}</p>
           </div>
           <div class="cv-contact mono">
             <div><a href={`mailto:${profile.email}`}>{profile.email}</a></div>
@@ -95,12 +95,12 @@ import {
             <ul class="cv-compact-list">
               {githubSnapshot.upstreamRepositories.map((repo) => (
                 <li>
-                  <strong>{repo.project} ({repo.repo}) — {repo.mergedPrs} merged PR{repo.mergedPrs === 1 ? '' : 's'}</strong>
+                  <strong>{repo.project} ({repo.repo}): {repo.mergedPrs} merged PR{repo.mergedPrs === 1 ? '' : 's'}</strong>
                   {repo.reportedIssues > 0 ? `, ${repo.reportedIssues} bug reports` : ''}: {repo.summary}
                 </li>
               ))}
               <li>
-                <strong>Stay-Safe (chalkbadger/stay-safe#109) — 3 accepted Codex configuration challenges:</strong> Demonstrated cross-layer permission profile replacement under proposed sandbox advice, dormant app false positives and empty saved-rules misreporting; all 3 accepted and fixed on main with regression tests.
+                <strong>Stay-Safe (chalkbadger/stay-safe#109), 3 accepted Codex configuration challenges:</strong> Demonstrated cross-layer permission profile replacement under proposed sandbox advice, dormant app false positives and empty saved-rules misreporting; all 3 accepted and fixed on main with regression tests.
               </li>
             </ul>
           </section>
@@ -112,7 +112,7 @@ import {
               {publicExperience.filter((e) => e.id !== 'exp-research').map((role) => (
                 <div class="cv-entry">
                   <div class="cv-entry-head">
-                    <strong>{role.role} — {role.organization}</strong>
+                    <strong>{role.role}, {role.organization}</strong>
                     <span class="mono cv-period">{role.period}</span>
                   </div>
                   <p class="cv-sub">{role.location} · {role.isCurrent ? 'Current Position' : 'Previous Position'}</p>
@@ -169,12 +169,12 @@ import {
               <ul class="cv-compact-list">
                 {profile.education.map((edu) => (
                   <li>
-                    <strong>{edu.qualification}</strong> — {edu.institution}, {edu.location} ({edu.period}).
+                    <strong>{edu.qualification}</strong>, {edu.institution}, {edu.location} ({edu.period}).
                   </li>
                 ))}
                 {profile.certifications.map((c) => (
                   <li>
-                    <strong>{c.title}</strong> — {c.issuer} ({c.period}).
+                    <strong>{c.title}</strong>, {c.issuer} ({c.period}).
                   </li>
                 ))}
               </ul>

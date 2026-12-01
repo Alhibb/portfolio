@@ -155,7 +155,7 @@
         "Initial Study (40 fictional cases, 32 dev + 160 test responses, 0 transport failures): Both Baseline and Evidence-Check conditions achieved 100% constrained decision accuracy, revealing a benchmark ceiling effect on two-document packets.",
         "Token Overhead in Pilot: Evidence-check instructions consumed 50,469 reported tokens compared to 45,355 for Baseline (~11.3% higher token usage for identical constrained accuracy).",
         "Follow-up Challenge Study (12 counterfactual pairs, 36 dev + 144 test responses, 0 transport failures): Pair accuracy reached 79.2% for Baseline, 83.3% for the 77-word Generic Control, and 75.0% for the 77-word Evidence-Check prompt (paired difference -8.33 percentage points vs generic control; exploratory bootstrap interval [-20.83, 0.0]).",
-        "Construct-Validity Diagnostic: Post-hoc audit of all 25 scored test failures showed every failure (24 abstentions plus 1 explanation length-limit overrun) questioned whether unlabelled packet documents applied to the organization named in the prompt—identifying an implicit packet-applicability confound rather than clean evidence of degraded temporal/authority reasoning."
+        "Construct-Validity Diagnostic: Post-hoc audit of all 25 scored test failures showed every failure (24 abstentions plus 1 explanation length-limit overrun) questioned whether unlabelled packet documents applied to the organization named in the prompt, identifying an implicit packet-applicability confound rather than clean evidence of degraded temporal/authority reasoning."
       ],
       "limitations": [
         "The initial 40-case pilot exhibited a 100% ceiling effect; equal scores do not prove equivalence on realistic noisy corpora.",

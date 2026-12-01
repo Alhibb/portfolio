@@ -1,7 +1,7 @@
 [
   {
     "id": "rec-tempo-contra",
-    "name": "1st Place — Tempo (YC S23) × Contra Design-Engineering Challenge (with AWS)",
+    "name": "1st Place: Tempo (YC S23) × Contra Design-Engineering Challenge (with AWS)",
     "organization": "Tempo Labs & Contra",
     "date": "2025",
     "category": "Competition Award",
@@ -21,7 +21,7 @@
     "organization": "Stay-Safe (chalkbadger/stay-safe)",
     "date": "November 2026",
     "category": "Research Bounty & Audit",
-    "description": "Invited as first beta tester on chalkbadger/stay-safe#109. Submitted three reproducible findings showing where Codex configuration reports or remediation advice led operators astray—including demonstrating how proposed sandbox advice could replace an existing read-only permission profile. All three challenges were accepted, fixed on main and covered by regression tests (Challenge 1 won the shared $100 bounty; Challenges 2 and 3 earned contributor regression-test credit).",
+    "description": "Invited as first beta tester on chalkbadger/stay-safe#109. Submitted three reproducible findings showing where Codex configuration reports or remediation advice led operators astray, including demonstrating how proposed sandbox advice could replace an existing read-only permission profile. All three challenges were accepted, fixed on main and covered by regression tests (Challenge 1 won the shared $100 bounty; Challenges 2 and 3 earned contributor regression-test credit).",
     "verificationStatus": "Verified in public issue #109 rulings & merged fixes (#120)",
     "evidenceUrl": "https://github.com/chalkbadger/stay-safe/issues/109",
     "evidenceLabel": "Stay-Safe Issue #109 Rulings",

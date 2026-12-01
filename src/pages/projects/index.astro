@@ -51,10 +51,16 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
       <div class="projects-grid" id="case-study-grid">
         {caseStudies.map((project) => {
           const heroShot = project.screenshots[0];
+          const isDiagram = !!heroShot && /architecture|diagram/i.test(heroShot.src);
           return (
             <article class="card card-interactive proj-card" data-category={project.category}>
-              <a href={`/projects/${project.slug}`} class="proj-visual-banner" tabindex="-1" aria-hidden="true">
-                {heroShot ? (
+              {heroShot && (
+                <a
+                  href={`/projects/${project.slug}`}
+                  class:list={['proj-visual-banner', { 'proj-banner-diagram': isDiagram }]}
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
                   <picture>
                     <source srcset={heroShot.src.replace(/\.webp$/, '.avif')} type="image/avif" />
                     <img
@@ -67,14 +73,8 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
                       class="proj-banner-img"
                     />
                   </picture>
-                ) : (
-                  <div class="proj-schematic-placeholder">
-                    <span class="mono schematic-cat">{project.category}</span>
-                    <strong class="schematic-name">{project.title}</strong>
-                    <span class="mono schematic-stack">{project.techStack.slice(0, 4).join(' · ')}</span>
-                  </div>
-                )}
-              </a>
+                </a>
+              )}
 
               <div class="proj-card-content">
                 <div class="proj-meta">
@@ -260,37 +260,14 @@ const additionalWork = publicProjects.filter((p) => !p.hasCaseStudy);
     display: block;
   }
 
-  .proj-schematic-placeholder {
-    width: 100%;
-    height: 100%;
-    padding: var(--space-5);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background-image:
-      radial-gradient(circle at 85% 20%, var(--accent-primary-tint), transparent 55%),
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 100% 100%, 28px 28px, 28px 28px;
+  .proj-banner-diagram {
+    background-color: var(--bg-elevated);
   }
 
-  .schematic-cat {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent-research);
-  }
-
-  .schematic-name {
-    font-family: var(--font-heading);
-    font-size: var(--text-2xl);
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  .schematic-stack {
-    font-size: 0.72rem;
-    color: var(--text-muted);
+  .proj-banner-diagram .proj-banner-img {
+    object-fit: contain;
+    object-position: center;
+    padding: 0.65rem;
   }
 
   .proj-card-content {

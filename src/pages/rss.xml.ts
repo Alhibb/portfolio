@@ -10,7 +10,7 @@ export async function GET(context: APIContext) {
   const sorted = published.sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
 
   return rss({
-    title: 'Ibrahim Rabiu (Alhibb) — Technical Writing & Research Notes',
+    title: 'Ibrahim Rabiu (Alhibb): Technical Writing & Research Notes',
     description:
       'Protocol documentation, coding-agent permission safety investigations and reproducibility notes by Ibrahim Rabiu (@Alhibb).',
     site: context.site ?? 'https://alhibb.devclans.org.ng',
