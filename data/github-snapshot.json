@@ -1,12 +1,12 @@
 {
   "account": "Alhibb",
-  "snapshotDate": "2026-12-10",
-  "lastSyncedAt": "2026-12-10T20:52:34.866Z",
+  "snapshotDate": "2026-12-11",
+  "lastSyncedAt": "2026-12-11T21:58:00.878Z",
   "syncSource": "GitHub REST & GraphQL API verified snapshot (Alhibb)",
   "methodologyNote": "Counts strictly include pull requests merged into explicitly configured external upstream repositories (exmergo/dex, niceberginc/agentipy, sunlabuiuc/PyHealth, aaif-goose/goose, bshelby88/raen-bounties). Self-owned repositories and personal fork pull requests (such as Alhibb/raen-bounties#1) are excluded from upstream merged totals. Open pull requests, reported issues, and rolling 12-month public calendar contributions are reported separately.",
   "metrics": {
     "mergedUpstreamPrs": 48,
-    "rollingYearContributions": 232,
+    "rollingYearContributions": 233,
     "featuredUpstreamProjects": 5,
     "reportedGooseBugs": 5,
     "openPullRequests": 8
